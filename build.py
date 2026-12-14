@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Construit le site statique LEG BTP (v2) dans dist/.
+
+Une page HTML par vue et par langue (/fr/, /en/presentation/, /ar/contact/…),
+chacune avec son titre, sa description, son adresse canonique et ses balises
+de partage. Le contenu reste celui de la maquette v2 validée.
+
+Usage :
+  python3 build.py --env test --base /legbtp-site/ --url https://souf14ne.github.io/legbtp-site/
+  python3 build.py --env prod --base / --url https://legbtp.ma/
+Option : --form adresse@exemple.com (destinataire du formulaire de devis)
+"""
+import argparse, html, json, re, shutil, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+SRC = ROOT / "src"
+LANGS = ["fr", "en", "ar"]
+LOCALE = {"fr": "fr_MA", "en": "en_US", "ar": "ar_MA"}
+CANON = "https://legbtp.ma/"  # adresse définitive, utilisée pour canonical et sitemap
+TITLES = {
+    "fr": "LEG BTP, laboratoire géotechnique accrédité à Casablanca | Études de sol Maroc",
+    "en": "LEG BTP, accredited geotechnical laboratory in Casablanca | Soil studies Morocco",
+    "ar": "LEG BTP، مختبر جيوتقني معتمد بالدار البيضاء | دراسات التربة بالمغرب",
+}
+CTA_VIEWS = {"accueil", "blog", "certifications", "moyens", "references", "zones"}
+
+
+def nrm(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def strip_tags(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--env", choices=["test", "prod"], default="test")
+    ap.add_argument("--base", default="/")
+    ap.add_argument("--url", default=CANON, help="adresse publique de ce déploiement")
+    ap.add_argument("--form", default="", help="destinataire du formulaire")
+    ap.add_argument("--out", default=str(ROOT / "dist"))
+    a = ap.parse_args()
+    base = a.base if a.base.endswith("/") else a.base + "/"
+    pub = a.url if a.url.endswith("/") else a.url + "/"
+    out = Path(a.out)
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "assets").mkdir(parents=True)
+
+    site = json.loads((SRC / "data/site.json").read_text(encoding="utf-8"))
+    tpl = (SRC / "template.html").read_text(encoding="utf-8")
+    js = (SRC / "assets/app.js").read_text(encoding="utf-8")
+    ver = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M")
+
+    # --- dictionnaire de traduction (repris de la maquette) + nouvelles phrases
+    m = re.search(r"^const I18N=(\{.*\});$", js, re.M)
+    i18n = json.loads(m.group(1))
+    add = {}
+    def tr(fr, en, ar):
+        k = nrm(fr)
+        if k not in i18n:
+            add[k] = [en, ar]
+    tr(*site["banner"])
+    tr(*site["cities_title"])
+    for _, names, texts in site["cities"]:
+        tr(*names)
+        tr(*texts)
+    sitedata = {"descriptions": site["descriptions"], "form": site["form"]}
+    js = js.replace("/*{{SITEDATA}}*/{}", json.dumps(sitedata, ensure_ascii=False))
+    js = js.replace(m.group(0), m.group(0) + "\nObject.assign(I18N," + json.dumps(add, ensure_ascii=False) + ");")
+    i18n.update(add)
+    (out / "assets/app.js").write_text(js, encoding="utf-8")
+    shutil.copy(SRC / "assets/site.css", out / "assets/site.css")
+    shutil.copytree(SRC / "assets/img", out / "assets/img")
+    shutil.copytree(SRC / "assets/icons", out / "assets/icons")
+
+    def t(fr, l):
+        if l == "fr":
+            return fr
+        v = i18n.get(nrm(fr))
+        return v[0 if l == "en" else 1] if v else fr
+
+    # --- blocs ajoutés au gabarit
+    banner = f'<div class="demo">{site["banner"][0]}</div>' if a.env == "test" else ""
+    ct = ['<div class="citytx">', f'<h2>{site["cities_title"][0]}</h2>']
+    for cls, names, texts in site["cities"]:
+        ct.append(f'<article class="{cls}"><h3>{names[0]}</h3><p>{texts[0]}</p></article>')
+    ct.append("</div>")
+    tpl = tpl.replace("{{BANNER}}", banner).replace("{{CITYTEXTS}}", "".join(ct))
+
+    views = re.findall(r'<section data-view="([^"]+)">', tpl)
+    h1 = {}
+    for v in views:
+        sec = re.search(rf'<section data-view="{v}">(.*?)</section>', tpl, re.S).group(1)
+        h1[v] = nrm(strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", sec, re.S).group(1)))
+
+    def url(v, l, root=base):
+        return f"{root}{l}/" + ("" if v == "accueil" else v + "/")
+
+    def page(v, l, noindex=False):
+        title = TITLES[l] if v == "accueil" else f"{t(h1[v], l)} | LEG BTP"
+        desc = site["descriptions"][v][LANGS.index(l)]
+        canon = url(v, l, CANON)
+        here = url(v, l, pub)
+        img = f"{pub}assets/img/og-{l}.jpg"
+        robots = "noindex, nofollow" if (a.env == "test" or noindex) else "index, follow, max-image-preview:large"
+        e = html.escape
+        head = [
+            '<meta charset="utf-8">',
+            '<meta name="viewport" content="width=device-width, initial-scale=1">',
+            f"<title>{e(title)}</title>",
+            f'<meta name="description" content="{e(desc)}">',
+            f'<meta name="robots" content="{robots}">',
+            f'<link rel="canonical" id="canon" href="{canon}">',
+        ]
+        for x in LANGS:
+            head.append(f'<link rel="alternate" hreflang="{x}" id="hl-{x}" href="{url(v, x, CANON)}">')
+        head += [
+            f'<link rel="alternate" hreflang="x-default" id="hl-x" href="{url(v, "fr", CANON)}">',
+            '<meta property="og:type" content="website">',
+            '<meta property="og:site_name" content="LEG BTP">',
+            f'<meta property="og:title" content="{e(title)}">',
+            f'<meta property="og:description" content="{e(desc)}">',
+            f'<meta property="og:url" content="{here}">',
+            f'<meta property="og:image" content="{img}">',
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+            f'<meta property="og:locale" id="ogl" content="{LOCALE[l]}">',
+        ] + [f'<meta property="og:locale:alternate" content="{LOCALE[x]}">' for x in LANGS if x != l] + [
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{e(title)}">',
+            f'<meta name="twitter:description" content="{e(desc)}">',
+            f'<meta name="twitter:image" content="{img}">',
+            '<meta name="theme-color" content="#1B1D20">',
+            f'<link rel="icon" href="{base}assets/icons/favicon.ico" sizes="48x48">',
+            f'<link rel="icon" type="image/png" sizes="32x32" href="{base}assets/icons/favicon-32.png">',
+            f'<link rel="apple-touch-icon" href="{base}assets/icons/apple-touch-icon.png">',
+            f'<link rel="manifest" href="{base}site.webmanifest">',
+            '<link rel="preconnect" href="https://fonts.googleapis.com">',
+            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+            '<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&text=%D8%B9&display=swap" rel="stylesheet">',
+            '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">',
+        ]
+        if l == "ar":
+            head.append('<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">')
+        h = tpl.replace("{{HEAD}}", "\n".join(head))
+        h = h.replace("{{LANG}}", l).replace("{{DIR}}", "rtl" if l == "ar" else "ltr")
+        h = h.replace("{{BASE}}", base).replace("{{VER}}", ver)
+        h = h.replace("{{ENV}}", a.env).replace("{{FORM}}", a.form)
+        # liens internes : vraies adresses (lisibles par Google sans JavaScript)
+        body_end = h.rfind("<script>window.LEG")
+        pre, post = h[:body_end], h[body_end:]
+        def lk(mm):
+            vv, ll = mm.group(1), mm.group(2) or l
+            return f'href="{url(vv, ll)}"' if vv in views else mm.group(0)
+        pre = re.sub(r'href="#([a-z0-9-]+?)(?:-(fr|en|ar))?"', lk, pre)
+        # vue affichée d'emblée + bandeau d'appel
+        pre = pre.replace(f'<section data-view="{v}">', f'<section data-view="{v}" class="show">', 1)
+        if v not in CTA_VIEWS:
+            pre = pre.replace('<section class="cta" id="ctaband">', '<section class="cta" id="ctaband" style="display:none">', 1)
+        # données structurées de base (complétées par le script)
+        ld = {"@context": "https://schema.org", "@graph": [{
+            "@type": ["LocalBusiness", "ProfessionalService"], "@id": CANON + "#org", "name": "LEG BTP",
+            "alternateName": "Laboratoire des Experts en Géotechnique, Bâtiments et Travaux Publics",
+            "url": url("accueil", l, CANON), "logo": pub + "assets/icons/icon-512.png", "image": img,
+            "description": site["descriptions"]["accueil"][LANGS.index(l)], "foundingDate": "2007",
+            "telephone": "+212668168306", "email": "contact@legbtp.ma", "openingHours": "Mo-Fr 09:00-20:00",
+            "address": {"@type": "PostalAddress", "streetAddress": "38, rue 1, lotissement Scime Inara, Aïn Chock", "addressLocality": "Casablanca", "addressCountry": "MA"},
+            "areaServed": {"@type": "Country", "name": "Morocco"},
+            "sameAs": ["https://www.linkedin.com/company/laboratoire-legbtp/"],
+            "department": [{"@type": "LocalBusiness", "name": "LEG BTP Fès", "address": {"@type": "PostalAddress", "addressLocality": "Fès", "addressCountry": "MA"}},
+                           {"@type": "LocalBusiness", "name": "LEG BTP Marrakech", "address": {"@type": "PostalAddress", "addressLocality": "Marrakech", "addressCountry": "MA"}}]}]}
+        pre = re.sub(r'<script type="application/ld\+json" id="ld">.*?</script>',
+                     lambda _: '<script type="application/ld+json" id="ld">' + json.dumps(ld, ensure_ascii=False) + "</script>", pre, flags=re.S)
+        return pre + post
+
+    pages = []
+    for l in LANGS:
+        for v in views:
+            p = out / l / ("" if v == "accueil" else v) / "index.html"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(page(v, l), encoding="utf-8")
+            pages.append((v, l))
+    (out / "index.html").write_text(page("accueil", "fr"), encoding="utf-8")
+    (out / "404.html").write_text(page("accueil", "fr", noindex=True), encoding="utf-8")
+
+    # --- sitemap (adresses définitives), robots, llms.txt, manifest
+    today = datetime.date.today().isoformat()
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for v, l in pages:
+        sm.append(f"<url><loc>{url(v, l, CANON)}</loc><lastmod>{today}</lastmod>")
+        for x in LANGS:
+            sm.append(f'<xhtml:link rel="alternate" hreflang="{x}" href="{url(v, x, CANON)}"/>')
+        sm.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{url(v, "fr", CANON)}"/></url>')
+    sm.append("</urlset>")
+    (out / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
+    if a.env == "test":
+        robots = "# Version de test : ne pas indexer\nUser-agent: *\nAllow: /\n"
+    else:
+        robots = f"User-agent: *\nAllow: /\n\nSitemap: {CANON}sitemap.xml\n"
+    (out / "robots.txt").write_text(robots, encoding="utf-8")
+    llms = ["# LEG BTP", "",
+            "> Laboratoire des Experts en Géotechnique, Bâtiments et Travaux Publics. Laboratoire géotechnique accrédité NM ISO/CEI 17025 (SEMAC, portée AL 112.01/2020) et qualifié LAB/29, créé en 2007 à Casablanca, avec des bureaux à Fès et Marrakech. Interventions dans tout le Maroc.", "",
+            "Contact : +212 6 68 16 83 06 (téléphone et WhatsApp), contact@legbtp.ma, du lundi au vendredi de 9 h à 20 h.", "",
+            "## Pages"]
+    for v in views:
+        llms.append(f"- [{h1[v]}]({url(v, 'fr', CANON)}): {site['descriptions'][v][0]}")
+    llms += ["", "## Other languages", f"- English: {CANON}en/", f"- العربية: {CANON}ar/"]
+    (out / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
+    (out / "site.webmanifest").write_text(json.dumps({
+        "name": "LEG BTP", "short_name": "LEG BTP", "start_url": base + "fr/", "display": "browser",
+        "background_color": "#1B1D20", "theme_color": "#1B1D20",
+        "icons": [{"src": base + "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": base + "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1), encoding="utf-8")
+    (out / ".nojekyll").write_text("")
+    print(f"{len(pages)} pages + index + 404 -> {out} (env={a.env}, base={base})")
+
+
+if __name__ == "__main__":
+    main()
