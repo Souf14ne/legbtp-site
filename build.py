@@ -67,7 +67,7 @@ def main():
     for _, names, texts in site["cities"]:
         tr(*names)
         tr(*texts)
-    sitedata = {"descriptions": site["descriptions"], "form": site["form"]}
+    sitedata = {"descriptions": site["descriptions"], "form": site["form"], "cities": site["cities_list"]}
     js = js.replace("/*{{SITEDATA}}*/{}", json.dumps(sitedata, ensure_ascii=False))
     js = js.replace(m.group(0), m.group(0) + "\nObject.assign(I18N," + json.dumps(add, ensure_ascii=False) + ");")
     i18n.update(add)

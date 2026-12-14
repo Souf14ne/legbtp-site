@@ -307,22 +307,68 @@ function onsc(){const h=document.documentElement.scrollHeight-innerHeight;const 
 addEventListener('scroll',onsc,{passive:true});onsc();
 tt.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o);document.querySelectorAll('.dd').forEach(d=>d.classList.remove('shut','open'));LG.classList.remove('open')});
-/* ===== Formulaire de devis : envoi réel par e-mail (FormSubmit) ===== */
-{const F=document.getElementById('form'),OK=document.getElementById('ok'),FM=SITE.form||{};
- const msg=(k,c)=>{OK.className='ok show '+(c||'');OK.textContent=(FM[k]||['','',''])[LIX(LANG)]};
+/* ===== Formulaire de devis : règles de saisie + envoi réel par e-mail (FormSubmit) ===== */
+{const F=document.getElementById('form'),OK=document.getElementById('ok'),FM=SITE.form||{},LX=LIX(LANG);
+ const T=(k,v)=>{let s=(FM[k]||['','',''])[LX]||'';if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
+ const msg=(k,c)=>{OK.className='ok show '+(c||'');OK.textContent=T(k)};
+ const $=i=>document.getElementById(i);
+ const nom=$('f-nom'),soc=$('f-soc'),mail=$('f-mail'),tel=$('f-tel'),svc=$('f-svc'),city=$('f-ville'),other=$('f-ville2'),txt=$('f-msg');
+ /* listes : prestation + villes du Maroc (bureaux en tête, « Autre ville » à la fin) */
+ svc.options[0].textContent=T('ph_svc');city.options[0].textContent=T('ph_city');
+ const CI=(SITE.cities||[]),og=(lab,list)=>{const g=document.createElement('optgroup');g.label=lab;list.forEach(c=>{const o=new Option(c[LX],c[0]);g.appendChild(o)});return g};
+ const coll=new Intl.Collator(LANG,{sensitivity:'base'});
+ city.appendChild(og(T('grp_off'),CI.slice(0,3)));
+ city.appendChild(og(T('grp_all'),CI.slice().sort((x,y)=>coll.compare(x[LX],y[LX]))));
+ city.appendChild(new Option(T('other'),'__autre'));
+ other.placeholder=T('ph_other');
+ city.addEventListener('change',()=>{const o=city.value==='__autre';other.hidden=!o;if(o)other.focus();check(city)});
+ /* messages d'erreur sous chaque champ */
+ const err={};[nom,soc,mail,tel,svc,city,txt].forEach(el=>{const s=document.createElement('small');s.className='ferr';s.id='e-'+el.id;s.setAttribute('aria-live','polite');(el===city?other:el).after(s);err[el.id]=s;el.setAttribute('aria-describedby',s.id)});
+ const cnt=document.createElement('small');cnt.className='fcnt';txt.after(cnt);
+ const upd=()=>{cnt.textContent=txt.value.length.toLocaleString(LANG==='ar'?'ar-MA':LANG)+' / '+(2000).toLocaleString(LANG==='ar'?'ar-MA':LANG)};txt.addEventListener('input',upd);upd();
+ /* téléphone : Maroc (05, 06, 07 ou +212) ou international (+, 8 à 15 chiffres) */
+ const telInfo=v=>{v=v.trim();if(!v)return{e:'req_tel'};if(/[^\d\s.\-()+]/.test(v)||/.\+/.test(v))return{e:'tel_chars'};
+  let d=v.replace(/\D/g,'');const intl=v.startsWith('+')||d.startsWith('00');if(d.startsWith('00'))d=d.slice(2);
+  if(intl&&!d.startsWith('212')){if(d.length<8)return{e:'tel_intl'};if(d.length>15)return{e:'tel_long',n:d.length-15};return{ok:'+'+d}}
+  let n=intl?d.slice(3):d;if(intl&&n.startsWith('0'))n=n.slice(1);if(!intl){if(!n.startsWith('0'))return n.length>=9&&/^[5-7]/.test(n)?{e:'tel_short',n:1}:{e:'tel_prefix'};n=n.slice(1)}
+  if(n&&!/^[5-7]/.test(n))return{e:'tel_prefix'};if(n.length<9)return{e:'tel_short',n:9-n.length};if(n.length>9)return{e:'tel_long',n:n.length-9};return{ok:'+212'+n}};
+ const fmtTel=v=>{const d=v.replace(/\D/g,'');if(v.trim().startsWith('+212')){const n=d.slice(3).replace(/^0/,'');return ('+212 '+[n.slice(0,1),n.slice(1,3),n.slice(3,5),n.slice(5,7),n.slice(7,9),n.slice(9)].filter(Boolean).join(' ')).trim()}
+  if(v.trim().startsWith('+')||d.startsWith('00'))return v;return d.replace(/(\d{2})(?=\d)/g,'$1 ').trim()};
+ tel.addEventListener('input',()=>{if(tel.selectionStart===tel.value.length){const f=fmtTel(tel.value);if(f!==tel.value)tel.value=f}});
+ /* e-mail : format + suggestion de faute de frappe */
+ const RE_MAIL=/^(?!.*\.\.)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i;
+ const DOM=['gmail.com','hotmail.com','hotmail.fr','outlook.com','outlook.fr','yahoo.com','yahoo.fr','live.fr','live.com','icloud.com','menara.ma'];
+ const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let k=1;k<=b.length;k++){const t=m[k];m[k]=Math.min(m[k]+1,m[k-1]+1,p+(a[i-1]===b[k-1]?0:1));p=t}}return m[b.length]};
+ const dym=document.createElement('button');dym.type='button';dym.className='dym';dym.hidden=true;mail.after(dym);
+ dym.addEventListener('click',()=>{mail.value=dym.dataset.v;dym.hidden=true;check(mail)});
+ const suggest=v=>{const [u,dm]=v.split('@');if(!dm||DOM.includes(dm))return'';let best='',bd=3;for(const x of DOM){const s=lev(dm,x);if(s<bd){bd=s;best=x}}return best&&bd<=2?u+'@'+best:''};
+ const NAME=/^[\p{L}\p{M}][\p{L}\p{M}' ’.\-]*$/u;
+ function rule(el){const v=el.value.trim();
+  switch(el){case nom:return !v?['req_name']:(v.length<2||v.length>80||!NAME.test(v))?['bad_name']:null;
+   case soc:return v.length>100?['long_soc']:null;
+   case mail:return !v?['req_mail']:!RE_MAIL.test(v)?['bad_mail']:null;
+   case tel:{const r=telInfo(el.value);return r.e?[r.e+(r.n===1?'1':''),{n:String(r.n||0)}]:null}
+   case svc:return !el.value?['req_svc']:null;
+   case city:return !el.value?['req_city']:(el.value==='__autre'&&other.value.trim().length<2)?['req_other']:null;
+   case txt:return el.value.length>2000?['long_msg']:null}}
+ function check(el){if(el===mail){mail.value=mail.value.replace(/\s+/g,'').toLowerCase();const s=suggest(mail.value);dym.hidden=!s||!RE_MAIL.test(mail.value);if(s){dym.dataset.v=s;dym.textContent=T('dym',{x:s})}}
+  if(el===tel&&!telInfo(tel.value).e)tel.value=fmtTel(tel.value);
+  const r=rule(el),tgt=el===city&&el.value==='__autre'?other:el;el.classList.toggle('bad',!!r);other.classList.toggle('bad',!!r&&el===city&&el.value==='__autre');
+  el.setAttribute('aria-invalid',r?'true':'false');err[el.id].textContent=r?T(r[0],r[1]):'';return !r}
+ const ALL=[nom,soc,mail,tel,svc,city,txt];
+ ALL.forEach(el=>{el.addEventListener('blur',()=>{if(el.value||el.dataset.t)check(el);el.dataset.t=1});el.addEventListener('input',()=>{if(el.classList.contains('bad'))check(el)});el.addEventListener('change',()=>{if(el.tagName==='SELECT')check(el)})});
+ other.addEventListener('input',()=>{if(city.classList.contains('bad'))check(city)});other.addEventListener('blur',()=>check(city));
  F.addEventListener('submit',async e=>{e.preventDefault();
-  const need=['f-nom','f-mail','f-tel'].map(i=>document.getElementById(i));let bad=false;
-  need.forEach(i=>{const b=!i.value.trim()||(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()));i.classList.toggle('bad',b);if(b)bad=true});
-  if(bad){msg('missing','err');need.find(i=>i.classList.contains('bad')).focus();return}
+  const bad=ALL.filter(el=>!check(el));if(bad.length){msg('fix','err');(bad[0]===city&&city.value==='__autre'?other:bad[0]).focus();return}
   if(F.elements._honey&&F.elements._honey.value)return;
   if(!CFG.form){msg('ok');return}
   const btn=F.querySelector('button[type=submit]');btn.disabled=true;msg('wait','wait');
-  const data={};new FormData(F).forEach((v,k)=>{if(k!=='_honey')data[k]=v});
-  Object.assign(data,{langue:LANG.toUpperCase(),page:location.href,_subject:(FM.subject||'Demande de devis')+(CFG.env==='test'?' (site de test)':''),_template:'table',_captcha:'false'});
+  const data={nom:nom.value.trim(),societe:soc.value.trim(),email:mail.value,tel:telInfo(tel.value).ok,prestation:svc.value,ville:city.value==='__autre'?other.value.trim()+' (autre ville)':city.value,message:txt.value.trim(),
+   langue:LANG.toUpperCase(),page:location.href,_subject:(FM.subject||'Demande de devis')+(CFG.env==='test'?' (site de test)':''),_template:'table',_captcha:'false'};
   try{const r=await fetch('https://formsubmit.co/ajax/'+CFG.form,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-   const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=='false'){F.reset();msg('ok')}else msg('err','err')}
+   const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=='false'){F.reset();other.hidden=true;dym.hidden=true;upd();ALL.forEach(el=>delete el.dataset.t);msg('ok')}else{if(j.message)console.warn('FormSubmit:',j.message);msg('err','err')}}
   catch(err){msg('err','err')}
   btn.disabled=false});
- F.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('bad')))}
+}
 document.documentElement.classList.remove('pre');
 }

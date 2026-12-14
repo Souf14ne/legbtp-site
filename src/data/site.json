@@ -187,11 +187,568 @@
    "Please enter your name, email and phone number.",
    "المرجو إدخال الاسم والبريد الإلكتروني ورقم الهاتف."
   ],
-  "subject": "Nouvelle demande de devis · site LEG BTP"
+  "subject": "Nouvelle demande de devis · site LEG BTP",
+  "fix": [
+   "Merci de corriger les champs signalés.",
+   "Please correct the highlighted fields.",
+   "المرجو تصحيح الحقول المشار إليها."
+  ],
+  "req_name": [
+   "Indiquez votre nom et prénom.",
+   "Please enter your full name.",
+   "المرجو إدخال الاسم الكامل."
+  ],
+  "bad_name": [
+   "Le nom ne doit contenir que des lettres (2 à 80 caractères).",
+   "Your name may only contain letters (2 to 80 characters).",
+   "يجب أن يحتوي الاسم على حروف فقط (من 2 إلى 80 حرفًا)."
+  ],
+  "long_soc": [
+   "100 caractères maximum.",
+   "100 characters maximum.",
+   "100 حرف كحد أقصى."
+  ],
+  "req_mail": [
+   "Indiquez votre adresse e-mail.",
+   "Please enter your email address.",
+   "المرجو إدخال البريد الإلكتروني."
+  ],
+  "bad_mail": [
+   "Cette adresse e-mail n'est pas valide (exemple : nom@domaine.ma).",
+   "This email address is not valid (example: name@domain.com).",
+   "عنوان البريد الإلكتروني غير صالح (مثال: name@domain.ma)."
+  ],
+  "dym": [
+   "Vouliez-vous dire {x} ?",
+   "Did you mean {x}?",
+   "هل تقصدون {x}؟"
+  ],
+  "req_tel": [
+   "Indiquez votre numéro de téléphone.",
+   "Please enter your phone number.",
+   "المرجو إدخال رقم الهاتف."
+  ],
+  "tel_short": [
+   "Il manque {n} chiffres.",
+   "{n} digits missing.",
+   "تنقص {n} أرقام."
+  ],
+  "tel_long": [
+   "{n} chiffres en trop.",
+   "{n} digits too many.",
+   "توجد {n} أرقام زائدة."
+  ],
+  "tel_prefix": [
+   "Un numéro marocain commence par 05, 06 ou 07.",
+   "A Moroccan number starts with 05, 06 or 07.",
+   "يبدأ الرقم المغربي بـ 05 أو 06 أو 07."
+  ],
+  "tel_intl": [
+   "Numéro international : + suivi de 8 à 15 chiffres.",
+   "International number: + followed by 8 to 15 digits.",
+   "رقم دولي: + متبوع بـ 8 إلى 15 رقمًا."
+  ],
+  "tel_chars": [
+   "Seuls les chiffres, les espaces, les points, les tirets et le + sont acceptés.",
+   "Only digits, spaces, dots, dashes and + are allowed.",
+   "تُقبل الأرقام والمسافات والنقاط والشرطات وعلامة + فقط."
+  ],
+  "req_svc": [
+   "Choisissez une prestation.",
+   "Please choose a service.",
+   "المرجو اختيار الخدمة."
+  ],
+  "req_city": [
+   "Choisissez la ville du projet.",
+   "Please choose the project city.",
+   "المرجو اختيار مدينة المشروع."
+  ],
+  "req_other": [
+   "Indiquez le nom de la ville.",
+   "Please enter the city name.",
+   "المرجو إدخال اسم المدينة."
+  ],
+  "long_msg": [
+   "2 000 caractères maximum.",
+   "2,000 characters maximum.",
+   "2000 حرف كحد أقصى."
+  ],
+  "ph_svc": [
+   "Choisissez une prestation",
+   "Choose a service",
+   "اختاروا الخدمة"
+  ],
+  "ph_city": [
+   "Choisissez une ville",
+   "Choose a city",
+   "اختاروا المدينة"
+  ],
+  "grp_off": [
+   "Nos bureaux",
+   "Our offices",
+   "مكاتبنا"
+  ],
+  "grp_all": [
+   "Toutes les villes",
+   "All cities",
+   "جميع المدن"
+  ],
+  "other": [
+   "Autre ville",
+   "Other city",
+   "مدينة أخرى"
+  ],
+  "ph_other": [
+   "Nom de la ville",
+   "City name",
+   "اسم المدينة"
+  ],
+  "tel_short1": [
+   "Il manque 1 chiffre.",
+   "1 digit missing.",
+   "ينقص رقم واحد."
+  ],
+  "tel_long1": [
+   "1 chiffre en trop.",
+   "1 digit too many.",
+   "يوجد رقم زائد."
+  ]
  },
  "og": [
   "Laboratoire géotechnique accrédité ISO 17025 · Partout au Maroc depuis 2007",
   "ISO 17025 accredited geotechnical laboratory · Across Morocco since 2007",
   "مختبر جيوتقني معتمد ISO 17025 · في كل أنحاء المغرب منذ 2007"
+ ],
+ "cities_list": [
+  [
+   "Casablanca",
+   "Casablanca",
+   "الدار البيضاء"
+  ],
+  [
+   "Fès",
+   "Fez",
+   "فاس"
+  ],
+  [
+   "Marrakech",
+   "Marrakech",
+   "مراكش"
+  ],
+  [
+   "Agadir",
+   "Agadir",
+   "أكادير"
+  ],
+  [
+   "Aït Melloul",
+   "Ait Melloul",
+   "أيت ملول"
+  ],
+  [
+   "Al Hoceïma",
+   "Al Hoceima",
+   "الحسيمة"
+  ],
+  [
+   "Asilah",
+   "Asilah",
+   "أصيلة"
+  ],
+  [
+   "Assa",
+   "Assa",
+   "أسا"
+  ],
+  [
+   "Aousserd",
+   "Aousserd",
+   "أوسرد"
+  ],
+  [
+   "Azilal",
+   "Azilal",
+   "أزيلال"
+  ],
+  [
+   "Azrou",
+   "Azrou",
+   "أزرو"
+  ],
+  [
+   "Ben Guerir",
+   "Ben Guerir",
+   "ابن جرير"
+  ],
+  [
+   "Béni Mellal",
+   "Beni Mellal",
+   "بني ملال"
+  ],
+  [
+   "Benslimane",
+   "Benslimane",
+   "بنسليمان"
+  ],
+  [
+   "Berkane",
+   "Berkane",
+   "بركان"
+  ],
+  [
+   "Berrechid",
+   "Berrechid",
+   "برشيد"
+  ],
+  [
+   "Biougra",
+   "Biougra",
+   "بيوكرى"
+  ],
+  [
+   "Bouarfa",
+   "Bouarfa",
+   "بوعرفة"
+  ],
+  [
+   "Boujdour",
+   "Boujdour",
+   "بوجدور"
+  ],
+  [
+   "Bouskoura",
+   "Bouskoura",
+   "بوسكورة"
+  ],
+  [
+   "Chefchaouen",
+   "Chefchaouen",
+   "شفشاون"
+  ],
+  [
+   "Chichaoua",
+   "Chichaoua",
+   "شيشاوة"
+  ],
+  [
+   "Dakhla",
+   "Dakhla",
+   "الداخلة"
+  ],
+  [
+   "Driouch",
+   "Driouch",
+   "الدريوش"
+  ],
+  [
+   "El Hajeb",
+   "El Hajeb",
+   "الحاجب"
+  ],
+  [
+   "El Jadida",
+   "El Jadida",
+   "الجديدة"
+  ],
+  [
+   "El Kelâa des Sraghna",
+   "El Kelaa des Sraghna",
+   "قلعة السراغنة"
+  ],
+  [
+   "Errachidia",
+   "Errachidia",
+   "الرشيدية"
+  ],
+  [
+   "Es-Semara",
+   "Smara",
+   "السمارة"
+  ],
+  [
+   "Essaouira",
+   "Essaouira",
+   "الصويرة"
+  ],
+  [
+   "Fnideq",
+   "Fnideq",
+   "الفنيدق"
+  ],
+  [
+   "Fquih Ben Salah",
+   "Fquih Ben Salah",
+   "الفقيه بن صالح"
+  ],
+  [
+   "Guelmim",
+   "Guelmim",
+   "كلميم"
+  ],
+  [
+   "Guercif",
+   "Guercif",
+   "جرسيف"
+  ],
+  [
+   "Ifrane",
+   "Ifrane",
+   "إفران"
+  ],
+  [
+   "Inezgane",
+   "Inezgane",
+   "إنزكان"
+  ],
+  [
+   "Jerada",
+   "Jerada",
+   "جرادة"
+  ],
+  [
+   "Kénitra",
+   "Kenitra",
+   "القنيطرة"
+  ],
+  [
+   "Khémisset",
+   "Khemisset",
+   "الخميسات"
+  ],
+  [
+   "Khénifra",
+   "Khenifra",
+   "خنيفرة"
+  ],
+  [
+   "Khouribga",
+   "Khouribga",
+   "خريبكة"
+  ],
+  [
+   "Ksar El Kébir",
+   "Ksar El Kebir",
+   "القصر الكبير"
+  ],
+  [
+   "Ksar Sghir",
+   "Ksar Sghir",
+   "القصر الصغير"
+  ],
+  [
+   "Laâyoune",
+   "Laayoune",
+   "العيون"
+  ],
+  [
+   "Larache",
+   "Larache",
+   "العرائش"
+  ],
+  [
+   "M'diq",
+   "M'diq",
+   "المضيق"
+  ],
+  [
+   "Martil",
+   "Martil",
+   "مرتيل"
+  ],
+  [
+   "Médiouna",
+   "Mediouna",
+   "مديونة"
+  ],
+  [
+   "Meknès",
+   "Meknes",
+   "مكناس"
+  ],
+  [
+   "Midelt",
+   "Midelt",
+   "ميدلت"
+  ],
+  [
+   "Missour",
+   "Missour",
+   "ميسور"
+  ],
+  [
+   "Mohammédia",
+   "Mohammedia",
+   "المحمدية"
+  ],
+  [
+   "Moulay Yacoub",
+   "Moulay Yacoub",
+   "مولاي يعقوب"
+  ],
+  [
+   "Nador",
+   "Nador",
+   "الناظور"
+  ],
+  [
+   "Nouaceur",
+   "Nouaceur",
+   "النواصر"
+  ],
+  [
+   "Oued Zem",
+   "Oued Zem",
+   "وادي زم"
+  ],
+  [
+   "Ouarzazate",
+   "Ouarzazate",
+   "ورزازات"
+  ],
+  [
+   "Ouezzane",
+   "Ouezzane",
+   "وزان"
+  ],
+  [
+   "Oujda",
+   "Oujda",
+   "وجدة"
+  ],
+  [
+   "Rabat",
+   "Rabat",
+   "الرباط"
+  ],
+  [
+   "Safi",
+   "Safi",
+   "آسفي"
+  ],
+  [
+   "Salé",
+   "Sale",
+   "سلا"
+  ],
+  [
+   "Sefrou",
+   "Sefrou",
+   "صفرو"
+  ],
+  [
+   "Settat",
+   "Settat",
+   "سطات"
+  ],
+  [
+   "Sidi Bennour",
+   "Sidi Bennour",
+   "سيدي بنور"
+  ],
+  [
+   "Sidi Ifni",
+   "Sidi Ifni",
+   "سيدي إفني"
+  ],
+  [
+   "Sidi Kacem",
+   "Sidi Kacem",
+   "سيدي قاسم"
+  ],
+  [
+   "Sidi Slimane",
+   "Sidi Slimane",
+   "سيدي سليمان"
+  ],
+  [
+   "Skhirat",
+   "Skhirat",
+   "الصخيرات"
+  ],
+  [
+   "Souk El Arbaa",
+   "Souk El Arbaa",
+   "سوق الأربعاء"
+  ],
+  [
+   "Tahannaout",
+   "Tahannaout",
+   "تحناوت"
+  ],
+  [
+   "Tan-Tan",
+   "Tan-Tan",
+   "طانطان"
+  ],
+  [
+   "Tanger",
+   "Tangier",
+   "طنجة"
+  ],
+  [
+   "Taounate",
+   "Taounate",
+   "تاونات"
+  ],
+  [
+   "Taourirt",
+   "Taourirt",
+   "تاوريرت"
+  ],
+  [
+   "Tarfaya",
+   "Tarfaya",
+   "طرفاية"
+  ],
+  [
+   "Taroudant",
+   "Taroudant",
+   "تارودانت"
+  ],
+  [
+   "Tata",
+   "Tata",
+   "طاطا"
+  ],
+  [
+   "Taza",
+   "Taza",
+   "تازة"
+  ],
+  [
+   "Témara",
+   "Temara",
+   "تمارة"
+  ],
+  [
+   "Tétouan",
+   "Tetouan",
+   "تطوان"
+  ],
+  [
+   "Tiflet",
+   "Tiflet",
+   "تيفلت"
+  ],
+  [
+   "Tinghir",
+   "Tinghir",
+   "تنغير"
+  ],
+  [
+   "Tiznit",
+   "Tiznit",
+   "تيزنيت"
+  ],
+  [
+   "Youssoufia",
+   "Youssoufia",
+   "اليوسفية"
+  ],
+  [
+   "Zagora",
+   "Zagora",
+   "زاكورة"
+  ]
  ]
 }
