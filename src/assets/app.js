@@ -324,4 +324,5 @@ bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttr
   catch(err){msg('err','err')}
   btn.disabled=false});
  F.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('bad')))}
+document.documentElement.classList.remove('pre');
 }

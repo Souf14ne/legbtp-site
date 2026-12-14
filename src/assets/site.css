@@ -686,3 +686,9 @@ form.f .bad{border-color:#C8473A!important;box-shadow:0 0 0 3px rgba(200,71,58,.
 .citytx h3{font-size:19px;margin:0 0 6px}
 .citytx p{font-size:15px;color:var(--mut);margin:0}
 .citytx h2{grid-column:1/-1;font-size:clamp(24px,2.6vw,32px);margin:0}
+/* accessibilité (contrastes, titres) */
+.btn.wa{background:#15803d}
+.alt .kick{color:light-dark(#B23A2E,#EB7D70)}
+footer h2.fh{color:#fff;font-size:16px;margin-bottom:14px;font-family:Archivo,Inter,sans-serif;font-weight:700;line-height:1.08}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.offs span{opacity:1}

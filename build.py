@@ -109,6 +109,9 @@ def main():
         e = html.escape
         head = [
             '<meta charset="utf-8">',
+            # évite le saut de mise en page avant que le script ait rempli la page (3 s max)
+            '<style>html.pre body{opacity:0;animation:legshow 0s 3s forwards}@keyframes legshow{to{opacity:1}}</style>',
+            '<noscript><style>html.pre body{opacity:1;animation:none}</style></noscript>',
             '<meta name="viewport" content="width=device-width, initial-scale=1">',
             f"<title>{e(title)}</title>",
             f'<meta name="description" content="{e(desc)}">',
