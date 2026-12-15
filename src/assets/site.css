@@ -46,7 +46,7 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 9
 .brand small{font-size:12px;line-height:1.25;color:var(--mut);border-left:1px solid var(--line);padding-left:12px}
 nav.main{margin-left:auto;display:flex;align-items:center;gap:4px}
 nav.main>a,nav.main .dd>button{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;background:none;border:0;font-family:inherit;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:4px}
-nav.main>a:hover,nav.main .dd>button:hover,nav.main a.on{background:var(--rose);color:var(--link)}
+nav.main>a:hover,nav.main .dd>button:hover,nav.main a.on{background:var(--rose);color:light-dark(#A83426,#EB7D70)}
 .dd{position:relative}
 .dd .menu{position:absolute;top:100%;left:0;min-width:270px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.12);display:none}
 .dd:hover .menu,.dd:focus-within .menu{display:block}
@@ -154,11 +154,11 @@ nav.main .mcta{display:none}
 .prose ul.ticks li::before{content:"";position:absolute;left:16px;top:17px;width:20px;height:20px;border-radius:50%;background:var(--co) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%2324272A' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .cols2{columns:2 320px;column-gap:16px}
 .cols2 li{break-inside:avoid;margin-bottom:10px}
-aside.box{position:sticky;top:100px;background:var(--alt);border-radius:20px;padding:26px}
-aside.box h3{font-size:19px}
-aside.box .btn{width:100%;justify-content:center;margin-top:10px}
+.box{position:sticky;top:100px;background:var(--alt);border-radius:20px;padding:26px}
+.box h3{font-size:19px}
+.box .btn{width:100%;justify-content:center;margin-top:10px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:960px){.layout{grid-template-columns:1fr}aside.box{position:static}}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.box{position:static}}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
 .tags span{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
 
@@ -533,7 +533,15 @@ header .wrap.hd{position:relative}
 .bud{display:inline-block;white-space:nowrap;font:800 14px Archivo;padding:7px 12px;border-radius:999px}
 .bud.b1{background:#FBE9E6;color:#9f3328}.bud.b2{background:#f6c9bf;color:#7d2a22}.bud.b3{background:#C8473A;color:#fff}.bud.b0{background:var(--alt);color:var(--mut);border:1px dashed var(--line)}
 .bud.m{background:var(--co);color:#24272A;min-width:44px;text-align:center}
-@media(max-width:600px){.ptab thead th{display:none}.tw{box-shadow:none}.ptab tbody tr{padding:10px 14px}}
+@media(max-width:600px){.ptab thead th{display:none}.tw{box-shadow:none}.ptab tbody tr{padding:10px 14px}
+ /* tableau empilé : une carte par ligne, le nom de la colonne au-dessus de chaque valeur */
+ table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%;box-sizing:border-box}
+ table.stack thead{display:none}
+ table.stack tbody tr{padding:14px 16px;border-bottom:1px solid var(--line)}table.stack tbody tr:last-child{border-bottom:0}
+ table.stack td{padding:3px 0;border:0}
+ table.stack td[data-th]:not([data-th=""])::before{content:attr(data-th);display:block;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+ table.stack td:first-child::before{display:none}
+ .ptab td:has(.ti){display:flex}}
 
 
 /* v5 */
@@ -606,8 +614,8 @@ html[dir=rtl] .btn svg path[d^="M5 12h14"]{transform:scaleX(-1);transform-origin
 .lang-m button[data-l=ar]{font:600 16px Cairo,'IBM Plex Sans Arabic',sans-serif}
 .lang-m button[data-l=ar] i{font:700 15px Cairo,sans-serif}
 .lang-m button:hover{background:var(--rose);color:var(--link)}
-.lang-m button[aria-pressed=true]{color:#C8473A;font-weight:700}
-.lang-m button[aria-pressed=true] i{background:#C8473A;color:#fff}
+.lang-m button[aria-checked=true]{color:#C8473A;font-weight:700}
+.lang-m button[aria-checked=true] i{background:#C8473A;color:#fff}
 html[dir=rtl] .lang-m{right:auto;left:0}
 @media(max-width:1199px){
  header{display:flex;flex-direction:column}

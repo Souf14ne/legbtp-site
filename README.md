@@ -27,3 +27,15 @@ Toute nouvelle phrase française doit exister en anglais et en arabe (dans `I18N
 
 ## Formulaire
 Les demandes sont envoyées par e-mail via FormSubmit (gratuit, sans serveur). Le destinataire se règle avec la variable `FORM_TO` du dépôt (Settings > Secrets and variables > Actions > Variables).
+
+## Tests
+
+Chaque modification envoyée sur `main` passe d'abord les tests. **Si un test échoue, le site n'est pas mis en ligne.**
+
+| Niveau | Commande | Ce qui est vérifié |
+|---|---|---|
+| Unitaires | `npm run test:unit` | Générateur (pages, titres, liens de langue, sitemap, données Google) et règles du formulaire (téléphone, e-mail, nom) |
+| Intégration | `npm run test:e2e` | Dans un vrai navigateur : chaque page dans les 3 langues (texte resté en français, débordement mobile, erreurs), navigation, menu mobile, changement de langue, formulaire (envoi simulé : succès, lent, échec) |
+| Validation | `npm run test:validation` | HTML valide, 0 lien cassé, accessibilité WCAG 2.1 AA (axe-core) sur toutes les pages, mobile et ordinateur |
+
+Installation : `npm ci` puis `npx playwright install chromium` (ou `CHROME_PATH=/chemin/vers/chrome`).

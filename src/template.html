@@ -25,10 +25,10 @@
    <img class="dk" width="89" height="48" src="{{BASE}}assets/img/logo-1.webp" alt="LEG BTP">
    <img class="lt" width="89" height="48" src="{{BASE}}assets/img/logo-2.webp" alt="LEG BTP">
   </a>
-  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="main" id="nav" aria-label="Navigation principale">
    <a href="#presentation">Présentation</a>
-   <div class="dd"><button aria-haspopup="true">Services <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></button>
+   <div class="dd"><button type="button" aria-haspopup="true">Services <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></button>
     <div class="menu">
      <a href="#etudes-geotechniques">Études géotechniques<span>Missions G1 à G5, fondations, talus</span></a>
      <a href="#expertises-techniques">Expertises techniques<span>Diagnostic des pathologies d'ouvrages</span></a>
@@ -42,7 +42,7 @@
    <a href="#blog">Blog</a>
    <a class="btn pri mcta" href="#contact">Demander un devis</a>
   </nav>
-  <div class="lang" id="lang"><button type="button" class="lang-t" aria-haspopup="true" aria-expanded="false" title="Langue · Language · اللغة"><span class="vh">Langue · Language · اللغة : </span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><b>FR</b><svg class="chev" viewBox="0 0 12 12" width="12" height="12"><path d="M2 4l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></button><div class="lang-m" role="menu"><button type="button" role="menuitemradio" data-l="fr" lang="fr" aria-pressed="true"><i>FR</i>Français</button><button type="button" role="menuitemradio" data-l="en" lang="en" aria-pressed="false"><i>EN</i>English</button><button type="button" role="menuitemradio" data-l="ar" lang="ar" aria-pressed="false"><i>ع</i>العربية</button></div></div>
+  <div class="lang" id="lang"><button type="button" class="lang-t" aria-haspopup="true" aria-expanded="false" title="Langue · Language · اللغة"><span class="vh">Langue · Language · اللغة : </span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><b>FR</b><svg class="chev" viewBox="0 0 12 12" width="12" height="12"><path d="M2 4l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></button><div class="lang-m" role="menu"><button type="button" role="menuitemradio" data-l="fr" lang="fr" aria-checked="true"><i>FR</i>Français</button><button type="button" role="menuitemradio" data-l="en" lang="en" aria-checked="false"><i>EN</i>English</button><button type="button" role="menuitemradio" data-l="ar" lang="ar" aria-checked="false"><i>ع</i>العربية</button></div></div>
   <a class="btn pri" href="#contact">Demander un devis</a>
  </div>
 </header>
@@ -235,7 +235,7 @@
    <h2>Nos valeurs</h2>
    <p>LEG BTP réalise ses missions dans le respect des règles de l'art et des normes en vigueur, en s'appuyant sur sept valeurs.</p>
   </div>
-  <aside class="box"><h3>Un projet à lancer ?</h3><p>Décrivez votre ouvrage, nous revenons vers vous avec une proposition.</p><a class="btn pri" href="#contact">Demander un devis</a><a class="btn ghost" href="https://wa.me/212668168306" target="_blank" rel="noopener">Écrire sur WhatsApp</a></aside>
+  <div class="box"><h3>Un projet à lancer ?</h3><p>Décrivez votre ouvrage, nous revenons vers vous avec une proposition.</p><a class="btn pri" href="#contact">Demander un devis</a><a class="btn ghost" href="https://wa.me/212668168306" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
  </div>
  <div class="wrap" style="padding-bottom:80px"><div class="vals" id="vals"></div></div>
  </div>
@@ -258,7 +258,7 @@
    <div class="stp"><span class="depth">Chantier</span><div class="phase" data-i="helmet">Phase 5 · Suivi</div><h3>Supervision et diagnostic</h3><ul><li>Supervision géotechnique de l'exécution des travaux.</li><li>Diagnostic géotechnique des ouvrages, sinistrés ou non.</li></ul></div>
   </div>
  </div>
- <aside class="box"><h3>Besoin d'une étude de sol ?</h3><p>Indiquez la ville, la surface et le type d'ouvrage : nous revenons vers vous avec un devis.</p><a class="btn pri" href="#contact">Demander un devis</a><a class="btn ghost" href="#blog">Lire : le prix d'une étude de sol</a></aside>
+ <div class="box"><h3>Besoin d'une étude de sol ?</h3><p>Indiquez la ville, la surface et le type d'ouvrage : nous revenons vers vous avec un devis.</p><a class="btn pri" href="#contact">Demander un devis</a><a class="btn ghost" href="#blog">Lire : le prix d'une étude de sol</a></div>
  </div></div>
 </section>
 
@@ -273,7 +273,7 @@
   <h2>Nos prestations</h2>
   <div class="igrid"><div class="it"><div class="ii" data-i="ruler"></div><div>Relevé de la structure porteuse et identification des matériaux qui la composent.</div></div><div class="it"><div class="ii" data-i="search"></div><div>Diagnostic de l'état de conservation et de la qualité des matériaux.</div></div><div class="it"><div class="ii" data-i="core"></div><div>Essais destructifs (carottages) ou non destructifs (auscultations sclérométriques et dynamiques) sur bétons.</div></div><div class="it"><div class="ii" data-i="magnet"></div><div>Localisation des armatures par pachomètre, Ferroscan ou radar et, au besoin, par saignées manuelles.</div></div><div class="it"><div class="ii" data-i="rust"></div><div>Front de carbonatation des bétons et degré de corrosion des armatures.</div></div><div class="it"><div class="ii" data-i="alert"></div><div>Relevé des anomalies et recherche de l'origine des désordres, pour proposer les bonnes solutions.</div></div><div class="it"><div class="ii" data-i="weight"></div><div>Essais de chargement sur planchers.</div></div><div class="it"><div class="ii" data-i="crack"></div><div>Surveillance de l'activité des fissures au fissuromètre.</div></div><div class="it"><div class="ii" data-i="globe"></div><div>Reconnaissances géotechniques et identification des risques menaçant les structures existantes.</div></div><div class="it"><div class="ii" data-i="tool"></div><div>Recommandations sur les méthodes de reprise ou de renforcement.</div></div></div>
  </div>
- <aside class="box"><h3>Des fissures, un doute ?</h3><p>Envoyez-nous des photos de l'ouvrage sur WhatsApp pour un premier avis.</p><a class="btn wa" href="https://wa.me/212668168306" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><a class="btn ghost" href="#contact">Demander une expertise</a></aside>
+ <div class="box"><h3>Des fissures, un doute ?</h3><p>Envoyez-nous des photos de l'ouvrage sur WhatsApp pour un premier avis.</p><a class="btn wa" href="https://wa.me/212668168306" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><a class="btn ghost" href="#contact">Demander une expertise</a></div>
  </div></div>
 </section>
 
@@ -283,7 +283,7 @@
   <p>LEG BTP accompagne aussi ses clients par une assistance technique, pour mener leurs projets dans le respect des normes en vigueur. Une mission de contrôle comprend le prélèvement des échantillons, les essais in situ, les mesures en laboratoire et la rédaction des rapports d'essai et d'interprétation.</p>
   <div class="tags"><span>Bétons</span><span>Aciers</span><span>Granulats</span><span>Compactage</span><span>Enrobés</span><span>Étanchéité</span></div>
  </div>
- <aside class="box"><h3>Un chantier à suivre ?</h3><p>Planifions ensemble les prélèvements et les essais de votre chantier.</p><a class="btn pri" href="#contact">Demander un devis</a></aside>
+ <div class="box"><h3>Un chantier à suivre ?</h3><p>Planifions ensemble les prélèvements et les essais de votre chantier.</p><a class="btn pri" href="#contact">Demander un devis</a></div>
  </div>
  <div class="wrap qcw"><h2>Nos prestations, par famille</h2><p class="lead">Toutes nos familles d'essais en un coup d'œil.</p><div class="qcgrid" id="qcg"></div></div>
  </div>
@@ -298,7 +298,7 @@
   <h2>Nos techniques</h2>
   <div class="gpts" id="gpts"></div>
  </div>
- <aside class="box"><h3>Un terrain à risque ?</h3><p>Cavités, remblais, nappe : parlons de votre site.</p><a class="btn pri" href="#contact">Demander un devis</a></aside>
+ <div class="box"><h3>Un terrain à risque ?</h3><p>Cavités, remblais, nappe : parlons de votre site.</p><a class="btn pri" href="#contact">Demander un devis</a></div>
  </div></div>
 </section>
 
@@ -367,17 +367,17 @@
    <div class="fb"><span class="tagc">Guide 2026 · Budget</span><h2>Prix d'une étude de sol au Maroc : combien prévoir avant de construire ?</h2><p>Fourchettes par type de projet, 6 facteurs de prix, délais et pièges à éviter pour ne pas payer deux fois.</p><span class="meta">23 novembre 2026 · 8 min de lecture</span></div>
   </a>
   <div class="posts">
-   <article class="post"><a href="#article-controle-qualite-sols"><div class="cv" data-cv="1"></div></a><div class="bd"><span class="tagc">Contrôle qualité</span><h3><a href="#article-controle-qualite-sols">Contrôle de la qualité des sols au Maroc : essais, étapes et choix du laboratoire</a></h3><p>Granulométrie, Proctor, CBR, densité in situ : quels essais, à quel moment et pourquoi.</p><span class="meta">9 décembre 2026 · 7 min</span></div></article>
-   <article class="post"><a href="#article-missions-g1-g5"><div class="cv" data-cv="2"></div></a><div class="bd"><span class="tagc">Normes</span><h3><a href="#article-missions-g1-g5">Missions G1 à G5 : quelle étude géotechnique pour votre projet ?</a></h3><p>La norme NF P 94-500 expliquée simplement, avec la mission à commander à chaque étape.</p><span class="meta">Nouvel article · 6 min</span></div></article>
+   <article class="post"><a href="#article-controle-qualite-sols" tabindex="-1" aria-hidden="true"><div class="cv" data-cv="1"></div></a><div class="bd"><span class="tagc">Contrôle qualité</span><h3><a href="#article-controle-qualite-sols">Contrôle de la qualité des sols au Maroc : essais, étapes et choix du laboratoire</a></h3><p>Granulométrie, Proctor, CBR, densité in situ : quels essais, à quel moment et pourquoi.</p><span class="meta">9 décembre 2026 · 7 min</span></div></article>
+   <article class="post"><a href="#article-missions-g1-g5" tabindex="-1" aria-hidden="true"><div class="cv" data-cv="2"></div></a><div class="bd"><span class="tagc">Normes</span><h3><a href="#article-missions-g1-g5">Missions G1 à G5 : quelle étude géotechnique pour votre projet ?</a></h3><p>La norme NF P 94-500 expliquée simplement, avec la mission à commander à chaque étape.</p><span class="meta">Nouvel article · 6 min</span></div></article>
   </div>
  </div></div>
 </section>
 
 <!-- Article 1 -->
 <section data-view="article-prix-etude-sol">
- <div class="phero"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> / <a href="#blog">Blog</a> / Prix d'une étude de sol</div><h1>Prix d'une étude de sol au Maroc : combien prévoir avant de construire ?</h1><p class="lead">Guide 2026 par la direction technique de LEG BTP, laboratoire géotechnique à Casablanca depuis 2007.</p><span class="meta lt">Publié le 23 novembre 2026 · Mis à jour le 12 décembre 2026 · 8 min de lecture</span></div></div>
+ <div class="phero"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> / <a href="#blog">Blog</a> / Prix d'une étude de sol</div><h1 id="t-article-prix-etude-sol">Prix d'une étude de sol au Maroc : combien prévoir avant de construire ?</h1><p class="lead">Guide 2026 par la direction technique de LEG BTP, laboratoire géotechnique à Casablanca depuis 2007.</p><span class="meta lt">Publié le 23 novembre 2026 · Mis à jour le 12 décembre 2026 · 8 min de lecture</span></div></div>
  <div class="band"><div class="wrap art">
-  <aside class="toc"><b>Sommaire</b><a href="#article-prix-etude-sol" data-to="p1">À quoi sert une étude de sol</a><a href="#article-prix-etude-sol" data-to="p2">Prix par type de projet</a><a href="#article-prix-etude-sol" data-to="p3">Ce qui fait varier le prix</a><a href="#article-prix-etude-sol" data-to="p4">Délais</a><a href="#article-prix-etude-sol" data-to="p5">Est-ce obligatoire ?</a><a href="#article-prix-etude-sol" data-to="p6">Comparer deux devis</a><a href="#article-prix-etude-sol" data-to="p7">Questions fréquentes</a></aside>
+  <nav class="toc" aria-labelledby="t-article-prix-etude-sol"><b>Sommaire</b><a href="#article-prix-etude-sol" data-to="p1">À quoi sert une étude de sol</a><a href="#article-prix-etude-sol" data-to="p2">Prix par type de projet</a><a href="#article-prix-etude-sol" data-to="p3">Ce qui fait varier le prix</a><a href="#article-prix-etude-sol" data-to="p4">Délais</a><a href="#article-prix-etude-sol" data-to="p5">Est-ce obligatoire ?</a><a href="#article-prix-etude-sol" data-to="p6">Comparer deux devis</a><a href="#article-prix-etude-sol" data-to="p7">Questions fréquentes</a></nav>
   <div class="prose ab">
    <div class="tldr"><b>En bref</b><ul><li>Villa R+1 à R+2 : en général <strong>8 000 à 20 000 DH HT</strong>.</li><li>Petit immeuble R+3 à R+5 sans sous-sol : <strong>15 000 à 35 000 DH HT</strong>.</li><li>Immeuble avec sous-sol : <strong>30 000 à 60 000 DH HT et plus</strong>.</li><li>Délai moyen : <strong>2 à 3 semaines</strong> entre la commande et le rapport.</li><li>L'étude pèse environ <strong>1 % du coût de construction</strong>.</li></ul></div>
    <h2 id="p1">À quoi sert une étude de sol avant de construire ?</h2>
@@ -424,9 +424,9 @@
 
 <!-- Article 2 -->
 <section data-view="article-controle-qualite-sols">
- <div class="phero"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> / <a href="#blog">Blog</a> / Contrôle de la qualité des sols</div><h1>Contrôle de la qualité des sols au Maroc : essais, étapes et choix du laboratoire</h1><p class="lead">Ce que vérifie un laboratoire sur un chantier, avec quels essais, et comment choisir le bon.</p><span class="meta lt">Publié le 9 décembre 2026 · 7 min de lecture</span></div></div>
+ <div class="phero"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> / <a href="#blog">Blog</a> / Contrôle de la qualité des sols</div><h1 id="t-article-controle-qualite-sols">Contrôle de la qualité des sols au Maroc : essais, étapes et choix du laboratoire</h1><p class="lead">Ce que vérifie un laboratoire sur un chantier, avec quels essais, et comment choisir le bon.</p><span class="meta lt">Publié le 9 décembre 2026 · 7 min de lecture</span></div></div>
  <div class="band"><div class="wrap art">
-  <aside class="toc"><b>Sommaire</b><a href="#article-controle-qualite-sols" data-to="q1">Définition</a><a href="#article-controle-qualite-sols" data-to="q2">Pourquoi contrôler</a><a href="#article-controle-qualite-sols" data-to="q3">Les essais</a><a href="#article-controle-qualite-sols" data-to="q4">Déroulement</a><a href="#article-controle-qualite-sols" data-to="q5">Choisir un laboratoire</a><a href="#article-controle-qualite-sols" data-to="q6">Questions fréquentes</a></aside>
+  <nav class="toc" aria-labelledby="t-article-controle-qualite-sols"><b>Sommaire</b><a href="#article-controle-qualite-sols" data-to="q1">Définition</a><a href="#article-controle-qualite-sols" data-to="q2">Pourquoi contrôler</a><a href="#article-controle-qualite-sols" data-to="q3">Les essais</a><a href="#article-controle-qualite-sols" data-to="q4">Déroulement</a><a href="#article-controle-qualite-sols" data-to="q5">Choisir un laboratoire</a><a href="#article-controle-qualite-sols" data-to="q6">Questions fréquentes</a></nav>
   <div class="prose ab">
    <div class="tldr"><b>En bref</b><ul><li>Le contrôle de la qualité des sols vérifie qu'un terrain ou un matériau répond aux exigences du projet.</li><li>Il intervient <strong>pendant les travaux</strong>, alors que l'étude géotechnique sert à <strong>concevoir</strong>.</li><li>Essais clés : granulométrie, teneur en eau, limites d'Atterberg, Proctor, densité in situ, CBR.</li><li>Critère n° 1 pour choisir : l'essai demandé figure-t-il dans la <strong>portée d'accréditation</strong> du laboratoire ?</li></ul></div>
    <h2 id="q1">Qu'est-ce que le contrôle de la qualité des sols ?</h2>
@@ -462,9 +462,9 @@
 
 <!-- Article 3 -->
 <section data-view="article-missions-g1-g5">
- <div class="phero"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> / <a href="#blog">Blog</a> / Missions G1 à G5</div><h1>Missions G1 à G5 : quelle étude géotechnique commander pour votre projet ?</h1><p class="lead">La norme NF P 94-500 découpe l'ingénierie géotechnique en cinq missions. Voici laquelle commander, et quand.</p><span class="meta lt">Nouvel article proposé · 6 min de lecture</span></div></div>
+ <div class="phero"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> / <a href="#blog">Blog</a> / Missions G1 à G5</div><h1 id="t-article-missions-g1-g5">Missions G1 à G5 : quelle étude géotechnique commander pour votre projet ?</h1><p class="lead">La norme NF P 94-500 découpe l'ingénierie géotechnique en cinq missions. Voici laquelle commander, et quand.</p><span class="meta lt">Nouvel article proposé · 6 min de lecture</span></div></div>
  <div class="band"><div class="wrap art">
-  <aside class="toc"><b>Sommaire</b><a href="#article-missions-g1-g5" data-to="m1">La norme</a><a href="#article-missions-g1-g5" data-to="m2">Les 5 missions</a><a href="#article-missions-g1-g5" data-to="m3">Que commander</a><a href="#article-missions-g1-g5" data-to="m4">Questions fréquentes</a></aside>
+  <nav class="toc" aria-labelledby="t-article-missions-g1-g5"><b>Sommaire</b><a href="#article-missions-g1-g5" data-to="m1">La norme</a><a href="#article-missions-g1-g5" data-to="m2">Les 5 missions</a><a href="#article-missions-g1-g5" data-to="m3">Que commander</a><a href="#article-missions-g1-g5" data-to="m4">Questions fréquentes</a></nav>
   <div class="prose ab">
    <div class="tldr"><b>En bref</b><ul><li>La norme <strong>NF P 94-500</strong> (révision de novembre 2013) définit 5 missions : G1, G2, G3, G4 et G5.</li><li>Pour une villa ou un petit immeuble, le minimum utile est <strong>G1 + G2</strong>, souvent réalisées ensemble.</li><li>Pendant le chantier : <strong>G3</strong> côté entreprise, <strong>G4</strong> côté maître d'ouvrage.</li><li>Bâtiment existant fissuré : <strong>G5</strong>, le diagnostic.</li></ul></div>
    <h2 id="m1">Pourquoi parler de « missions » géotechniques ?</h2>
@@ -506,12 +506,12 @@
   </div>
   <form class="f" id="form" novalidate>
    <h2 class="full" style="font-size:28px;margin:0">Demande de devis</h2>
-   <label>Nom et prénom<input id="f-nom" name="nom" autocomplete="name" required maxlength="80"></label>
-   <label>Société<input id="f-soc" name="societe" autocomplete="organization" maxlength="100"></label>
+   <label>Nom et prénom<input type="text" id="f-nom" name="nom" autocomplete="name" required maxlength="80"></label>
+   <label>Société<input type="text" id="f-soc" name="societe" autocomplete="organization" maxlength="100"></label>
    <label>E-mail<input id="f-mail" type="email" name="email" autocomplete="email" required maxlength="120" inputmode="email" spellcheck="false"></label>
    <label>Téléphone<input id="f-tel" type="tel" name="tel" autocomplete="tel" required inputmode="tel" maxlength="22" placeholder="06 12 34 56 78"></label>
    <label>Prestation<select id="f-svc" name="prestation" required><option value="" disabled selected>…</option><option value="Étude géotechnique">Étude géotechnique</option><option value="Expertise technique">Expertise technique</option><option value="Contrôle de la qualité">Contrôle de la qualité</option><option value="Étude géophysique">Étude géophysique</option><option value="Autre demande">Autre demande</option></select></label>
-   <label>Ville du projet<select id="f-ville" name="ville" required><option value="" disabled selected>…</option></select><input id="f-ville2" name="ville_autre" autocomplete="address-level2" hidden></label>
+   <label>Ville du projet<select id="f-ville" name="ville" required><option value="" disabled selected>…</option></select></label><input type="text" id="f-ville2" name="ville_autre" autocomplete="address-level2" hidden>
    <label class="full">Votre projet<textarea id="f-msg" name="message" maxlength="2000" placeholder="Type d'ouvrage, surface, nombre de niveaux, délai souhaité…"></textarea></label>
    <button class="btn pri full" type="submit" style="justify-content:center">Envoyer ma demande</button>
    <input type="text" name="_honey" class="hp-f" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -538,7 +538,7 @@
  </div>
 </footer>
 
-<button class="totop" id="totop" aria-label="Revenir en haut de la page"><svg class="ring" viewBox="0 0 50 50"><circle cx="25" cy="25" r="23" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="3"/><circle id="prog" cx="25" cy="25" r="23" fill="none" stroke="#EB7D70" stroke-width="3" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<button type="button" class="totop" id="totop" aria-label="Revenir en haut de la page"><svg class="ring" viewBox="0 0 50 50"><circle cx="25" cy="25" r="23" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="3"/><circle id="prog" cx="25" cy="25" r="23" fill="none" stroke="#EB7D70" stroke-width="3" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <a class="fab" href="https://wa.me/212668168306" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
 
 <script>window.LEG={base:"{{BASE}}",env:"{{ENV}}",form:"{{FORM}}"};</script>

@@ -175,7 +175,7 @@ document.getElementById('cb1').innerHTML=SEAL_ISO('sc1');document.getElementById
 document.getElementById('fseals').innerHTML=SEAL_ISO('sf1')+SEAL_LAB('sf2');
 document.querySelectorAll('[data-i]').forEach(e=>{const s=IC[e.dataset.i];if(s)e.insertAdjacentHTML('afterbegin',s)});
 let k=0;document.querySelectorAll('.phero .wrap').forEach(w0=>{if(w0.closest('[data-view=certifications]'))return;const w=w0.querySelector('.pt')||w0;k++;w.insertAdjacentHTML('beforeend',`<div class="pcert"><a href="#certifications">${SEAL_ISO('ph'+k+'a')}Accrédité NM ISO/CEI 17025</a><a href="#certifications">${SEAL_LAB('ph'+k+'b')}Qualifié LAB/29, ministère de l'Équipement</a></div>`)});
-document.querySelectorAll('aside.box').forEach((a,i)=>a.insertAdjacentHTML('beforeend',`<div class="asc"><div class="two">${SEAL_ISO('as'+i+'a')}${SEAL_LAB('as'+i+'b')}</div><div><b>Laboratoire accrédité ISO 17025</b> et qualifié LAB/29 par le ministère de l'Équipement.</div></div>`));
+document.querySelectorAll('.box').forEach((a,i)=>a.insertAdjacentHTML('beforeend',`<div class="asc"><div class="two">${SEAL_ISO('as'+i+'a')}${SEAL_LAB('as'+i+'b')}</div><div><b>Laboratoire accrédité ISO 17025</b> et qualifié LAB/29 par le ministère de l'Équipement.</div></div>`));
 document.getElementById('ouv1').innerHTML=OUVHTML;document.getElementById('ouv2').innerHTML=OUVHTML;
 document.getElementById('eqs').innerHTML=EQHTML;
 const ORGD=[['t1',[['Directeur technique','Pilotage des études','d',1],['Directeur qualité','Système ISO 17025','d',1]]],['t2',[['Ingénieurs','Géotechniciens et ingénieurs structures, diplômés des grandes écoles','i'],['Responsables de dossier','Interprétation des résultats et rapports d\'essai','i'],['Responsable laboratoire','Organisation des essais','i'],['Responsable métrologie','Étalonnage et vérification du matériel','i']]],['t3',[['Techniciens laboratoire','Essais en laboratoire','t'],['Techniciens chantier','Suivi des chantiers','t']]]];
@@ -222,7 +222,7 @@ function isLeaf(el){for(const c of el.querySelectorAll('*')){if(c.namespaceURI!=
 function walkT(el){const tn=el.tagName.toUpperCase();
  if(['SCRIPT','STYLE','NOSCRIPT','TEMPLATE'].includes(tn)||el.classList?.contains('lang'))return;
  if(el.namespaceURI!==NS_H){if((tn==='TEXT'&&!el.querySelector('textPath'))||tn==='TEXTPATH'){const k=nrm(el.textContent);if(I18N[k])TR.push({el,k,o:el.textContent,t:'x'});return}for(const c of el.children)walkT(c);return}
- if(nrm(el.textContent)&&isLeaf(el)){const k=nrm(unpath(el.innerHTML));if(I18N[k])TR.push({el,k,o:el.innerHTML,t:'h'});return}
+ if(nrm(el.textContent)&&isLeaf(el)){const k=nrm(unpath(el.innerHTML).replace(/&nbsp;/g,' '));if(I18N[k])TR.push({el,k,o:el.innerHTML,t:'h'});return}
  for(const n of el.childNodes)if(n.nodeType===3){const k=nrm(n.textContent);if(I18N[k])TR.push({el:n,k,o:n.textContent,t:'n'})}
  for(const c of el.children)walkT(c)}
 const TITLES={fr:'LEG BTP, laboratoire géotechnique accrédité à Casablanca | Études de sol Maroc',en:'LEG BTP, accredited geotechnical laboratory in Casablanca | Soil studies Morocco',ar:'LEG BTP، مختبر جيوتقني معتمد بالدار البيضاء | دراسات التربة بالمغرب'};
@@ -236,15 +236,18 @@ function setLang(l){
   else x.el.textContent=v}
  const H=document.documentElement;H.lang=l;H.dir=l==='ar'?'rtl':'ltr';
  if(l==='ar'&&!arFont){arFont=true;const k=document.createElement('link');k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';document.head.appendChild(k)}
- document.querySelectorAll('.lang button[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));const lt=document.querySelector('.lang-t b');if(lt)lt.textContent=l==='ar'?'ع':l.toUpperCase();
+ document.querySelectorAll('.lang button[data-l]').forEach(b=>b.setAttribute('aria-checked',b.dataset.l===l));const lt=document.querySelector('.lang-t b');if(lt)lt.textContent=l==='ar'?'ع':l.toUpperCase();
  try{localStorage.setItem('leg-lang',l)}catch(e){}
+ labelTables();
 }
+/* tableaux empilés sur mobile : chaque cellule reçoit le nom de sa colonne */
+function labelTables(){document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>{td.dataset.th=hs[i]||''}))})}
 function fixLinks(){document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');
  if(h[0]==='#'){const m=h.slice(1).match(/^(.*?)(?:-(fr|en|ar))?$/);if(views.includes(m[1]))a.setAttribute('href',url(m[1],m[2]||LANG))}
  else{const m=h.match(PATH_RE);if(m&&m[1]!==LANG)a.setAttribute('href',url(m[2]||'accueil',LANG))}})}
 function seo(){const l=LANG,base='https://legbtp.ma/',p=VIEW==='accueil'?'':VIEW+'/';
  const sec=document.querySelector(`section[data-view="${VIEW}"]`),h1=sec&&sec.querySelector('h1');
- document.title=VIEW==='accueil'||!h1?TITLES[l]:nrm(h1.textContent)+' | LEG BTP';
+ const st=SITE.seo_titles&&SITE.seo_titles[VIEW];document.title=st?st[LIX(l)]:VIEW==='accueil'||!h1?TITLES[l]:nrm(h1.textContent)+' | LEG BTP';
  const dsc=(SITE.descriptions&&SITE.descriptions[VIEW])?SITE.descriptions[VIEW][LIX(l)]:(l==='fr'?DESC0:I18N[nrm(DESC0)][LI[l]]);
  document.querySelector('meta[name=description]').content=dsc;
  const sm=(p,v)=>{const e=document.querySelector(`meta[property="${p}"],meta[name="${p}"]`);if(e)e.content=v};
@@ -276,7 +279,7 @@ function I18N_INIT(){
  if(hm&&(views.includes(hm[1])||(hm[2]&&hm[1]===''))){location.replace(url(hm[1]||'accueil',hm[2]||l));return false}
  if(!pm){let s=null;try{s=localStorage.getItem('leg-lang')}catch(e){}
   if(s==='en'||s==='ar'){location.replace(url('accueil',s));return false}}
- if(l!=='fr')setLang(l);
+ if(l!=='fr')setLang(l);else labelTables();
  document.querySelectorAll('.lang button[data-l]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;try{localStorage.setItem('leg-lang',l)}catch(e){}LG.classList.remove('open');if(l!==LANG)location.href=url(VIEW,l)}));
  const lgt=LG.querySelector('.lang-t');lgt.addEventListener('click',e=>{e.stopPropagation();const o=LG.classList.toggle('open');lgt.setAttribute('aria-expanded',o);nav.classList.remove('open');bg.setAttribute('aria-expanded','false')});
  document.addEventListener('click',e=>{if(!e.target.closest('#lang')){LG.classList.remove('open');lgt.setAttribute('aria-expanded','false')}});
@@ -320,29 +323,18 @@ bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttr
  city.appendChild(og(T('grp_off'),CI.slice(0,3)));
  city.appendChild(og(T('grp_all'),CI.slice().sort((x,y)=>coll.compare(x[LX],y[LX]))));
  city.appendChild(new Option(T('other'),'__autre'));
- other.placeholder=T('ph_other');
+ other.placeholder=T('ph_other');other.setAttribute('aria-label',T('ph_other'));
  city.addEventListener('change',()=>{const o=city.value==='__autre';other.hidden=!o;if(o)other.focus();check(city)});
  /* messages d'erreur sous chaque champ */
  const err={};[nom,soc,mail,tel,svc,city,txt].forEach(el=>{const s=document.createElement('small');s.className='ferr';s.id='e-'+el.id;s.setAttribute('aria-live','polite');(el===city?other:el).after(s);err[el.id]=s;el.setAttribute('aria-describedby',s.id)});
  const cnt=document.createElement('small');cnt.className='fcnt';txt.after(cnt);
  const upd=()=>{cnt.textContent=txt.value.length.toLocaleString(LANG==='ar'?'ar-MA':LANG)+' / '+(2000).toLocaleString(LANG==='ar'?'ar-MA':LANG)};txt.addEventListener('input',upd);upd();
  /* téléphone : Maroc (05, 06, 07 ou +212) ou international (+, 8 à 15 chiffres) */
- const telInfo=v=>{v=v.trim();if(!v)return{e:'req_tel'};if(/[^\d\s.\-()+]/.test(v)||/.\+/.test(v))return{e:'tel_chars'};
-  let d=v.replace(/\D/g,'');const intl=v.startsWith('+')||d.startsWith('00');if(d.startsWith('00'))d=d.slice(2);
-  if(intl&&!d.startsWith('212')){if(d.length<8)return{e:'tel_intl'};if(d.length>15)return{e:'tel_long',n:d.length-15};return{ok:'+'+d}}
-  let n=intl?d.slice(3):d;if(intl&&n.startsWith('0'))n=n.slice(1);if(!intl){if(!n.startsWith('0'))return n.length>=9&&/^[5-7]/.test(n)?{e:'tel_short',n:1}:{e:'tel_prefix'};n=n.slice(1)}
-  if(n&&!/^[5-7]/.test(n))return{e:'tel_prefix'};if(n.length<9)return{e:'tel_short',n:9-n.length};if(n.length>9)return{e:'tel_long',n:n.length-9};return{ok:'+212'+n}};
- const fmtTel=v=>{const d=v.replace(/\D/g,'');if(v.trim().startsWith('+212')){const n=d.slice(3).replace(/^0/,'');return ('+212 '+[n.slice(0,1),n.slice(1,3),n.slice(3,5),n.slice(5,7),n.slice(7,9),n.slice(9)].filter(Boolean).join(' ')).trim()}
-  if(v.trim().startsWith('+')||d.startsWith('00'))return v;return d.replace(/(\d{2})(?=\d)/g,'$1 ').trim()};
+ const {telInfo,fmtTel,RE_MAIL,suggest,NAME}=LEGRULES;
  tel.addEventListener('input',()=>{if(tel.selectionStart===tel.value.length){const f=fmtTel(tel.value);if(f!==tel.value)tel.value=f}});
  /* e-mail : format + suggestion de faute de frappe */
- const RE_MAIL=/^(?!.*\.\.)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i;
- const DOM=['gmail.com','hotmail.com','hotmail.fr','outlook.com','outlook.fr','yahoo.com','yahoo.fr','live.fr','live.com','icloud.com','menara.ma'];
- const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let k=1;k<=b.length;k++){const t=m[k];m[k]=Math.min(m[k]+1,m[k-1]+1,p+(a[i-1]===b[k-1]?0:1));p=t}}return m[b.length]};
  const dym=document.createElement('button');dym.type='button';dym.className='dym';dym.hidden=true;mail.after(dym);
  dym.addEventListener('click',()=>{mail.value=dym.dataset.v;dym.hidden=true;check(mail)});
- const suggest=v=>{const [u,dm]=v.split('@');if(!dm||DOM.includes(dm))return'';let best='',bd=3;for(const x of DOM){const s=lev(dm,x);if(s<bd){bd=s;best=x}}return best&&bd<=2?u+'@'+best:''};
- const NAME=/^[\p{L}\p{M}][\p{L}\p{M}' ’.\-]*$/u;
  function rule(el){const v=el.value.trim();
   switch(el){case nom:return !v?['req_name']:(v.length<2||v.length>80||!NAME.test(v))?['bad_name']:null;
    case soc:return v.length>100?['long_soc']:null;

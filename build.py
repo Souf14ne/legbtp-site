@@ -52,6 +52,7 @@ def main():
     site = json.loads((SRC / "data/site.json").read_text(encoding="utf-8"))
     tpl = (SRC / "template.html").read_text(encoding="utf-8")
     js = (SRC / "assets/app.js").read_text(encoding="utf-8")
+    js = (SRC / "assets/rules.js").read_text(encoding="utf-8") + "\n" + js
     ver = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M")
 
     # --- dictionnaire de traduction (repris de la maquette) + nouvelles phrases
@@ -82,7 +83,7 @@ def main():
     cr = ["© 2026 LEG BTP. Tous droits réservés.", "© 2026 LEG BTP. All rights reserved.", "© 2026 LEG BTP. جميع الحقوق محفوظة."]
     # le bloc .legal est traduit d'un seul tenant (tous ses enfants sont en ligne)
     tr(*[f'<span>{cr[i]}</span><span class="lgl"><a href="#mentions-legales">{ft[0][i]}</a> · <a href="#confidentialite">{ft[1][i]}</a></span>' for i in range(3)])
-    sitedata = {"descriptions": site["descriptions"], "form": site["form"], "cities": site["cities_list"]}
+    sitedata = {"descriptions": site["descriptions"], "seo_titles": site.get("seo_titles", {}), "form": site["form"], "cities": site["cities_list"]}
     js = js.replace("/*{{SITEDATA}}*/{}", json.dumps(sitedata, ensure_ascii=False))
     js = js.replace(m.group(0), m.group(0) + "\nObject.assign(I18N," + json.dumps(add, ensure_ascii=False) + ");")
     i18n.update(add)
@@ -136,7 +137,8 @@ def main():
         return f"{root}{l}/" + ("" if v == "accueil" else v + "/")
 
     def page(v, l, noindex=False):
-        title = TITLES[l] if v == "accueil" else f"{t(h1[v], l)} | LEG BTP"
+        st = site.get("seo_titles", {}).get(v)
+        title = st[LANGS.index(l)] if st else (TITLES[l] if v == "accueil" else f"{t(h1[v], l)} | LEG BTP")
         desc = site["descriptions"][v][LANGS.index(l)]
         canon = url(v, l, CANON)
         here = url(v, l, pub)
@@ -212,6 +214,10 @@ def main():
                            {"@type": "LocalBusiness", "name": "LEG BTP Marrakech", "address": {"@type": "PostalAddress", "addressLocality": "Marrakech", "addressCountry": "MA"}}]}]}
         pre = re.sub(r'<script type="application/ld\+json" id="ld">.*?</script>',
                      lambda _: '<script type="application/ld+json" id="ld">' + json.dumps(ld, ensure_ascii=False) + "</script>", pre, flags=re.S)
+        # numéro de téléphone insécable (il ne se coupe pas en fin de ligne)
+        pre = re.sub(r'(<a href="tel:[^"]+"[^>]*>)(.*?)(</a>)',
+                     lambda mm: mm.group(1) + re.sub(r'(?<=>)([^<]+)|^([^<]+)', lambda n: n.group(0).replace(" ", "\u00a0") if re.search(r"\d \d", n.group(0)) else n.group(0), mm.group(2)) + mm.group(3),
+                     pre, flags=re.S)
         return pre + post
 
     pages = []

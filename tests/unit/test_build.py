@@ -1,0 +1,104 @@
+"""Tests unitaires du générateur : python3 -m unittest discover -s tests/unit"""
+import html, json, re, subprocess, sys, tempfile, unittest, xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+LANGS = ["fr", "en", "ar"]
+
+
+def build(env, base, url):
+    out = Path(tempfile.mkdtemp()) / "dist"
+    subprocess.run([sys.executable, str(ROOT / "build.py"), "--env", env, "--base", base, "--url", url,
+                    "--form", "test@example.com", "--out", str(out)], check=True, capture_output=True)
+    return out
+
+
+class Donnees(unittest.TestCase):
+    site = json.loads((ROOT / "src/data/site.json").read_text(encoding="utf-8"))
+    tpl = (ROOT / "src/template.html").read_text(encoding="utf-8")
+
+    def test_chaque_vue_a_une_description_dans_les_3_langues(self):
+        views = set(re.findall(r'<section data-view="([^"]+)">', self.tpl)) | {"mentions-legales", "confidentialite"}
+        for v in views:
+            d = self.site["descriptions"].get(v)
+            self.assertIsNotNone(d, v)
+            self.assertEqual(len(d), 3, v)
+            for x in d:
+                self.assertTrue(40 <= len(x) <= 200, f"{v}: description de {len(x)} caractères")
+
+    def test_toutes_les_phrases_ajoutees_existent_en_3_langues(self):
+        def walk(o, path):
+            if isinstance(o, list) and len(o) >= 3 and all(isinstance(x, str) for x in o[-3:]) and len(o) <= 4:
+                for x in o[-3:]:
+                    self.assertTrue(x.strip(), path)
+            elif isinstance(o, dict):
+                for k, v in o.items():
+                    walk(v, f"{path}.{k}")
+            elif isinstance(o, list):
+                for i, v in enumerate(o):
+                    walk(v, f"{path}[{i}]")
+        walk(self.site["legal"], "legal")
+
+    def test_villes(self):
+        c = self.site["cities_list"]
+        self.assertEqual([x[0] for x in c[:3]], ["Casablanca", "Fès", "Marrakech"])
+        self.assertEqual(len({x[0] for x in c}), len(c), "ville en double")
+        for x in c:
+            self.assertEqual(len(x), 3)
+
+
+class Generation(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.test = build("test", "/legbtp-site/", "https://souf14ne.github.io/legbtp-site/")
+        cls.prod = build("prod", "/", "https://legbtp.ma/")
+
+    def pages(self, out):
+        return sorted(p for p in out.rglob("index.html") if p.parent != out)
+
+    def test_nombre_de_pages(self):
+        views = len(re.findall(r'<section data-view="', (ROOT / "src/template.html").read_text())) + 2
+        for out in (self.test, self.prod):
+            self.assertEqual(len(self.pages(out)), views * 3)
+            for f in ("index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "site.webmanifest"):
+                self.assertTrue((out / f).exists(), f)
+
+    def test_balises_de_chaque_page(self):
+        for out, env in ((self.test, "test"), (self.prod, "prod")):
+            for p in self.pages(out):
+                h = p.read_text(encoding="utf-8")
+                rel = p.relative_to(out).as_posix()
+                lang = rel.split("/")[0]
+                self.assertNotIn("{{", h, rel)
+                self.assertIn(f'<html lang="{lang}"', h, rel)
+                self.assertIn('dir="rtl"' if lang == "ar" else 'dir="ltr"', h, rel)
+                title = re.search(r"<title>(.*?)</title>", h).group(1)
+                self.assertTrue(10 <= len(html.unescape(title)) <= 70, f"{rel}: titre {title!r} trop long pour Google")
+                canon = re.search(r'<link rel="canonical" id="canon" href="([^"]+)"', h).group(1)
+                self.assertEqual(canon, "https://legbtp.ma/" + rel.replace("index.html", ""), rel)
+                for x in LANGS + ["x-default"]:
+                    self.assertIn(f'hreflang="{x}"', h, rel)
+                robots = re.search(r'<meta name="robots" content="([^"]+)"', h).group(1)
+                self.assertEqual(robots.startswith("noindex"), env == "test", rel)
+                self.assertEqual('class="demo"' in h, env == "test", rel)
+                ld = re.search(r'<script type="application/ld\+json" id="ld">(.*?)</script>', h, re.S).group(1)
+                self.assertEqual(json.loads(ld)["@graph"][0]["name"], "LEG BTP")
+                self.assertEqual(h.count('class="show"'), 1, rel)
+                self.assertNotIn('href="#', re.sub(r'data-to="[^"]*"', "", h.split("<script>window.LEG")[0]).replace('href="#main"', ""), rel)
+
+    def test_sitemap_et_robots(self):
+        sm = ET.parse(self.prod / "sitemap.xml").getroot()
+        locs = [u.find("{http://www.sitemaps.org/schemas/sitemap/0.9}loc").text for u in sm]
+        self.assertEqual(len(locs), len(self.pages(self.prod)))
+        self.assertTrue(all(l.startswith("https://legbtp.ma/") for l in locs))
+        self.assertIn("Sitemap: https://legbtp.ma/sitemap.xml", (self.prod / "robots.txt").read_text())
+        self.assertNotIn("Sitemap:", (self.test / "robots.txt").read_text())
+
+    def test_regles_du_formulaire_incluses(self):
+        js = (self.prod / "assets/app.js").read_text(encoding="utf-8")
+        self.assertTrue(js.startswith("/* Règles de saisie"))
+        self.assertIn("LEGRULES", js)
+
+
+if __name__ == "__main__":
+    unittest.main()

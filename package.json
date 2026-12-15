@@ -1,0 +1,16 @@
+{
+  "name": "legbtp-site",
+  "private": true,
+  "description": "Site LEG BTP : outils de test (le site lui-même n'a aucune dépendance)",
+  "scripts": {
+    "test:unit": "python3 -m unittest discover -s tests/unit && node --test tests/unit/*.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs",
+    "test:validation": "node tests/validation/validate.mjs",
+    "test": "npm run test:unit && npm run test:e2e && npm run test:validation"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "html-validate": "11.29.0",
+    "playwright": "1.63.0"
+  }
+}

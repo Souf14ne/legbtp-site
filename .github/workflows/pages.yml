@@ -1,8 +1,9 @@
-name: Publier le site de test (GitHub Pages)
+name: Tester puis publier le site de test (GitHub Pages)
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,11 +12,36 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  tests:
+    name: Tests (unitaires, intégration, validation)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Navigateur pour les tests
+        run: npx playwright install --with-deps chromium
+      - name: Tests unitaires
+        run: npm run test:unit
+      - name: Tests d'intégration
+        run: npm run test:e2e
+      - name: Tests de validation (HTML, liens, accessibilité)
+        run: npm run test:validation
+
   build:
+    name: Construction
+    needs: tests
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +59,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
   deploy:
+    name: Mise en ligne
     needs: build
     runs-on: ubuntu-latest
     environment:
