@@ -71,7 +71,7 @@ test('pied de page : liens légaux dans la bonne langue', async () => {
   for (const l of ['fr', 'en', 'ar']) {
     await page.goto(origin + BASE + l + '/');
     const hrefs = await page.$$eval('footer .lgl a', as => as.map(a => a.getAttribute('href')));
-    assert.deepEqual(hrefs, [BASE + l + '/mentions-legales/', BASE + l + '/confidentialite/']);
+    assert.deepEqual(hrefs, [BASE + l + '/mentions-legales/', BASE + l + '/conditions-generales/', BASE + l + '/confidentialite/']);
   }
   await ctx.close();
 });

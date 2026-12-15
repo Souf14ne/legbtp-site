@@ -9,7 +9,7 @@ before(async () => { ({ srv, origin } = await serve(build('test'))); b = await b
 after(async () => { await b?.close(); srv?.close(); });
 
 // textes identiques en français et dans l'autre langue, mais qui ne sont pas à traduire
-const SAME = /^(Classification$|Langue · Language|Phase \d · Investigations|LEG BTP|\+212|0\d|[\d\s.,:+\-–/%()]+$|NM ISO|ISO|LAB|SEMAC|AL 112|contact@|Laboratoire des Experts en Géotechnique|38, rue 1|MPa|G[1-5]|NF P|CBR|MASW|Cross Hole|Proctor|LCPC|Lugeon|Ménard|Lefranc)/;
+const SAME = /^(Classification$|\d+\. Force majeure$|Langue · Language|Phase \d · Investigations|LEG BTP|\+212|0\d|[\d\s.,:+\-–/%()]+$|NM ISO|ISO|LAB|SEMAC|AL 112|contact@|Laboratoire des Experts en Géotechnique|38, rue 1|MPa|G[1-5]|NF P|CBR|MASW|Cross Hole|Proctor|LCPC|Lugeon|Ménard|Lefranc)/;
 
 async function visible(page) {
   return page.evaluate(() => {

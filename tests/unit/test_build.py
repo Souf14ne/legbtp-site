@@ -18,7 +18,7 @@ class Donnees(unittest.TestCase):
     tpl = (ROOT / "src/template.html").read_text(encoding="utf-8")
 
     def test_chaque_vue_a_une_description_dans_les_3_langues(self):
-        views = set(re.findall(r'<section data-view="([^"]+)">', self.tpl)) | {"mentions-legales", "confidentialite"}
+        views = set(re.findall(r'<section data-view="([^"]+)">', self.tpl)) | {k for k in self.site["legal"] if k not in ("form_note", "footer")}
         for v in views:
             d = self.site["descriptions"].get(v)
             self.assertIsNotNone(d, v)
@@ -57,7 +57,9 @@ class Generation(unittest.TestCase):
         return sorted(p for p in out.rglob("index.html") if p.parent != out)
 
     def test_nombre_de_pages(self):
-        views = len(re.findall(r'<section data-view="', (ROOT / "src/template.html").read_text())) + 2
+        site = json.loads((ROOT / "src/data/site.json").read_text(encoding="utf-8"))
+        legal = [k for k in site["legal"] if k not in ("form_note", "footer")]
+        views = len(re.findall(r'<section data-view="', (ROOT / "src/template.html").read_text())) + len(legal)
         for out in (self.test, self.prod):
             self.assertEqual(len(self.pages(out)), views * 3)
             for f in ("index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "site.webmanifest"):

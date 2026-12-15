@@ -69,7 +69,8 @@ def main():
         tr(*names)
         tr(*texts)
     lg = site["legal"]
-    for key in ("mentions-legales", "confidentialite"):
+    LEGAL = ("mentions-legales", "conditions-generales", "confidentialite")
+    for key in LEGAL:
         pg = lg[key]
         tr(*pg["crumb"]); tr(*pg["h1"]); tr(*pg["lead"])
         home = ["Accueil", "Home", "الرئيسية"]
@@ -82,7 +83,7 @@ def main():
     ft = lg["footer"]
     cr = ["© 2026 LEG BTP. Tous droits réservés.", "© 2026 LEG BTP. All rights reserved.", "© 2026 LEG BTP. جميع الحقوق محفوظة."]
     # le bloc .legal est traduit d'un seul tenant (tous ses enfants sont en ligne)
-    tr(*[f'<span>{cr[i]}</span><span class="lgl"><a href="#mentions-legales">{ft[0][i]}</a> · <a href="#confidentialite">{ft[1][i]}</a></span>' for i in range(3)])
+    tr(*[f'<span>{cr[i]}</span><span class="lgl"><a href="#mentions-legales">{ft[0][i]}</a> · <a href="#conditions-generales">{ft[1][i]}</a> · <a href="#confidentialite">{ft[2][i]}</a></span>' for i in range(3)])
     sitedata = {"descriptions": site["descriptions"], "seo_titles": site.get("seo_titles", {}), "form": site["form"], "cities": site["cities_list"]}
     js = js.replace("/*{{SITEDATA}}*/{}", json.dumps(sitedata, ensure_ascii=False))
     js = js.replace(m.group(0), m.group(0) + "\nObject.assign(I18N," + json.dumps(add, ensure_ascii=False) + ");")
@@ -115,16 +116,21 @@ def main():
                 '<div class="band"><div class="wrap"><div class="prose legalp">']
         ul = False
         for kind, fr, *_ in pg["blocks"]:
+            if kind == "legend" and a.env != "test":
+                continue  # la légende du surlignage n'apparaît que sur le site de test
             if kind == "li" and not ul:
                 out_.append('<ul>'); ul = True
             if kind != "li" and ul:
                 out_.append('</ul>'); ul = False
-            out_.append(f"<{kind}>{fr}</{kind}>")
+            tag = {"box": 'p class="vbox"', "legend": 'p class="tbcl"'}.get(kind, kind)
+            out_.append(f"<{tag}>{fr}</{tag.split()[0]}>")
         if ul:
             out_.append('</ul>')
         out_.append('</div></div></div></section>')
         return "\n".join(out_)
-    tpl = tpl.replace("{{LEGAL}}", legal_page("mentions-legales") + "\n\n" + legal_page("confidentialite"))
+    tpl = tpl.replace("{{LEGAL}}", "\n\n".join(legal_page(k) for k in ("mentions-legales", "conditions-generales", "confidentialite")))
+    if a.env == "prod" and 'class="tbc"' in tpl:
+        print("ATTENTION : des informations surlignées « à compléter par LEG » restent dans les pages légales")
     tpl = tpl.replace("{{FORMNOTE}}", site["legal"]["form_note"][0])
 
     views = re.findall(r'<section data-view="([^"]+)">', tpl)
