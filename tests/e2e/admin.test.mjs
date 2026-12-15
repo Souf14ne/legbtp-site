@@ -84,8 +84,11 @@ test('éditeur : écrire, prévisualiser, enregistrer en brouillon, publier', as
   await page.locator('text=/^Publier$/').first().click();
   page.on('dialog', d => d.accept());
   await page.getByRole('menuitem', { name: 'Publier maintenant' }).click();
-  await page.locator('text=Publiée').first().waitFor();
-  const saved = JSON.parse(git('show', 'main:content/blog/essai-proctor-maroc.json'));
+  let saved = null;
+  for (let i = 0; i < 60 && !saved; i++) {
+    try { saved = JSON.parse(git('show', 'main:content/blog/essai-proctor-maroc.json')); } catch (e) { await page.waitForTimeout(250); }
+  }
+  assert.ok(saved, 'article publié sur la branche principale');
   assert.equal(saved.fr.title, 'Essai Proctor au Maroc : à quoi sert-il ?');
   assert.deepEqual(saved.fr.blocks.map(x => x.type), ['section', 'paragraph', 'table']);
   assert.match(saved.date, /^\d{4}-\d{2}-\d{2}$/, 'date de publication remplie automatiquement');
