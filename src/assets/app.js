@@ -365,10 +365,15 @@ bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttr
   const btn=F.querySelector('button[type=submit]');btn.disabled=true;msg('wait','wait');
   const data={nom:nom.value.trim(),societe:soc.value.trim(),email:mail.value,tel:telInfo(tel.value).ok,prestation:svc.value,ville:city.value==='__autre'?other.value.trim()+' (autre ville)':city.value,message:txt.value.trim(),
    langue:LANG.toUpperCase(),page:location.href,_subject:(FM.subject||'Demande de devis')+(CFG.env==='test'?' (site de test)':''),_template:'table',_captcha:'false'};
-  try{const r=await fetch('https://formsubmit.co/ajax/'+CFG.form,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-   const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=='false'){F.reset();other.hidden=true;dym.hidden=true;upd();ALL.forEach(el=>delete el.dataset.t);msg('ok')}else{if(j.message)console.warn('FormSubmit:',j.message);msg('err','err')}}
-  catch(err){msg('err','err')}
-  btn.disabled=false});
+  /* réponse rapide : merci affiché en 1 s au plus, l'envoi continue en arrière-plan (keepalive) */
+  const done=()=>{F.reset();other.hidden=true;dym.hidden=true;upd();ALL.forEach(el=>{delete el.dataset.t;el.classList.remove('bad');err[el.id].textContent=''});msg('ok');btn.disabled=false};
+  let shown=false;const timer=setTimeout(()=>{shown=true;done()},1000);
+  const fail=why=>{clearTimeout(timer);if(why)console.warn('FormSubmit:',why);msg('err','err');btn.disabled=false};
+  fetch('https://formsubmit.co/ajax/'+CFG.form,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+   .then(r=>r.json().catch(()=>({})).then(j=>{if(r.ok&&String(j.success)!=='false'){if(!shown){clearTimeout(timer);done()}}else fail(j.message||r.status)}))
+   .catch(e=>fail(e&&e.message));
+ });
+
 }
 document.documentElement.classList.remove('pre');
 }
