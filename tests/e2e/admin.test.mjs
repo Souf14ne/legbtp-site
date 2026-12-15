@@ -20,6 +20,7 @@ before(async () => {
   // copie de travail : les articles actuels, commités sur main
   fs.cpSync(path.join(ROOT, 'content'), path.join(repo, 'content'), { recursive: true });
   execFileSync('git', ['init', '-q', '-b', 'main', repo]);
+  execFileSync('git', ['-C', repo, 'config', 'user.name', 'test']); execFileSync('git', ['-C', repo, 'config', 'user.email', 'test@example.com']);
   git('add', '-A'); git('commit', '-qm', 'articles');
   // site construit avec la copie locale de Decap CMS (aucun appel extérieur)
   execFileSync('python3', [path.join(ROOT, 'build.py'), '--env', 'test', '--base', BASE, '--url', 'https://souf14ne.github.io/legbtp-site/',
