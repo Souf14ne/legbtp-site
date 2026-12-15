@@ -14,7 +14,7 @@ const req = createRequire(import.meta.url);
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'cms-repo-'));
 const out = path.join(ROOT, 'test-results', 'dist-admin');
 const git = (...a) => execFileSync('git', ['-C', repo, '-c', 'user.name=test', '-c', 'user.email=test@example.com', ...a], { encoding: 'utf8' });
-let srv, origin, b, decap;
+let srv, origin, b, decap, decapLog = '';
 
 before(async () => {
   // copie de travail : les articles actuels, commités sur main
@@ -25,7 +25,8 @@ before(async () => {
   execFileSync('python3', [path.join(ROOT, 'build.py'), '--env', 'test', '--base', BASE, '--url', 'https://souf14ne.github.io/legbtp-site/',
     '--form', 'test@example.com', '--out', out, '--decap', BASE + 'admin/decap/decap-cms.js']);
   fs.cpSync(path.dirname(req.resolve('decap-cms/dist/decap-cms.js')), path.join(out, 'admin/decap'), { recursive: true });
-  decap = spawn(process.execPath, [req.resolve('decap-server/dist/index.js')], { env: { ...process.env, MODE: 'git', GIT_REPO_DIRECTORY: repo, PORT: '8081', GIT_AUTHOR_NAME: 'test', GIT_AUTHOR_EMAIL: 'test@example.com', GIT_COMMITTER_NAME: 'test', GIT_COMMITTER_EMAIL: 'test@example.com' }, stdio: 'ignore' });
+  decap = spawn(process.execPath, [req.resolve('decap-server/dist/index.js')], { env: { ...process.env, MODE: 'git', GIT_REPO_DIRECTORY: repo, PORT: '8081', GIT_AUTHOR_NAME: 'test', GIT_AUTHOR_EMAIL: 'test@example.com', GIT_COMMITTER_NAME: 'test', GIT_COMMITTER_EMAIL: 'test@example.com' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  decap.stdout.on('data', d => { decapLog += d; }); decap.stderr.on('data', d => { decapLog += d; });
   for (let i = 0; i < 50; i++) {
     try { const r = await fetch('http://localhost:8081/api/v1', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"action":"info"}' }); if (r.ok) break; } catch (e) { /* démarrage */ }
     await new Promise(r => setTimeout(r, 200));
@@ -67,7 +68,11 @@ test('éditeur : écrire, prévisualiser, enregistrer en brouillon, publier', as
 
   // brouillon : enregistré à part, rien n'est publié
   await page.locator('button:has-text("Enregistrer")').first().click();
-  await page.locator('text=Statut: Brouillon').waitFor();
+  await page.locator('text=Statut: Brouillon').waitFor({ timeout: 20000 }).catch(async e => {
+    await page.screenshot({ path: path.join(ROOT, 'test-results', 'admin-echec.png') });
+    console.log('--- page ---\n' + (await page.locator('body').innerText()).slice(0, 1500) + '\n--- serveur ---\n' + decapLog.slice(-3000) + '\n--- erreurs ---\n' + errors.join('\n'));
+    throw e;
+  });
   assert.match(git('branch'), /cms\/blog\/essai-proctor-maroc/);
   assert.ok(!fs.existsSync(path.join(repo, 'content/blog/essai-proctor-maroc.json')), 'le brouillon ne doit pas être publié');
 
