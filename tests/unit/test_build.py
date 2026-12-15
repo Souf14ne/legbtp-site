@@ -111,6 +111,11 @@ class Generation(unittest.TestCase):
             self.assertIn('content="noindex, nofollow"', h)
             self.assertIn('"repo": "Souf14ne/legbtp-site"', h)
             self.assertNotIn("{{", h)
+            # connexion des rédacteurs par e-mail + mot de passe (DecapBridge, PKCE)
+            self.assertIn('"name": "git-gateway"', h)
+            self.assertIn('"auth_type": "pkce"', h)
+            self.assertIn('/sites/c0624f58-e0de-49e7-8e38-c84e2a1b0594/pkce', h)
+            self.assertIn('"gateway_url": "https://gateway.decapbridge.com"', h)
             for f in ("cms.js", "render.js", "art.js"):
                 self.assertTrue((out / "admin" / f).exists(), f)
             art = (out / "admin/art.js").read_text(encoding="utf-8")

@@ -70,11 +70,21 @@
     ] };
   }
 
+  // DecapBridge : chaque enregistrement indique le nom du rédacteur dans l'historique du dépôt
+  if (C.backend && C.backend.name === 'git-gateway') {
+    var by = ' - {{author-name}} <{{author-login}}> via DecapBridge';
+    C.backend.commit_messages = { create: 'Create {{collection}} “{{slug}}”' + by, update: 'Update {{collection}} “{{slug}}”' + by,
+      delete: 'Delete {{collection}} “{{slug}}”' + by, uploadMedia: 'Upload “{{path}}”' + by, deleteMedia: 'Delete “{{path}}”' + by,
+      openAuthoring: 'Message {{message}}' + by };
+  }
+
   var config = {
     load_config_file: false,
     locale: 'fr',
     backend: C.backend || { name: 'github', repo: 'Souf14ne/legbtp-site', branch: 'main' },
     local_backend: true,
+    // champs du profil DecapBridge (nom, e-mail, avatar du rédacteur)
+    auth: { email_claim: 'email', first_name_claim: 'first_name', last_name_claim: 'last_name', avatar_url_claim: 'avatar_url' },
     publish_mode: 'editorial_workflow',
     site_url: C.site || '',
     display_url: C.site || '',

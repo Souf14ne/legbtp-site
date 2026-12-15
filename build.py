@@ -25,6 +25,8 @@ TITLES = {
 }
 BLOG = ROOT / "content/blog"
 DECAP = "https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"
+# DecapBridge : connexion des rédacteurs de LEG par e-mail + mot de passe (pas de compte GitHub)
+BRIDGE_SITE = "c0624f58-e0de-49e7-8e38-c84e2a1b0594"
 CTA_VIEWS = {"accueil", "blog", "certifications", "moyens", "references", "zones"}
 
 
@@ -45,7 +47,8 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "dist"))
     ap.add_argument("--content", default=str(BLOG), help="dossier des articles du blog")
     ap.add_argument("--cms-repo", default="Souf14ne/legbtp-site", help="dépôt GitHub où l'éditeur enregistre les articles")
-    ap.add_argument("--cms-auth", default="", help="adresse du service de connexion de l'éditeur (relais OAuth GitHub)")
+    ap.add_argument("--cms-auth", default="", help="adresse du service de connexion de l'éditeur (relais OAuth GitHub, si --cms-bridge vide)")
+    ap.add_argument("--cms-bridge", default=BRIDGE_SITE, help="identifiant du site sur DecapBridge (connexion par e-mail + mot de passe) ; vide = connexion GitHub")
     ap.add_argument("--decap", default=DECAP, help="adresse du script Decap CMS")
     a = ap.parse_args()
     base = a.base if a.base.endswith("/") else a.base + "/"
@@ -332,9 +335,16 @@ def main():
     # --- éditeur du blog (/admin/) : formulaire Decap CMS + aperçu par le moteur du site
     adm = out / "admin"
     adm.mkdir()
-    backend = {"name": "github", "repo": a.cms_repo, "branch": "main"}
-    if a.cms_auth:
-        backend["base_url"] = a.cms_auth.rstrip("/")
+    if a.cms_bridge:
+        backend = {"name": "git-gateway", "repo": a.cms_repo, "branch": "main", "auth_type": "pkce",
+                   "base_url": "https://auth.decapbridge.com",
+                   "auth_endpoint": f"/sites/{a.cms_bridge}/pkce",
+                   "auth_token_endpoint": f"/sites/{a.cms_bridge}/token",
+                   "gateway_url": "https://gateway.decapbridge.com"}
+    else:
+        backend = {"name": "github", "repo": a.cms_repo, "branch": "main"}
+        if a.cms_auth:
+            backend["base_url"] = a.cms_auth.rstrip("/")
     cfg = {"base": base, "site": pub.rstrip("/"), "backend": backend}
     (adm / "index.html").write_text((SRC / "admin/index.html").read_text(encoding="utf-8")
         .replace("{{CMSCFG}}", json.dumps(cfg, ensure_ascii=False)).replace("{{DECAP}}", a.decap)

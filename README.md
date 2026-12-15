@@ -32,6 +32,8 @@ Un article = un fichier `content/blog/<adresse>.json`. Il est publié dans chaqu
 Blocs disponibles : partie (titre + sommaire), sous-titre, paragraphe, liste, tableau (copié depuis Excel), image, encadré (conseil, attention, à retenir, note), étapes, cartes, barres, frise, citation, bouton d'appel.
 Texte enrichi : `**gras**`, `*italique*`, `[lien](https://…)`. Les contrôles (`check`) bloquent la construction si un article est incomplet.
 
+Éditeur : `/admin/` (Decap CMS). Les rédacteurs se connectent par e-mail + mot de passe grâce à DecapBridge (site `c0624f58-…`, option `--cms-bridge` de `build.py` ; vide = connexion GitHub). On les invite depuis le tableau de bord DecapBridge > Manage collaborators. DecapBridge écrit dans le dépôt avec un jeton GitHub limité à ce dépôt (Contents + Pull requests), qui expire le 14/12/2027 : le renouveler avant cette date. En local : `npx decap-server` puis `/admin/` sur localhost.
+
 ## Formulaire
 Les demandes sont envoyées par e-mail via FormSubmit (gratuit, sans serveur). Le destinataire se règle avec la variable `FORM_TO` du dépôt (Settings > Secrets and variables > Actions > Variables).
 
