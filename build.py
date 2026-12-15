@@ -78,6 +78,10 @@ def main():
     tr(*lg["form_note"])
     for f in lg["footer"]:
         tr(*f)
+    ft = lg["footer"]
+    cr = ["© 2026 LEG BTP. Tous droits réservés.", "© 2026 LEG BTP. All rights reserved.", "© 2026 LEG BTP. جميع الحقوق محفوظة."]
+    # le bloc .legal est traduit d'un seul tenant (tous ses enfants sont en ligne)
+    tr(*[f'<span>{cr[i]}</span><span class="lgl"><a href="#mentions-legales">{ft[0][i]}</a> · <a href="#confidentialite">{ft[1][i]}</a></span>' for i in range(3)])
     sitedata = {"descriptions": site["descriptions"], "form": site["form"], "cities": site["cities_list"]}
     js = js.replace("/*{{SITEDATA}}*/{}", json.dumps(sitedata, ensure_ascii=False))
     js = js.replace(m.group(0), m.group(0) + "\nObject.assign(I18N," + json.dumps(add, ensure_ascii=False) + ");")
