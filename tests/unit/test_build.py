@@ -61,7 +61,7 @@ class Generation(unittest.TestCase):
         return out
 
     def pages(self, out):
-        return sorted(p for p in out.rglob("index.html") if p.parent != out)
+        return sorted(p for p in out.rglob("index.html") if p.parent != out and p.parent.name != "admin")
 
     def test_nombre_de_pages(self):
         site = json.loads((ROOT / "src/data/site.json").read_text(encoding="utf-8"))
@@ -104,6 +104,18 @@ class Generation(unittest.TestCase):
         self.assertTrue(all(l.startswith("https://legbtp.ma/") for l in locs))
         self.assertIn("Sitemap: https://legbtp.ma/sitemap.xml", (self.prod / "robots.txt").read_text())
         self.assertNotIn("Sitemap:", (self.test / "robots.txt").read_text())
+
+    def test_editeur_du_blog(self):
+        for out in (self.test, self.prod):
+            h = (out / "admin/index.html").read_text(encoding="utf-8")
+            self.assertIn('content="noindex, nofollow"', h)
+            self.assertIn('"repo": "Souf14ne/legbtp-site"', h)
+            self.assertNotIn("{{", h)
+            for f in ("cms.js", "render.js", "art.js"):
+                self.assertTrue((out / "admin" / f).exists(), f)
+            art = (out / "admin/art.js").read_text(encoding="utf-8")
+            self.assertTrue(art.startswith("var LEGART=") and "return {IC:IC,CV:CV,av:av}" in art)
+        self.assertIn("Disallow: /admin/", (self.prod / "robots.txt").read_text())
 
     def test_regles_du_formulaire_incluses(self):
         js = (self.prod / "assets/app.js").read_text(encoding="utf-8")

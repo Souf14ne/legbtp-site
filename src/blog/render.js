@@ -160,7 +160,7 @@
     /* temps de lecture : mots réellement affichés (titre, chapeau, corps), 200 mots par minute */
     var txt = (a.title || '') + ' ' + (a.lead || '') + ' ' + body.join(' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
     var mins = Math.max(1, Math.round(txt.split(/\s+/).filter(function (w) { return /[0-9A-Za-zÀ-ÿ\u0600-\u06FF]/.test(w); }).length / 200));
-    var meta = [u.pub + ' ' + fmtDate(art.date, l)];
+    var meta = art.date ? [u.pub + ' ' + fmtDate(art.date, l)] : [];
     if (art.updated && art.updated !== art.date) meta.push(u.upd + ' ' + fmtDate(art.updated, l));
     meta.push(u.min.replace('{n}', mins));
     var html = '<section data-view="' + slug + '" data-notr="1" data-article="1">' +
@@ -182,7 +182,7 @@
     var href = url(art.slug, l), c = art.cover || {};
     var pic = c.image ? '<img src="' + esc(img(c.image)) + '" alt="" loading="lazy">' : '';
     var cv = c.image ? '' : ' data-cv="' + (+c.illustration || 0) + '"';
-    var meta = fmtDate(art.date, l) + ' · ' + u.min.replace('{n}', render(art, l, o).minutes);
+    var meta = (art.date ? fmtDate(art.date, l) + ' · ' : '') + u.min.replace('{n}', render(art, l, o).minutes);
     var tag = a.tag ? '<span class="tagc">' + inline(a.tag) + '</span>' : '';
     if (big) {
       return '<a class="feat" href="' + href + '" data-notr="1"><div class="fv"' + cv + '>' + pic + '</div><div class="fb">' + tag +

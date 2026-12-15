@@ -24,6 +24,7 @@ TITLES = {
     "ar": "LEG BTP، مختبر جيوتقني معتمد بالدار البيضاء | دراسات التربة بالمغرب",
 }
 BLOG = ROOT / "content/blog"
+DECAP = "https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"
 CTA_VIEWS = {"accueil", "blog", "certifications", "moyens", "references", "zones"}
 
 
@@ -43,6 +44,9 @@ def main():
     ap.add_argument("--form", default="", help="destinataire du formulaire")
     ap.add_argument("--out", default=str(ROOT / "dist"))
     ap.add_argument("--content", default=str(BLOG), help="dossier des articles du blog")
+    ap.add_argument("--cms-repo", default="Souf14ne/legbtp-site", help="dépôt GitHub où l'éditeur enregistre les articles")
+    ap.add_argument("--cms-auth", default="", help="adresse du service de connexion de l'éditeur (relais OAuth GitHub)")
+    ap.add_argument("--decap", default=DECAP, help="adresse du script Decap CMS")
     a = ap.parse_args()
     base = a.base if a.base.endswith("/") else a.base + "/"
     pub = a.url if a.url.endswith("/") else a.url + "/"
@@ -305,7 +309,7 @@ def main():
     if a.env == "test":
         robots = "# Version de test : ne pas indexer\nUser-agent: *\nAllow: /\n"
     else:
-        robots = f"User-agent: *\nAllow: /\n\nSitemap: {CANON}sitemap.xml\n"
+        robots = f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {CANON}sitemap.xml\n"
     (out / "robots.txt").write_text(robots, encoding="utf-8")
     llms = ["# LEG BTP", "",
             "> Laboratoire des Experts en Géotechnique, Bâtiments et Travaux Publics. Laboratoire géotechnique accrédité NM ISO/CEI 17025 (SEMAC, portée AL 112.01/2020) et qualifié LAB/29, créé en 2007 à Casablanca, avec des bureaux à Fès et Marrakech. Interventions dans tout le Maroc.", "",
@@ -324,6 +328,25 @@ def main():
         "icons": [{"src": base + "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": base + "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1), encoding="utf-8")
     (out / ".nojekyll").write_text("")
+
+    # --- éditeur du blog (/admin/) : formulaire Decap CMS + aperçu par le moteur du site
+    adm = out / "admin"
+    adm.mkdir()
+    backend = {"name": "github", "repo": a.cms_repo, "branch": "main"}
+    if a.cms_auth:
+        backend["base_url"] = a.cms_auth.rstrip("/")
+    cfg = {"base": base, "site": pub.rstrip("/"), "backend": backend}
+    (adm / "index.html").write_text((SRC / "admin/index.html").read_text(encoding="utf-8")
+        .replace("{{CMSCFG}}", json.dumps(cfg, ensure_ascii=False)).replace("{{DECAP}}", a.decap)
+        .replace("{{BASE}}", base).replace("{{VER}}", ver), encoding="utf-8")
+    shutil.copy(SRC / "admin/cms.js", adm / "cms.js")
+    shutil.copy(SRC / "blog/render.js", adm / "render.js")
+    # pictogrammes, illustrations et avatar du site, pour que l'aperçu soit identique à la page publiée
+    src_js = (SRC / "assets/app.js").read_text(encoding="utf-8")
+    ic = src_js[src_js.index("const ic="):src_js.index("/* sceaux officiels */")]
+    av = re.search(r"^function av\(.*$", src_js, re.M).group(0)
+    cv = re.search(r"^const CV=\[.*?`\];$", src_js, re.M | re.S).group(0)
+    (adm / "art.js").write_text("var LEGART=(function(){" + ic + av + "\n" + cv + "\nreturn {IC:IC,CV:CV,av:av};})();\n", encoding="utf-8")
     print(f"{len(pages)} pages + index + 404 -> {out} (env={a.env}, base={base})")
 
 
