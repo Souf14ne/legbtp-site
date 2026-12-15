@@ -216,7 +216,7 @@ const PATH_RE=new RegExp('^'+esc(BASE)+'(fr|en|ar)/(?:([a-z0-9-]+)/)?$');
 const url=(v,l)=>BASE+l+'/'+(v==='accueil'?'':v+'/');
 const unpath=h=>h.replace(new RegExp('href="'+esc(BASE)+'(?:fr|en|ar)/([a-z0-9-]+)/"','g'),'href="#$1"').replace(new RegExp('href="'+esc(BASE)+'(?:fr|en|ar)/"','g'),'href="#accueil"');
 const NS_H='http://www.w3.org/1999/xhtml';
-const INLT=new Set(['B','STRONG','EM','I','A','SPAN','BR','SMALL','CODE','SUP','SUB','TIME']);
+const INLT=new Set(['B','STRONG','EM','I','A','SPAN','BR','SMALL','CODE','SUP','SUB','TIME','MARK']);
 const nrm=s=>s.replace(/\s+/g,' ').trim();
 function isLeaf(el){for(const c of el.querySelectorAll('*')){if(c.namespaceURI!==NS_H||!INLT.has(c.tagName.toUpperCase()))return false}return true}
 function walkT(el){const tn=el.tagName.toUpperCase();

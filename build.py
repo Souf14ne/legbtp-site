@@ -67,6 +67,17 @@ def main():
     for _, names, texts in site["cities"]:
         tr(*names)
         tr(*texts)
+    lg = site["legal"]
+    for key in ("mentions-legales", "confidentialite"):
+        pg = lg[key]
+        tr(*pg["crumb"]); tr(*pg["h1"]); tr(*pg["lead"])
+        home = ["Accueil", "Home", "الرئيسية"]
+        tr(*[f'<a href="#accueil">{home[i]}</a> / {pg["crumb"][i]}' for i in range(3)])
+        for blk in pg["blocks"]:
+            tr(*blk[1:])
+    tr(*lg["form_note"])
+    for f in lg["footer"]:
+        tr(*f)
     sitedata = {"descriptions": site["descriptions"], "form": site["form"], "cities": site["cities_list"]}
     js = js.replace("/*{{SITEDATA}}*/{}", json.dumps(sitedata, ensure_ascii=False))
     js = js.replace(m.group(0), m.group(0) + "\nObject.assign(I18N," + json.dumps(add, ensure_ascii=False) + ");")
@@ -89,6 +100,27 @@ def main():
         ct.append(f'<article class="{cls}"><h3>{names[0]}</h3><p>{texts[0]}</p></article>')
     ct.append("</div>")
     tpl = tpl.replace("{{BANNER}}", banner).replace("{{CITYTEXTS}}", "".join(ct))
+
+    # pages légales (mentions légales, confidentialité) : contenu dans site.json
+    def legal_page(key):
+        pg = site["legal"][key]
+        out_ = [f'<section data-view="{key}">',
+                f'<div class="phero"><div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> / {pg["crumb"][0]}</div>'
+                f'<h1>{pg["h1"][0]}</h1><p class="lead">{pg["lead"][0]}</p></div></div>',
+                '<div class="band"><div class="wrap"><div class="prose legalp">']
+        ul = False
+        for kind, fr, *_ in pg["blocks"]:
+            if kind == "li" and not ul:
+                out_.append('<ul>'); ul = True
+            if kind != "li" and ul:
+                out_.append('</ul>'); ul = False
+            out_.append(f"<{kind}>{fr}</{kind}>")
+        if ul:
+            out_.append('</ul>')
+        out_.append('</div></div></div></section>')
+        return "\n".join(out_)
+    tpl = tpl.replace("{{LEGAL}}", legal_page("mentions-legales") + "\n\n" + legal_page("confidentialite"))
+    tpl = tpl.replace("{{FORMNOTE}}", site["legal"]["form_note"][0])
 
     views = re.findall(r'<section data-view="([^"]+)">', tpl)
     h1 = {}

@@ -74,6 +74,16 @@
    "Demandez un devis à LEG BTP : étude de sol, expertise, contrôle qualité ou géophysique. Par téléphone, WhatsApp, e-mail ou formulaire.",
    "Request a quote from LEG BTP: soil study, technical survey, quality control or geophysics. By phone, WhatsApp, email or form.",
    "اطلبوا عرض سعر من LEG BTP: دراسة التربة أو خبرة تقنية أو مراقبة الجودة أو دراسة جيوفيزيائية. بالهاتف أو واتساب أو البريد أو الاستمارة."
+  ],
+  "mentions-legales": [
+   "Mentions légales du site de LEG BTP, laboratoire géotechnique à Casablanca : éditeur, hébergement, propriété intellectuelle.",
+   "Legal notice for the LEG BTP website, geotechnical laboratory in Casablanca: publisher, hosting, intellectual property.",
+   "الإشعار القانوني لموقع LEG BTP، المختبر الجيوتقني بالدار البيضاء: الناشر، الاستضافة، الملكية الفكرية."
+  ],
+  "confidentialite": [
+   "Comment LEG BTP utilise et protège les données envoyées par le formulaire de devis et WhatsApp, et comment exercer vos droits (loi 09-08).",
+   "How LEG BTP uses and protects the data sent through the quote form and WhatsApp, and how to exercise your rights (Law 09-08).",
+   "كيف يستعمل LEG BTP المعطيات المرسلة عبر استمارة عرض السعر وواتساب ويحميها، وكيف تمارسون حقوقكم (القانون 09-08)."
   ]
  },
  "cities_title": [
@@ -750,5 +760,332 @@
    "Zagora",
    "زاكورة"
   ]
- ]
+ ],
+ "legal": {
+  "mentions-legales": {
+   "crumb": [
+    "Mentions légales",
+    "Legal notice",
+    "الإشعار القانوني"
+   ],
+   "h1": [
+    "Mentions légales",
+    "Legal notice",
+    "الإشعار القانوني"
+   ],
+   "lead": [
+    "Les informations obligatoires sur l'éditeur de ce site, son hébergement et les règles d'utilisation de ses contenus.",
+    "The required information about the publisher of this website, its hosting and the rules for using its content.",
+    "المعلومات الإلزامية حول ناشر هذا الموقع واستضافته وقواعد استعمال محتوياته."
+   ],
+   "blocks": [
+    [
+     "h2",
+     "Éditeur du site",
+     "Website publisher",
+     "ناشر الموقع"
+    ],
+    [
+     "li",
+     "<b>Raison sociale :</b> LEG BTP, Laboratoire des Experts en Géotechnique, Bâtiments et Travaux Publics",
+     "<b>Company name:</b> LEG BTP, Laboratoire des Experts en Géotechnique, Bâtiments et Travaux Publics",
+     "<b>الاسم التجاري:</b> LEG BTP، مختبر الخبراء في الجيوتقنية والبناء والأشغال العمومية"
+    ],
+    [
+     "li",
+     "<b>Forme juridique et capital :</b> <mark class=\"tbc\">à compléter par LEG</mark>",
+     "<b>Legal form and share capital:</b> <mark class=\"tbc\">to be completed by LEG</mark>",
+     "<b>الشكل القانوني ورأس المال:</b> <mark class=\"tbc\">يُستكمل من طرف LEG</mark>"
+    ],
+    [
+     "li",
+     "<b>RC, ICE, IF et patente :</b> <mark class=\"tbc\">à compléter par LEG</mark>",
+     "<b>Trade register (RC), ICE, tax ID (IF) and business licence:</b> <mark class=\"tbc\">to be completed by LEG</mark>",
+     "<b>السجل التجاري، التعريف الموحد للمقاولة، التعريف الضريبي والضريبة المهنية:</b> <mark class=\"tbc\">يُستكمل من طرف LEG</mark>"
+    ],
+    [
+     "li",
+     "<b>Siège social et laboratoire :</b> 38, rue 1, lotissement Scime Inara, Aïn Chock, Casablanca, Maroc",
+     "<b>Head office and laboratory:</b> 38, rue 1, Scime Inara housing estate, Aïn Chock, Casablanca, Morocco",
+     "<b>المقر الاجتماعي والمختبر:</b> 38، الزنقة 1، تجزئة سكيم إنارة، عين الشق، الدار البيضاء، المغرب"
+    ],
+    [
+     "li",
+     "<b>Bureaux :</b> Fès et Marrakech",
+     "<b>Offices:</b> Fez and Marrakech",
+     "<b>المكاتب:</b> فاس ومراكش"
+    ],
+    [
+     "li",
+     "<b>Contact :</b> <a href=\"tel:+212668168306\">+212 6 68 16 83 06</a>, <a href=\"mailto:contact@legbtp.ma\">contact@legbtp.ma</a>",
+     "<b>Contact:</b> <a href=\"tel:+212668168306\">+212 6 68 16 83 06</a>, <a href=\"mailto:contact@legbtp.ma\">contact@legbtp.ma</a>",
+     "<b>الاتصال:</b> <a href=\"tel:+212668168306\"><span dir=\"ltr\">+212 6 68 16 83 06</span></a>، <a href=\"mailto:contact@legbtp.ma\">contact@legbtp.ma</a>"
+    ],
+    [
+     "li",
+     "<b>Directeur de la publication :</b> <mark class=\"tbc\">à compléter par LEG</mark>",
+     "<b>Publication director:</b> <mark class=\"tbc\">to be completed by LEG</mark>",
+     "<b>مدير النشر:</b> <mark class=\"tbc\">يُستكمل من طرف LEG</mark>"
+    ],
+    [
+     "h2",
+     "Hébergement",
+     "Hosting",
+     "الاستضافة"
+    ],
+    [
+     "p",
+     "Le site est hébergé par : <mark class=\"tbc\">à compléter par LEG</mark>",
+     "The website is hosted by: <mark class=\"tbc\">to be completed by LEG</mark>",
+     "يستضيف الموقعَ: <mark class=\"tbc\">يُستكمل من طرف LEG</mark>"
+    ],
+    [
+     "h2",
+     "Accréditation et qualification",
+     "Accreditation and qualification",
+     "الاعتماد والتأهيل"
+    ],
+    [
+     "p",
+     "LEG BTP est accrédité NM ISO/CEI 17025 : 2018 par SEMAC (portée AL 112.01/2020) et qualifié par le ministère de l'Équipement (certificat LAB/29). Les essais couverts par l'accréditation sont ceux listés dans la portée en vigueur, consultable sur la page <a href=\"#certifications\">Certifications</a>.",
+     "LEG BTP is NM ISO/IEC 17025:2018 accredited by SEMAC (scope AL 112.01/2020) and qualified by the Ministry of Equipment (certificate LAB/29). The tests covered by the accreditation are those listed in the current scope, available on the <a href=\"#certifications\">Certifications</a> page.",
+     "LEG BTP معتمد وفق NM ISO/CEI 17025 : 2018 من طرف SEMAC (نطاق الاعتماد AL 112.01/2020) ومؤهل من طرف وزارة التجهيز (الشهادة LAB/29). التجارب المشمولة بالاعتماد هي المدرجة في النطاق الساري، المتاح في صفحة <a href=\"#certifications\">الشهادات</a>."
+    ],
+    [
+     "h2",
+     "Propriété intellectuelle",
+     "Intellectual property",
+     "الملكية الفكرية"
+    ],
+    [
+     "p",
+     "Les textes, logos, photos, illustrations et documents de ce site appartiennent à LEG BTP ou sont utilisés avec l'accord de leurs auteurs. Ils sont protégés par la loi n° 2-00 relative aux droits d'auteur et droits voisins. Toute reproduction, totale ou partielle, sans autorisation écrite de LEG BTP est interdite. Les logos des clients cités restent la propriété de leurs titulaires.",
+     "The texts, logos, photos, illustrations and documents on this website belong to LEG BTP or are used with their authors' permission. They are protected by Law No. 2-00 on copyright and related rights. Any full or partial reproduction without LEG BTP's written permission is prohibited. The logos of the clients mentioned remain the property of their owners.",
+     "النصوص والشعارات والصور والرسوم والوثائق المنشورة في هذا الموقع ملك لـ LEG BTP أو مستعملة بموافقة أصحابها، وهي محمية بالقانون رقم <span dir=\"ltr\">2-00</span> المتعلق بحقوق المؤلف والحقوق المجاورة. يُمنع كل استنساخ كلي أو جزئي دون إذن كتابي من LEG BTP. تبقى شعارات العملاء المذكورين ملكًا لأصحابها."
+    ],
+    [
+     "h2",
+     "Informations et prix",
+     "Information and prices",
+     "المعلومات والأسعار"
+    ],
+    [
+     "p",
+     "Les informations publiées sur ce site, en particulier les prix et les délais donnés dans les articles du blog, sont indicatives. Seul un devis écrit de LEG BTP, établi pour votre projet, a une valeur d'engagement.",
+     "The information published on this website, in particular the prices and lead times given in blog articles, is for guidance only. Only a written quote from LEG BTP, prepared for your project, is binding.",
+     "المعلومات المنشورة في هذا الموقع، ولا سيما الأسعار والآجال الواردة في مقالات المدونة، استرشادية فقط. وحده عرض السعر المكتوب الذي يعدّه LEG BTP لمشروعكم له قيمة التزام."
+    ],
+    [
+     "h2",
+     "Liens vers d'autres sites",
+     "Links to other websites",
+     "الروابط نحو مواقع أخرى"
+    ],
+    [
+     "p",
+     "Ce site contient des liens vers d'autres sites, comme WhatsApp ou LinkedIn. LEG BTP n'est pas responsable de leur contenu ni de leurs règles de confidentialité.",
+     "This website contains links to other websites, such as WhatsApp or LinkedIn. LEG BTP is not responsible for their content or their privacy rules.",
+     "يتضمن هذا الموقع روابط نحو مواقع أخرى مثل واتساب أو لينكدإن. لا يتحمل LEG BTP مسؤولية محتواها ولا قواعد الخصوصية الخاصة بها."
+    ],
+    [
+     "h2",
+     "Données personnelles",
+     "Personal data",
+     "المعطيات الشخصية"
+    ],
+    [
+     "p",
+     "L'utilisation de vos données est expliquée dans notre <a href=\"#confidentialite\">politique de confidentialité</a>.",
+     "How we use your data is explained in our <a href=\"#confidentialite\">privacy policy</a>.",
+     "نشرح كيفية استعمال معطياتكم في <a href=\"#confidentialite\">سياسة الخصوصية</a>."
+    ],
+    [
+     "h2",
+     "Droit applicable",
+     "Governing law",
+     "القانون المطبق"
+    ],
+    [
+     "p",
+     "Ces mentions sont régies par le droit marocain. Tout litige relève des tribunaux compétents de Casablanca.",
+     "This notice is governed by Moroccan law. Any dispute falls under the jurisdiction of the competent courts of Casablanca.",
+     "يخضع هذا الإشعار للقانون المغربي، ويختص بالنظر في كل نزاع المحاكم المختصة بالدار البيضاء."
+    ]
+   ]
+  },
+  "confidentialite": {
+   "crumb": [
+    "Politique de confidentialité",
+    "Privacy policy",
+    "سياسة الخصوصية"
+   ],
+   "h1": [
+    "Politique de confidentialité",
+    "Privacy policy",
+    "سياسة الخصوصية"
+   ],
+   "lead": [
+    "Quelles données nous recevons, pourquoi, combien de temps nous les gardons et comment exercer vos droits, conformément à la loi n° 09-08.",
+    "What data we receive, why, how long we keep it and how to exercise your rights, in line with Law No. 09-08.",
+    "ما هي المعطيات التي نتلقاها، ولماذا، وكم مدة الاحتفاظ بها، وكيف تمارسون حقوقكم، طبقًا للقانون رقم <span dir=\"ltr\">09-08</span>."
+   ],
+   "blocks": [
+    [
+     "h2",
+     "En bref",
+     "In short",
+     "باختصار"
+    ],
+    [
+     "li",
+     "Nous recevons uniquement ce que vous nous envoyez : le formulaire de devis ou vos messages WhatsApp.",
+     "We only receive what you send us: the quote form or your WhatsApp messages.",
+     "لا نتلقى إلا ما ترسلونه إلينا: استمارة طلب عرض السعر أو رسائلكم عبر واتساب."
+    ],
+    [
+     "li",
+     "Vos données servent à répondre à votre demande. Elles ne sont ni vendues ni louées.",
+     "Your data is used to answer your request. It is never sold or rented.",
+     "تُستعمل معطياتكم للرد على طلبكم، ولا تُباع ولا تُؤجَّر."
+    ],
+    [
+     "li",
+     "Le site n'utilise aucun cookie publicitaire ni de mesure d'audience.",
+     "The website uses no advertising or audience measurement cookies.",
+     "لا يستعمل الموقع أي ملفات تعريف ارتباط إشهارية أو لقياس عدد الزوار."
+    ],
+    [
+     "h2",
+     "Responsable du traitement",
+     "Data controller",
+     "المسؤول عن المعالجة"
+    ],
+    [
+     "p",
+     "LEG BTP, Laboratoire des Experts en Géotechnique, Bâtiments et Travaux Publics, 38, rue 1, lotissement Scime Inara, Aïn Chock, Casablanca, Maroc. Contact : <a href=\"mailto:contact@legbtp.ma\">contact@legbtp.ma</a>.",
+     "LEG BTP, Laboratoire des Experts en Géotechnique, Bâtiments et Travaux Publics, 38, rue 1, Scime Inara housing estate, Aïn Chock, Casablanca, Morocco. Contact: <a href=\"mailto:contact@legbtp.ma\">contact@legbtp.ma</a>.",
+     "LEG BTP، مختبر الخبراء في الجيوتقنية والبناء والأشغال العمومية، 38، الزنقة 1، تجزئة سكيم إنارة، عين الشق، الدار البيضاء، المغرب. الاتصال: <a href=\"mailto:contact@legbtp.ma\">contact@legbtp.ma</a>."
+    ],
+    [
+     "h2",
+     "Les données que nous recevons",
+     "The data we receive",
+     "المعطيات التي نتلقاها"
+    ],
+    [
+     "li",
+     "<b>Formulaire de devis :</b> nom, téléphone, e-mail, société (facultatif), ville, prestation souhaitée et description de votre projet.",
+     "<b>Quote form:</b> name, phone, email, company (optional), city, service requested and description of your project.",
+     "<b>استمارة عرض السعر:</b> الاسم، الهاتف، البريد الإلكتروني، الشركة (اختياري)، المدينة، الخدمة المطلوبة ووصف مشروعكم."
+    ],
+    [
+     "li",
+     "<b>WhatsApp et téléphone :</b> votre numéro et le contenu de vos messages. WhatsApp applique aussi ses propres règles de confidentialité.",
+     "<b>WhatsApp and phone:</b> your number and the content of your messages. WhatsApp also applies its own privacy rules.",
+     "<b>واتساب والهاتف:</b> رقمكم ومحتوى رسائلكم. يطبق واتساب أيضًا قواعد الخصوصية الخاصة به."
+    ],
+    [
+     "h2",
+     "Pourquoi nous les utilisons",
+     "Why we use it",
+     "لماذا نستعملها"
+    ],
+    [
+     "p",
+     "Pour étudier votre projet, vous recontacter, vous envoyer un devis puis suivre la mission si vous nous la confiez. Nous ne vous envoyons pas de messages publicitaires sans votre accord.",
+     "To study your project, get back to you, send you a quote and then follow up the assignment if you entrust it to us. We do not send you advertising messages without your consent.",
+     "لدراسة مشروعكم والتواصل معكم وإرسال عرض سعر إليكم، ثم تتبع المهمة إذا عهدتم بها إلينا. لا نرسل إليكم رسائل إشهارية دون موافقتكم."
+    ],
+    [
+     "h2",
+     "Qui y a accès",
+     "Who has access",
+     "من يطّلع عليها"
+    ],
+    [
+     "p",
+     "Seules les personnes de LEG BTP chargées de répondre aux demandes. Le formulaire passe par un service d'envoi de formulaires qui transmet votre demande par e-mail. Ce service peut être situé hors du Maroc : en envoyant le formulaire, vous acceptez ce transfert, limité à la transmission de votre demande.",
+     "Only the LEG BTP staff in charge of answering requests. The form goes through a form-sending service that forwards your request by email. This service may be located outside Morocco: by sending the form, you accept this transfer, which is limited to forwarding your request.",
+     "لا يطّلع عليها إلا العاملون في LEG BTP المكلفون بالرد على الطلبات. تمر الاستمارة عبر خدمة لإرسال الاستمارات تنقل طلبكم عبر البريد الإلكتروني، وقد تكون هذه الخدمة خارج المغرب: بإرسالكم الاستمارة توافقون على هذا النقل، المقتصر على إيصال طلبكم."
+    ],
+    [
+     "h2",
+     "Combien de temps",
+     "How long",
+     "مدة الاحتفاظ"
+    ],
+    [
+     "p",
+     "Trois ans après notre dernier échange si vous ne devenez pas client. Si vous devenez client, pendant la durée de la mission puis la durée imposée par les obligations légales et comptables.",
+     "Three years after our last exchange if you do not become a client. If you become a client, for the duration of the assignment and then for the period required by legal and accounting obligations.",
+     "ثلاث سنوات بعد آخر تواصل بيننا إذا لم تصبحوا عملاء لدينا. وإذا أصبحتم عملاء، طوال مدة المهمة ثم المدة التي تفرضها الالتزامات القانونية والمحاسبية."
+    ],
+    [
+     "h2",
+     "Vos droits",
+     "Your rights",
+     "حقوقكم"
+    ],
+    [
+     "p",
+     "La loi n° 09-08 vous donne un droit d'accès, de rectification et d'opposition sur vos données. Pour l'exercer, écrivez à <a href=\"mailto:contact@legbtp.ma\">contact@legbtp.ma</a> ou à l'adresse du siège. Nous répondons dans les meilleurs délais. Vous pouvez aussi saisir la CNDP (Commission nationale de contrôle de la protection des données à caractère personnel) sur <a href=\"https://www.cndp.ma\" target=\"_blank\" rel=\"noopener\">www.cndp.ma</a>.",
+     "Law No. 09-08 gives you the right to access, correct and object to the use of your data. To exercise it, write to <a href=\"mailto:contact@legbtp.ma\">contact@legbtp.ma</a> or to our head office address. We reply as quickly as possible. You can also contact the CNDP (Morocco's national commission for the protection of personal data) at <a href=\"https://www.cndp.ma\" target=\"_blank\" rel=\"noopener\">www.cndp.ma</a>.",
+     "يخوّلكم القانون رقم <span dir=\"ltr\">09-08</span> حق الولوج إلى معطياتكم وتصحيحها والتعرض على معالجتها. لممارسة هذه الحقوق، راسلونا على <a href=\"mailto:contact@legbtp.ma\">contact@legbtp.ma</a> أو على عنوان المقر، وسنرد في أقرب الآجال. ويمكنكم أيضًا اللجوء إلى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (CNDP) عبر <a href=\"https://www.cndp.ma\" target=\"_blank\" rel=\"noopener\">www.cndp.ma</a>."
+    ],
+    [
+     "p",
+     "Déclaration du traitement auprès de la CNDP, numéro : <mark class=\"tbc\">à compléter par LEG</mark>",
+     "Declaration of the processing to the CNDP, number: <mark class=\"tbc\">to be completed by LEG</mark>",
+     "التصريح بالمعالجة لدى CNDP، الرقم: <mark class=\"tbc\">يُستكمل من طرف LEG</mark>"
+    ],
+    [
+     "h2",
+     "Cookies et stockage",
+     "Cookies and storage",
+     "ملفات تعريف الارتباط والتخزين"
+    ],
+    [
+     "p",
+     "Le site ne dépose aucun cookie publicitaire ni de mesure d'audience. Il garde seulement, dans votre navigateur, la langue que vous avez choisie. Les polices de caractères sont chargées depuis Google Fonts, qui reçoit donc l'adresse IP de votre appareil.",
+     "The website sets no advertising or audience measurement cookies. It only keeps, in your browser, the language you chose. Fonts are loaded from Google Fonts, which therefore receives your device's IP address.",
+     "لا يضع الموقع أي ملفات تعريف ارتباط إشهارية أو لقياس عدد الزوار، ويحتفظ فقط في متصفحكم باللغة التي اخترتموها. تُحمَّل الخطوط من Google Fonts، التي تتلقى بالتالي عنوان IP الخاص بجهازكم."
+    ],
+    [
+     "h2",
+     "Sécurité",
+     "Security",
+     "الأمان"
+    ],
+    [
+     "p",
+     "Le site est servi en connexion chiffrée (HTTPS). Les demandes reçues sont conservées dans une messagerie protégée par mot de passe, accessible aux seules personnes habilitées.",
+     "The website is served over an encrypted connection (HTTPS). Requests received are kept in a password-protected mailbox, accessible only to authorised staff.",
+     "يُقدَّم الموقع عبر اتصال مشفّر (HTTPS)، وتُحفظ الطلبات الواردة في بريد إلكتروني محمي بكلمة مرور لا يطّلع عليه إلا الأشخاص المرخّص لهم."
+    ],
+    [
+     "p",
+     "Dernière mise à jour : 15 décembre 2026.",
+     "Last updated: 15 December 2026.",
+     "آخر تحديث: 15 دجنبر 2026."
+    ]
+   ]
+  },
+  "form_note": [
+   "Vos informations servent uniquement à répondre à votre demande. <a href=\"#confidentialite\">Politique de confidentialité</a>",
+   "Your details are only used to answer your request. <a href=\"#confidentialite\">Privacy policy</a>",
+   "تُستعمل معلوماتكم فقط للرد على طلبكم. <a href=\"#confidentialite\">سياسة الخصوصية</a>"
+  ],
+  "footer": [
+   [
+    "Mentions légales",
+    "Legal notice",
+    "الإشعار القانوني"
+   ],
+   [
+    "Politique de confidentialité",
+    "Privacy policy",
+    "سياسة الخصوصية"
+   ]
+  ]
+ }
 }
