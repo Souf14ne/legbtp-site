@@ -199,7 +199,7 @@ document.querySelectorAll('[data-cv]').forEach(e=>e.innerHTML=CV[+e.dataset.cv])
 document.querySelectorAll('[data-av]').forEach(e=>e.innerHTML=av('#EB7D70','d'));
 document.querySelectorAll('[data-scene]').forEach(e=>e.insertAdjacentHTML('afterbegin',SCENE[e.dataset.scene]));
 document.getElementById('xmap').innerHTML=EXPMAP;document.getElementById('qcg').innerHTML=QCHTML;document.getElementById('gpts').innerHTML=GPTHTML;
-document.getElementById('mis').innerHTML=MISHTML;document.getElementById('mtl').innerHTML=MISHTML;
+document.getElementById('mis').innerHTML=MISHTML;
 document.getElementById('tbs1').innerHTML=SEAL_ISO('tb1');document.getElementById('tbs2').innerHTML=SEAL_LAB('tb2');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-to]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.to)?.scrollIntoView({behavior:'smooth'})});
 document.querySelectorAll('.dd').forEach(d=>{d.querySelector(':scope>button').addEventListener('click',()=>{d.classList.remove('shut');d.classList.toggle('open')});d.addEventListener('click',e=>{if(e.target.closest('.menu a')){d.classList.add('shut');d.classList.remove('open');document.activeElement?.blur()}});d.addEventListener('mouseleave',()=>d.classList.remove('shut'))});
@@ -211,6 +211,7 @@ const LI={en:0,ar:1};let LANG='fr',VIEW='accueil';const TR=[];
 /* ===== Mise en ligne : adresses réelles par page (/fr/, /en/presentation/…) ===== */
 const CFG=window.LEG||{};const BASE=CFG.base||'/';const SITE=/*{{SITEDATA}}*/{};
 const LIX=l=>l==='fr'?0:l==='en'?1:2;
+const ART=SITE.articles||{};
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const PATH_RE=new RegExp('^'+esc(BASE)+'(fr|en|ar)/(?:([a-z0-9-]+)/)?$');
 const url=(v,l)=>BASE+l+'/'+(v==='accueil'?'':v+'/');
@@ -221,6 +222,8 @@ const nrm=s=>s.replace(/\s+/g,' ').trim();
 function isLeaf(el){for(const c of el.querySelectorAll('*')){if(c.namespaceURI!==NS_H||!INLT.has(c.tagName.toUpperCase()))return false}return true}
 function walkT(el){const tn=el.tagName.toUpperCase();
  if(['SCRIPT','STYLE','NOSCRIPT','TEMPLATE'].includes(tn)||el.classList?.contains('lang'))return;
+ /* contenu déjà écrit dans la langue de la page (articles du blog) : seuls les badges ajoutés par le script sont traduits */
+ if(el.dataset?.notr){el.querySelectorAll('.pcert').forEach(walkT);return}
  if(el.namespaceURI!==NS_H){if((tn==='TEXT'&&!el.querySelector('textPath'))||tn==='TEXTPATH'){const k=nrm(el.textContent);if(I18N[k])TR.push({el,k,o:el.textContent,t:'x'});return}for(const c of el.children)walkT(c);return}
  if(nrm(el.textContent)&&isLeaf(el)){const k=nrm(unpath(el.innerHTML).replace(/&nbsp;/g,' '));if(I18N[k])TR.push({el,k,o:el.innerHTML,t:'h'});return}
  for(const n of el.childNodes)if(n.nodeType===3){const k=nrm(n.textContent);if(I18N[k])TR.push({el:n,k,o:n.textContent,t:'n'})}
@@ -243,17 +246,21 @@ function setLang(l){
 /* tableaux empilés sur mobile : chaque cellule reçoit le nom de sa colonne */
 function labelTables(){document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.cells].forEach((td,i)=>{td.dataset.th=hs[i]||''}))})}
 function fixLinks(){document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');
- if(h[0]==='#'){const m=h.slice(1).match(/^(.*?)(?:-(fr|en|ar))?$/);if(views.includes(m[1]))a.setAttribute('href',url(m[1],m[2]||LANG))}
+ if(h[0]==='#'){const m=h.slice(1).match(/^(.*?)(?:-(fr|en|ar))?$/);if(views.includes(m[1])||ART[m[1]])a.setAttribute('href',url(m[1],m[2]||LANG))}
  else{const m=h.match(PATH_RE);if(m&&m[1]!==LANG)a.setAttribute('href',url(m[2]||'accueil',LANG))}})}
 function seo(){const l=LANG,base='https://legbtp.ma/',p=VIEW==='accueil'?'':VIEW+'/';
- const sec=document.querySelector(`section[data-view="${VIEW}"]`),h1=sec&&sec.querySelector('h1');
- const st=SITE.seo_titles&&SITE.seo_titles[VIEW];document.title=st?st[LIX(l)]:VIEW==='accueil'||!h1?TITLES[l]:nrm(h1.textContent)+' | LEG BTP';
- const dsc=(SITE.descriptions&&SITE.descriptions[VIEW])?SITE.descriptions[VIEW][LIX(l)]:(l==='fr'?DESC0:I18N[nrm(DESC0)][LI[l]]);
+ const sec=document.querySelector(`section[data-view="${VIEW}"]`),h1=sec&&sec.querySelector('h1'),A=ART[VIEW];
+ const st=SITE.seo_titles&&SITE.seo_titles[VIEW];document.title=A?A.title[l]:st?st[LIX(l)]:VIEW==='accueil'||!h1?TITLES[l]:nrm(h1.textContent)+' | LEG BTP';
+ const dsc=A?A.summary[l]:(SITE.descriptions&&SITE.descriptions[VIEW])?SITE.descriptions[VIEW][LIX(l)]:(l==='fr'?DESC0:I18N[nrm(DESC0)][LI[l]]);
  document.querySelector('meta[name=description]').content=dsc;
  const sm=(p,v)=>{const e=document.querySelector(`meta[property="${p}"],meta[name="${p}"]`);if(e)e.content=v};
- sm('og:title',document.title);sm('og:description',dsc);sm('og:url',base+l+'/'+p);sm('twitter:title',document.title);sm('twitter:description',dsc);
+ sm('og:title',document.title);sm('og:description',dsc);sm('og:url',base+l+'/'+p);sm('og:type',A?'article':'website');sm('twitter:title',document.title);sm('twitter:description',dsc);
  document.getElementById('canon').href=base+l+'/'+p;
- ['fr','en','ar'].forEach(x=>document.getElementById('hl-'+x).href=base+x+'/'+p);document.getElementById('hl-x').href=base+'fr/'+p;
+ /* langues proposées : toutes, sauf pour un article qui n'existe pas dans chaque langue */
+ ['fr','en','ar'].forEach(x=>{let e=document.getElementById('hl-'+x);const ok=!A||A.langs.includes(x);
+  if(!ok){if(e)e.remove();return}
+  if(!e){e=document.createElement('link');e.rel='alternate';e.hreflang=x;e.id='hl-'+x;document.getElementById('hl-x').before(e)}e.href=base+x+'/'+p});
+ document.getElementById('hl-x').href=base+(A&&!A.langs.includes('fr')?A.langs[0]:'fr')+'/'+p;
  document.getElementById('ogl').content={fr:'fr_MA',en:'en_US',ar:'ar_MA'}[l];
  const org=base+'#org',root=base+l+'/';
  const faq=v=>[...document.querySelectorAll(`section[data-view="${v}"] .faq details`)].map(d=>({'@type':'Question',name:nrm(d.querySelector('summary').textContent),acceptedAnswer:{'@type':'Answer',text:nrm(d.querySelector('p').textContent)}}));
@@ -264,11 +271,9 @@ function seo(){const l=LANG,base='https://legbtp.ma/',p=VIEW==='accueil'?'':VIEW
   department:[{'@type':'LocalBusiness',name:'LEG BTP Fès',address:{'@type':'PostalAddress',addressLocality:'Fès',addressCountry:'MA'}},{'@type':'LocalBusiness',name:'LEG BTP Marrakech',address:{'@type':'PostalAddress',addressLocality:'Marrakech',addressCountry:'MA'}}],
   hasCredential:[{'@type':'EducationalOccupationalCredential',name:'NM ISO/CEI 17025:2018 (AL 112.01/2020)',recognizedBy:{'@type':'Organization',name:'SEMAC'}},{'@type':'EducationalOccupationalCredential',name:'LAB/29',recognizedBy:{'@type':'GovernmentOrganization',name:{fr:"Ministère de l'Équipement et de l'Eau",en:'Ministry of Equipment and Water',ar:'وزارة التجهيز والماء'}[l]}}]},
   {'@type':'WebSite','@id':root+'#web',url:root,name:'LEG BTP',inLanguage:l,publisher:{'@id':org}}];
- [['article-prix-etude-sol','2026-11-23','2026-12-12'],['article-controle-qualite-sols','2026-12-09','2026-12-09'],['article-missions-g1-g5']].forEach(([v,dp,dm])=>{
-  const s=document.querySelector(`section[data-view="${v}"]`);if(!s)return;const u=root+v+'/';
-  const a={'@type':'Article','@id':u+'#article',headline:nrm(s.querySelector('h1').textContent),description:nrm(s.querySelector('.lead')?.textContent||''),inLanguage:l,url:u,mainEntityOfPage:u,author:{'@type':'Organization',name:'LEG BTP'},publisher:{'@id':org}};
-  if(dp){a.datePublished=dp;a.dateModified=dm}g.push(a);
-  const f=faq(v);if(f.length)g.push({'@type':'FAQPage','@id':u+'#faq',inLanguage:l,url:u,mainEntity:f})});
+ if(A){const u=root+p;
+  g.push({'@type':'Article','@id':u+'#article',headline:A.headline[l],description:A.summary[l],inLanguage:l,url:u,mainEntityOfPage:u,datePublished:A.date,dateModified:A.updated,image:base.replace(/\/$/,'')+'/assets/img/og-'+l+'.jpg',author:{'@type':'Organization',name:'LEG BTP'},publisher:{'@id':org}});
+  const f=faq(VIEW);if(f.length)g.push({'@type':'FAQPage','@id':u+'#faq',inLanguage:l,url:u,mainEntity:f})}
  document.getElementById('ld').textContent=JSON.stringify({'@context':'https://schema.org','@graph':g});
 }
 function I18N_INIT(){
@@ -280,7 +285,7 @@ function I18N_INIT(){
  if(!pm){let s=null;try{s=localStorage.getItem('leg-lang')}catch(e){}
   if(s==='en'||s==='ar'){location.replace(url('accueil',s));return false}}
  if(l!=='fr')setLang(l);else labelTables();
- document.querySelectorAll('.lang button[data-l]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;try{localStorage.setItem('leg-lang',l)}catch(e){}LG.classList.remove('open');if(l!==LANG)location.href=url(VIEW,l)}));
+ document.querySelectorAll('.lang button[data-l]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;try{localStorage.setItem('leg-lang',l)}catch(e){}LG.classList.remove('open');if(l!==LANG)location.href=url(ART[VIEW]&&!ART[VIEW].langs.includes(l)?'blog':VIEW,l)}));
  const lgt=LG.querySelector('.lang-t');lgt.addEventListener('click',e=>{e.stopPropagation();const o=LG.classList.toggle('open');lgt.setAttribute('aria-expanded',o);nav.classList.remove('open');bg.setAttribute('aria-expanded','false')});
  document.addEventListener('click',e=>{if(!e.target.closest('#lang')){LG.classList.remove('open');lgt.setAttribute('aria-expanded','false')}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){LG.classList.remove('open');lgt.setAttribute('aria-expanded','false')}});

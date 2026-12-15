@@ -1,0 +1,412 @@
+{
+ "slug": "laboratoire-controle-qualite-sols-maroc",
+ "date": "2026-12-09",
+ "updated": "2026-12-09",
+ "featured": false,
+ "cover": {
+  "illustration": 1
+ },
+ "cta_page": "controle-qualite",
+ "fr": {
+  "title": "Contrôle de la qualité des sols au Maroc : essais, étapes et choix du laboratoire",
+  "short": "Contrôle de la qualité des sols",
+  "summary": "Granulométrie, Proctor, CBR, densité in situ : quels essais, à quel moment et pourquoi.",
+  "seo_title": "Contrôle qualité des sols au Maroc : les essais | LEG BTP",
+  "description": "Contrôle de la qualité des sols au Maroc : granulométrie, Proctor, CBR, densité in situ. Quels essais, à quel moment, et comment choisir le labo.",
+  "tag": "Contrôle qualité",
+  "lead": "Ce que vérifie un laboratoire sur un chantier, avec quels essais, et comment choisir le bon.",
+  "essentiel": [
+   "Le contrôle de la qualité des sols vérifie qu'un terrain ou un matériau répond aux exigences du projet.",
+   "Il intervient **pendant les travaux**, alors que l'étude géotechnique sert à **concevoir**.",
+   "Essais clés : granulométrie, teneur en eau, limites d'Atterberg, Proctor, densité in situ, CBR.",
+   "Critère n° 1 pour choisir : l'essai demandé figure-t-il dans la **portée d'accréditation** du laboratoire ?"
+  ],
+  "blocks": [
+   {
+    "type": "section",
+    "title": "Qu'est-ce que le contrôle de la qualité des sols ?",
+    "toc": "Définition"
+   },
+   {
+    "type": "paragraph",
+    "text": "C'est l'analyse des propriétés d'un terrain ou d'un matériau terreux pour vérifier qu'il convient à son usage dans un projet. Les essais portent sur des échantillons prélevés sur le terrain ou sur des matériaux mis en œuvre. Ils renseignent sur la nature du sol, sa granulométrie, sa teneur en eau, sa plasticité, son comportement mécanique et son aptitude au compactage."
+   },
+   {
+    "type": "section",
+    "title": "Pourquoi faire contrôler les sols par un laboratoire ?",
+    "toc": "Pourquoi contrôler"
+   },
+   {
+    "type": "cards",
+    "items": [
+     {
+      "title": "Avant les travaux",
+      "text": "Connaître la nature du sol et ses variations selon la profondeur et l'état hydrique."
+     },
+     {
+      "title": "Remblais et terrassements",
+      "text": "Vérifier que les matériaux respectent les documents techniques du projet."
+     },
+     {
+      "title": "Compactage",
+      "text": "Un compactage insuffisant entraîne déformations et tassements."
+     },
+     {
+      "title": "Non-conformités",
+      "text": "Les détecter tôt pour corriger avant la suite des travaux."
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "Quels sont les principaux essais ?",
+    "toc": "Les essais"
+   },
+   {
+    "type": "table",
+    "data": "Essai\tObjectif\tUsage\n**Analyse granulométrique**\tRépartition des dimensions des particules\tIdentification des sols et matériaux\n**Teneur en eau**\tQuantité d'eau dans le matériau\tÉtat hydrique\n**Limites d'Atterberg**\tPlasticité des sols fins\tClassification\n**Essai Proctor**\tConditions optimales de compactage\tRemblais et plateformes\n**Densité in situ**\tDensité du matériau sur chantier\tVérification du compactage\n**Essai CBR**\tPortance d'un matériau\tChaussées",
+    "pills": "aucune"
+   },
+   {
+    "type": "paragraph",
+    "text": "Les essais en laboratoire et in situ sont complémentaires : les premiers mesurent en conditions contrôlées, les seconds vérifient le comportement réel sur chantier."
+   },
+   {
+    "type": "section",
+    "title": "Comment se déroule une intervention ?",
+    "toc": "Déroulement"
+   },
+   {
+    "type": "steps",
+    "items": [
+     {
+      "title": "1. Besoin",
+      "text": "Lecture du cahier des charges et choix des contrôles"
+     },
+     {
+      "title": "2. Prélèvement",
+      "text": "Selon des procédures qui préservent l'échantillon"
+     },
+     {
+      "title": "3. Essais",
+      "text": "En laboratoire, et sur chantier si besoin"
+     },
+     {
+      "title": "4. Interprétation",
+      "text": "Comparaison aux critères d'acceptation du projet"
+     },
+     {
+      "title": "5. Rapport",
+      "text": "Résultats et conformité, pour le bureau d'études et le chantier"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "Comment choisir un laboratoire géotechnique au Maroc ?",
+    "toc": "Choisir un laboratoire"
+   },
+   {
+    "type": "list",
+    "style": "coches",
+    "items": [
+     "**Accréditation :** vérifiez que les essais demandés figurent dans la portée d'accréditation NM ISO/CEI 17025. Une accréditation ne couvre pas automatiquement toutes les prestations.",
+     "**Qualification :** la qualification du ministère de l'Équipement atteste des compétences et des moyens.",
+     "**Équipements :** matériel adapté et étalonné.",
+     "**Rapports :** résultats clairs, méthodes citées, interprétation utile."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Quelle différence entre étude géotechnique et contrôle qualité ?",
+    "a": "L'étude géotechnique caractérise le terrain pour concevoir le projet. Le contrôle qualité vérifie les matériaux et les travaux pendant la réalisation."
+   },
+   {
+    "q": "Pourquoi contrôler le compactage d'un remblai ?",
+    "a": "Un compactage insuffisant laisse des vides qui provoquent tassements et déformations des dallages, chaussées et plateformes."
+   },
+   {
+    "q": "Comment vérifier l'accréditation d'un laboratoire ?",
+    "a": "Demandez l'attestation et la portée d'accréditation. Chez LEG BTP, elles sont publiées sur la page Certifications (portée AL 112.01/2020, SEMAC)."
+   },
+   {
+    "q": "Le laboratoire intervient-il hors de Casablanca ?",
+    "a": "Oui. LEG BTP intervient sur l'ensemble du territoire marocain, notamment à Rabat, Tanger, Marrakech, Agadir et Fès."
+   }
+  ],
+  "cta_title": "Un chantier à contrôler ?",
+  "cta_text": "Planifions ensemble prélèvements et essais.",
+  "cta_button": "Voir nos prestations",
+  "author": "Direction technique, LEG BTP",
+  "bio": "Laboratoire géotechnique créé en 2007 à Casablanca : +700 clients, +3000 références, +500 équipements."
+ },
+ "en": {
+  "title": "Soil quality control in Morocco: tests, steps and choosing a laboratory",
+  "short": "Soil quality control",
+  "summary": "Particle size, Proctor, CBR, in situ density: which tests, when and why.",
+  "seo_title": "Soil quality control in Morocco: the tests | LEG BTP",
+  "description": "Soil quality control in Morocco: grading, Proctor, CBR, in-situ density. Which tests, when, and how to choose the right laboratory.",
+  "tag": "Quality control",
+  "lead": "What a laboratory checks on a construction site, with which tests, and how to choose the right one.",
+  "essentiel": [
+   "Soil quality control checks that a plot or a material meets the project's requirements.",
+   "It takes place **during the works**, whereas the geotechnical study is used to **design**.",
+   "Key tests: particle size, water content, Atterberg limits, Proctor, in situ density, CBR.",
+   "No. 1 selection criterion: is the requested test within the laboratory's **accreditation scope**?"
+  ],
+  "blocks": [
+   {
+    "type": "section",
+    "title": "What is soil quality control?",
+    "toc": "Definition"
+   },
+   {
+    "type": "paragraph",
+    "text": "It is the analysis of the properties of a plot or an earth material to check that it suits its use in a project. Tests are carried out on samples taken on site or on materials placed in the works. They show the nature of the soil, its particle size, water content, plasticity, mechanical behaviour and suitability for compaction."
+   },
+   {
+    "type": "section",
+    "title": "Why have soils tested by a laboratory?",
+    "toc": "Why test"
+   },
+   {
+    "type": "cards",
+    "items": [
+     {
+      "title": "Before the works",
+      "text": "Know the nature of the soil and how it varies with depth and moisture."
+     },
+     {
+      "title": "Fills and earthworks",
+      "text": "Check that materials comply with the project's technical documents."
+     },
+     {
+      "title": "Compaction",
+      "text": "Insufficient compaction leads to deformation and settlement."
+     },
+     {
+      "title": "Non-conformities",
+      "text": "Detect them early to correct them before the next stage of works."
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "What are the main tests?",
+    "toc": "The tests"
+   },
+   {
+    "type": "table",
+    "data": "Test\tPurpose\tUse\n**Particle size analysis**\tDistribution of particle sizes\tIdentification of soils and materials\n**Water content**\tAmount of water in the material\tMoisture condition\n**Atterberg limits**\tPlasticity of fine soils\tClassification\n**Proctor test**\tOptimum compaction conditions\tFills and platforms\n**In situ density**\tDensity of the material on site\tCompaction check\n**CBR test**\tBearing capacity of a material\tPavements",
+    "pills": "aucune"
+   },
+   {
+    "type": "paragraph",
+    "text": "Laboratory and in situ tests are complementary: the former measure under controlled conditions, the latter check actual behaviour on site."
+   },
+   {
+    "type": "section",
+    "title": "How does an intervention work?",
+    "toc": "How it works"
+   },
+   {
+    "type": "steps",
+    "items": [
+     {
+      "title": "1. Needs",
+      "text": "Review of the specifications and choice of tests"
+     },
+     {
+      "title": "2. Sampling",
+      "text": "Using procedures that preserve the sample"
+     },
+     {
+      "title": "3. Testing",
+      "text": "In the laboratory, and on site if needed"
+     },
+     {
+      "title": "4. Interpretation",
+      "text": "Comparison with the project's acceptance criteria"
+     },
+     {
+      "title": "5. Report",
+      "text": "Results and compliance, for the engineering firm and the site"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "How do you choose a geotechnical laboratory in Morocco?",
+    "toc": "Choosing a laboratory"
+   },
+   {
+    "type": "list",
+    "style": "coches",
+    "items": [
+     "**Accreditation:** check that the requested tests are within the NM ISO/IEC 17025 accreditation scope. Accreditation does not automatically cover all services.",
+     "**Qualification:** the Ministry of Equipment qualification certifies skills and resources.",
+     "**Equipment:** suitable, calibrated equipment.",
+     "**Reports:** clear results, methods cited, useful interpretation."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between a geotechnical study and quality control?",
+    "a": "The geotechnical study characterises the ground in order to design the project. Quality control checks the materials and works during construction."
+   },
+   {
+    "q": "Why check the compaction of a fill?",
+    "a": "Insufficient compaction leaves voids that cause settlement and deformation of slabs, pavements and platforms."
+   },
+   {
+    "q": "How do you check a laboratory's accreditation?",
+    "a": "Ask for the accreditation certificate and scope. At LEG BTP, they are published on the Certifications page (scope AL 112.01/2020, SEMAC)."
+   },
+   {
+    "q": "Does the laboratory work outside Casablanca?",
+    "a": "Yes. LEG BTP works across the whole of Morocco, including Rabat, Tangier, Marrakech, Agadir and Fez."
+   }
+  ],
+  "cta_title": "A site to test?",
+  "cta_text": "Let's plan sampling and testing together.",
+  "cta_button": "See our services",
+  "author": "Technical management, LEG BTP",
+  "bio": "Geotechnical laboratory founded in 2007 in Casablanca: +700 clients, +3000 references, +500 instruments."
+ },
+ "ar": {
+  "title": "مراقبة جودة التربة في المغرب: التجارب والمراحل واختيار المختبر",
+  "short": "مراقبة جودة التربة",
+  "summary": "التحليل الحبيبي، بروكتور، CBR، الكثافة الميدانية: أي تجارب، ومتى، ولماذا.",
+  "seo_title": "مراقبة جودة التربة في المغرب: التجارب | LEG BTP",
+  "description": "مراقبة جودة التربة بالمغرب: التحليل الحبيبي وبروكتور وCBR والكثافة في الموقع. أي تجارب، ومتى، وكيف تختارون المختبر.",
+  "tag": "مراقبة الجودة",
+  "lead": "ما الذي يتحقق منه المختبر في الورش، وبأي تجارب، وكيف تختار المختبر المناسب.",
+  "essentiel": [
+   "تتحقق مراقبة جودة التربة من أن الأرض أو المادة تستجيب لمتطلبات المشروع.",
+   "تتم **أثناء الأشغال**، في حين تُستعمل الدراسة الجيوتقنية في **التصميم**.",
+   "التجارب الأساسية: التحليل الحبيبي، نسبة الماء، حدود أتربرغ، بروكتور، الكثافة الميدانية، CBR.",
+   "المعيار رقم 1 للاختيار: هل التجربة المطلوبة مدرجة في **نطاق اعتماد** المختبر؟"
+  ],
+  "blocks": [
+   {
+    "type": "section",
+    "title": "ما هي مراقبة جودة التربة؟",
+    "toc": "التعريف"
+   },
+   {
+    "type": "paragraph",
+    "text": "هي تحليل خصائص أرض أو مادة ترابية للتحقق من ملاءمتها لاستعمالها في مشروع. تُجرى التجارب على عينات مأخوذة من الميدان أو على مواد موضوعة في الأشغال، وتُبيّن طبيعة التربة وتدرجها الحبيبي ونسبة الماء فيها ولدونتها وسلوكها الميكانيكي وقابليتها للدك."
+   },
+   {
+    "type": "section",
+    "title": "لماذا يجب أن يراقب مختبرٌ التربة؟",
+    "toc": "لماذا المراقبة"
+   },
+   {
+    "type": "cards",
+    "items": [
+     {
+      "title": "قبل الأشغال",
+      "text": "معرفة طبيعة التربة وتغيراتها حسب العمق والحالة المائية."
+     },
+     {
+      "title": "الردوم وأشغال الحفر",
+      "text": "التحقق من مطابقة المواد للوثائق التقنية للمشروع."
+     },
+     {
+      "title": "الدك",
+      "text": "الدك غير الكافي يؤدي إلى تشوهات وهبوط."
+     },
+     {
+      "title": "عدم المطابقة",
+      "text": "رصدها مبكرًا لتصحيحها قبل مواصلة الأشغال."
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "ما هي التجارب الرئيسية؟",
+    "toc": "التجارب"
+   },
+   {
+    "type": "table",
+    "data": "التجربة\tالهدف\tالاستعمال\n**التحليل الحبيبي**\tتوزيع أحجام الحبيبات\tالتعرف على التربة والمواد\n**نسبة الماء**\tكمية الماء في المادة\tالحالة المائية\n**حدود أتربرغ**\tلدونة التربة الناعمة\tالتصنيف\n**تجربة بروكتور**\tالظروف المثلى للدك\tالردوم والمنصات\n**الكثافة الميدانية**\tكثافة المادة في الورش\tالتحقق من الدك\n**تجربة CBR**\tقدرة تحمل المادة\tالقارعات",
+    "pills": "aucune"
+   },
+   {
+    "type": "paragraph",
+    "text": "التجارب المخبرية والميدانية متكاملة: الأولى تقيس في ظروف متحكم فيها، والثانية تتحقق من السلوك الفعلي في الورش."
+   },
+   {
+    "type": "section",
+    "title": "كيف يجري التدخل؟",
+    "toc": "سير التدخل"
+   },
+   {
+    "type": "steps",
+    "items": [
+     {
+      "title": "1. الحاجة",
+      "text": "قراءة دفتر التحملات واختيار المراقبات"
+     },
+     {
+      "title": "2. أخذ العينات",
+      "text": "وفق مساطر تحافظ على العينة"
+     },
+     {
+      "title": "3. التجارب",
+      "text": "في المختبر، وفي الورش عند الحاجة"
+     },
+     {
+      "title": "4. التفسير",
+      "text": "المقارنة مع معايير القبول الخاصة بالمشروع"
+     },
+     {
+      "title": "5. التقرير",
+      "text": "النتائج والمطابقة لفائدة مكتب الدراسات والورش"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "كيف تختار مختبرًا جيوتقنيًا في المغرب؟",
+    "toc": "اختيار مختبر"
+   },
+   {
+    "type": "list",
+    "style": "coches",
+    "items": [
+     "**الاعتماد:** تحقق من أن التجارب المطلوبة مدرجة في نطاق الاعتماد NM ISO/CEI 17025. فالاعتماد لا يشمل تلقائيًا جميع الخدمات.",
+     "**التأهيل:** تأهيل وزارة التجهيز يشهد على الكفاءات والوسائل.",
+     "**المعدات:** معدات ملائمة ومعايَرة.",
+     "**التقارير:** نتائج واضحة، طرق مذكورة، تفسير مفيد."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "ما الفرق بين الدراسة الجيوتقنية ومراقبة الجودة؟",
+    "a": "تصف الدراسة الجيوتقنية الأرض من أجل تصميم المشروع. أما مراقبة الجودة فتتحقق من المواد والأشغال أثناء الإنجاز."
+   },
+   {
+    "q": "لماذا تجب مراقبة دك الردم؟",
+    "a": "الدك غير الكافي يترك فراغات تسبب هبوط وتشوه البلاطات والقارعات والمنصات."
+   },
+   {
+    "q": "كيف تتحقق من اعتماد مختبر؟",
+    "a": "اطلب شهادة الاعتماد ونطاقه. لدى LEG BTP، هما منشوران في صفحة الشهادات (النطاق AL 112.01/2020، SEMAC)."
+   },
+   {
+    "q": "هل يتدخل المختبر خارج الدار البيضاء؟",
+    "a": "نعم. يتدخل LEG BTP على كامل التراب المغربي، خاصة في الرباط وطنجة ومراكش وأكادير وفاس."
+   }
+  ],
+  "cta_title": "ورش يحتاج إلى مراقبة؟",
+  "cta_text": "لنخطط معًا لأخذ العينات والتجارب.",
+  "cta_button": "اطّلع على خدماتنا",
+  "author": "الإدارة التقنية، LEG BTP",
+  "bio": "مختبر جيوتقني تأسس سنة 2007 بالدار البيضاء: +700 عميل، +3000 مرجع، +500 جهاز."
+ }
+}

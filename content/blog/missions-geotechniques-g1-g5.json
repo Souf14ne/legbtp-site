@@ -1,0 +1,279 @@
+{
+ "slug": "missions-geotechniques-g1-g5",
+ "date": "2026-12-12",
+ "updated": "2026-12-12",
+ "featured": false,
+ "cover": {
+  "illustration": 2
+ },
+ "fr": {
+  "title": "Missions G1 à G5 : quelle étude géotechnique commander pour votre projet ?",
+  "short": "Missions G1 à G5",
+  "summary": "La norme NF P 94-500 expliquée simplement, avec la mission à commander à chaque étape.",
+  "seo_title": "Missions G1 à G5 : quelle étude géotechnique ? | LEG BTP",
+  "description": "Missions géotechniques G1 à G5 (NF P 94-500) expliquées simplement : laquelle commander pour votre projet, et à quel moment.",
+  "tag": "Normes",
+  "lead": "La norme NF P 94-500 découpe l'ingénierie géotechnique en cinq missions. Voici laquelle commander, et quand.",
+  "essentiel": [
+   "La norme **NF P 94-500** (révision de novembre 2013) définit 5 missions : G1, G2, G3, G4 et G5.",
+   "Pour une villa ou un petit immeuble, le minimum utile est **G1 + G2**, souvent réalisées ensemble.",
+   "Pendant le chantier : **G3** côté entreprise, **G4** côté maître d'ouvrage.",
+   "Bâtiment existant fissuré : **G5**, le diagnostic."
+  ],
+  "blocks": [
+   {
+    "type": "section",
+    "title": "Pourquoi parler de « missions » géotechniques ?",
+    "toc": "La norme"
+   },
+   {
+    "type": "paragraph",
+    "text": "Au Maroc, les laboratoires appliquent la norme NF P 94-500, qui fixe le contenu de chaque étape de l'ingénierie géotechnique. Un devis doit nommer la mission qu'il couvre. Sans cela, deux offres ne sont pas comparables."
+   },
+   {
+    "type": "section",
+    "title": "Que contient chaque mission ?",
+    "toc": "Les 5 missions"
+   },
+   {
+    "type": "timeline",
+    "items": [
+     {
+      "label": "G1",
+      "title": "Étude préalable",
+      "text": "Achat du terrain, faisabilité"
+     },
+     {
+      "label": "G2",
+      "title": "Conception",
+      "text": "Avant le permis : type et profondeur des fondations"
+     },
+     {
+      "label": "G3",
+      "title": "Exécution",
+      "text": "Pendant les travaux, côté entreprise"
+     },
+     {
+      "label": "G4",
+      "title": "Supervision",
+      "text": "Pendant les travaux, côté maître d’ouvrage"
+     },
+     {
+      "label": "G5",
+      "title": "Diagnostic",
+      "text": "Ouvrage existant ou sinistre"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "Quelle mission commander selon votre situation ?",
+    "toc": "Que commander"
+   },
+   {
+    "type": "table",
+    "data": "Votre situation\tMission\nJ'achète un terrain et je veux connaître les risques\t[G1]\nJe dépose mon permis et je dois dimensionner les fondations\t[G2] (souvent avec G1)\nJe suis l'entreprise et j'adapte les fondations au chantier\t[G3]\nJe suis maître d'ouvrage et je veux contrôler l'exécution\t[G4]\nMon bâtiment présente des fissures ou des tassements\t[G5]",
+    "pills": "simple"
+   }
+  ],
+  "faq": [
+   {
+    "q": "La mission G2 suffit-elle pour construire une villa ?",
+    "a": "La G2 donne le type, la profondeur et la contrainte admissible des fondations. Elle est en général réalisée avec la G1, qui identifie les risques du site."
+   },
+   {
+    "q": "Qui commande la mission G4 ?",
+    "a": "Le maître d'ouvrage, pour vérifier que l'exécution est conforme à l'étude G2, par exemple à la réception des fonds de fouille."
+   },
+   {
+    "q": "Quand faut-il une mission G5 ?",
+    "a": "Sur un ouvrage existant, en cas de sinistre ou avant une surélévation, pour trouver la cause des désordres et définir les solutions de reprise."
+   }
+  ],
+  "cta_title": "Quelle mission pour votre projet ?",
+  "cta_text": "Nos ingénieurs vous orientent gratuitement.",
+  "cta_button": "Nous contacter",
+  "author": "Direction technique, LEG BTP",
+  "bio": "Études menées selon les missions G1 à G5 de la norme NF P 94-500."
+ },
+ "en": {
+  "title": "G1 to G5 missions: which geotechnical study should you order for your project?",
+  "short": "G1 to G5 missions",
+  "summary": "The NF P 94-500 standard explained simply, with the mission to order at each stage.",
+  "seo_title": "G1 to G5 missions: which geotechnical study? | LEG BTP",
+  "description": "Geotechnical missions G1 to G5 (NF P 94-500) explained simply: which one to order for your project, and when.",
+  "tag": "Standards",
+  "lead": "The NF P 94-500 standard divides geotechnical engineering into five missions. Here is which one to order, and when.",
+  "essentiel": [
+   "The **NF P 94-500** standard (November 2013 revision) defines 5 missions: G1, G2, G3, G4 and G5.",
+   "For a villa or a small building, the useful minimum is **G1 + G2**, often carried out together.",
+   "During construction: **G3** for the contractor, **G4** for the project owner.",
+   "Existing building with cracks: **G5**, the diagnosis."
+  ],
+  "blocks": [
+   {
+    "type": "section",
+    "title": "Why talk about geotechnical “missions”?",
+    "toc": "The standard"
+   },
+   {
+    "type": "paragraph",
+    "text": "In Morocco, laboratories apply the NF P 94-500 standard, which sets the content of each stage of geotechnical engineering. A quote must name the mission it covers. Without that, two offers cannot be compared."
+   },
+   {
+    "type": "section",
+    "title": "What does each mission include?",
+    "toc": "The 5 missions"
+   },
+   {
+    "type": "timeline",
+    "items": [
+     {
+      "label": "G1",
+      "title": "Preliminary study",
+      "text": "Land purchase, feasibility"
+     },
+     {
+      "label": "G2",
+      "title": "Design",
+      "text": "Before the permit: type and depth of foundations"
+     },
+     {
+      "label": "G3",
+      "title": "Execution",
+      "text": "During works, contractor side"
+     },
+     {
+      "label": "G4",
+      "title": "Supervision",
+      "text": "During works, project owner side"
+     },
+     {
+      "label": "G5",
+      "title": "Diagnosis",
+      "text": "Existing structure or damage"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "Which mission should you order for your situation?",
+    "toc": "What to order"
+   },
+   {
+    "type": "table",
+    "data": "Your situation\tMission\nI am buying a plot and want to know the risks\t[G1]\nI am applying for my permit and need to size the foundations\t[G2] (often with G1)\nI am the contractor and I am adapting the foundations to the site\t[G3]\nI am the project owner and want to check execution\t[G4]\nMy building shows cracks or settlement\t[G5]",
+    "pills": "simple"
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is a G2 mission enough to build a villa?",
+    "a": "G2 gives the type, depth and allowable bearing pressure of the foundations. It is usually carried out with G1, which identifies the site's risks."
+   },
+   {
+    "q": "Who orders the G4 mission?",
+    "a": "The project owner, to check that execution complies with the G2 study, for example when excavation bottoms are accepted."
+   },
+   {
+    "q": "When is a G5 mission needed?",
+    "a": "On an existing structure, after damage or before adding floors, to find the cause of defects and define repair solutions."
+   }
+  ],
+  "cta_title": "Which mission for your project?",
+  "cta_text": "Our engineers advise you free of charge.",
+  "cta_button": "Contact us",
+  "author": "Technical management, LEG BTP",
+  "bio": "Studies carried out according to the G1 to G5 missions of the NF P 94-500 standard."
+ },
+ "ar": {
+  "title": "المهام من G1 إلى G5: أي دراسة جيوتقنية تطلب لمشروعك؟",
+  "short": "المهام من G1 إلى G5",
+  "summary": "شرح مبسط للمعيار NF P 94-500، مع المهمة التي يجب طلبها في كل مرحلة.",
+  "seo_title": "المهام من G1 إلى G5: أي دراسة جيوتقنية؟ | LEG BTP",
+  "description": "المهام الجيوتقنية من G1 إلى G5 (NF P 94-500) بشرح مبسط: أيها تطلبون لمشروعكم، ومتى.",
+  "tag": "المعايير",
+  "lead": "يقسم المعيار NF P 94-500 الهندسة الجيوتقنية إلى خمس مهام. إليك أيها تطلب ومتى.",
+  "essentiel": [
+   "يحدد المعيار **NF P 94-500** (مراجعة نونبر 2013) خمس مهام: G1 وG2 وG3 وG4 وG5.",
+   "بالنسبة لفيلا أو عمارة صغيرة، الحد الأدنى المفيد هو **G1 + G2**، وغالبًا ما تُنجزان معًا.",
+   "أثناء الورش: **G3** من جهة المقاولة، و**G4** من جهة صاحب المشروع.",
+   "بناية قائمة بها شقوق: **G5**، أي التشخيص."
+  ],
+  "blocks": [
+   {
+    "type": "section",
+    "title": "لماذا نتحدث عن «مهام» جيوتقنية؟",
+    "toc": "المعيار"
+   },
+   {
+    "type": "paragraph",
+    "text": "في المغرب، تطبق المختبرات المعيار NF P 94-500 الذي يحدد محتوى كل مرحلة من مراحل الهندسة الجيوتقنية. ويجب أن يسمي عرض السعر المهمة التي يغطيها، وبدون ذلك لا يمكن مقارنة عرضين."
+   },
+   {
+    "type": "section",
+    "title": "ماذا تتضمن كل مهمة؟",
+    "toc": "المهام الخمس"
+   },
+   {
+    "type": "timeline",
+    "items": [
+     {
+      "label": "G1",
+      "title": "الدراسة الأولية",
+      "text": "شراء الأرض، الجدوى"
+     },
+     {
+      "label": "G2",
+      "title": "التصميم",
+      "text": "قبل رخصة البناء: نوع الأساسات وعمقها"
+     },
+     {
+      "label": "G3",
+      "title": "التنفيذ",
+      "text": "أثناء الأشغال، من جهة المقاولة"
+     },
+     {
+      "label": "G4",
+      "title": "الإشراف",
+      "text": "أثناء الأشغال، من جهة صاحب المشروع"
+     },
+     {
+      "label": "G5",
+      "title": "التشخيص",
+      "text": "منشأة قائمة أو متضررة"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "أي مهمة تطلب حسب وضعيتك؟",
+    "toc": "ماذا تطلب"
+   },
+   {
+    "type": "table",
+    "data": "وضعيتك\tالمهمة\nأشتري أرضًا وأريد معرفة المخاطر\t[G1]\nأودع طلب رخصة البناء وعليّ تحديد أبعاد الأساسات\t[G2] (غالبًا مع G1)\nأنا المقاولة وأكيّف الأساسات مع الورش\t[G3]\nأنا صاحب المشروع وأريد مراقبة التنفيذ\t[G4]\nبنايتي بها شقوق أو هبوط\t[G5]",
+    "pills": "simple"
+   }
+  ],
+  "faq": [
+   {
+    "q": "هل تكفي المهمة G2 لبناء فيلا؟",
+    "a": "تعطي G2 نوع الأساسات وعمقها والإجهاد المسموح به. وتُنجز عادة مع G1 التي تحدد مخاطر الموقع."
+   },
+   {
+    "q": "من يطلب المهمة G4؟",
+    "a": "صاحب المشروع، للتحقق من مطابقة التنفيذ لدراسة G2، مثلًا عند تسلّم قيعان الحفر."
+   },
+   {
+    "q": "متى نحتاج إلى المهمة G5؟",
+    "a": "على منشأة قائمة، عند وقوع ضرر أو قبل إضافة طوابق، لتحديد سبب الاختلالات وحلول الإصلاح."
+   }
+  ],
+  "cta_title": "أي مهمة لمشروعك؟",
+  "cta_text": "يوجهك مهندسونا مجانًا.",
+  "cta_button": "اتصل بنا",
+  "author": "الإدارة التقنية، LEG BTP",
+  "bio": "دراسات منجزة وفق المهام من G1 إلى G5 للمعيار NF P 94-500."
+ }
+}

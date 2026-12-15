@@ -1,10 +1,10 @@
 // Tests d'intégration : chaque page, dans chaque langue, dans un vrai navigateur.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { build, serve, browser, newPage, views, url, LANGS } from '../helpers.mjs';
+import { build, serve, browser, newPage, allPages, url } from '../helpers.mjs';
 
 let srv, origin, b;
-const V = views();
+const V = allPages();
 before(async () => { ({ srv, origin } = await serve(build('test'))); b = await browser(); });
 after(async () => { await b?.close(); srv?.close(); });
 
@@ -18,8 +18,8 @@ async function visible(page) {
   });
 }
 
-for (const v of V) {
-  test(`page « ${v} » dans les 3 langues`, async () => {
+for (const [v, LANGS] of V) {
+  test(`page « ${v} » (${LANGS.join(', ')})`, async () => {
     const { ctx, page, errors } = await newPage(b, { viewport: { width: 390, height: 844 } });
     const fr = new Set();
     for (const l of LANGS) {

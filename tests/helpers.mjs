@@ -10,11 +10,11 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const LANGS = ['fr', 'en', 'ar'];
 export const BASE = '/legbtp-site/';
 
-export function build(env = 'test', base = BASE) {
-  const out = path.join(ROOT, 'test-results', `dist-${env}`);
+export function build(env = 'test', base = BASE, content = null) {
+  const out = path.join(ROOT, 'test-results', `dist-${env}` + (content ? '-' + path.basename(content) : ''));
   execFileSync('python3', [path.join(ROOT, 'build.py'), '--env', env, '--base', base,
     '--url', env === 'test' ? 'https://souf14ne.github.io/legbtp-site/' : 'https://legbtp.ma/',
-    '--form', 'test@example.com', '--out', out]);
+    '--form', 'test@example.com', '--out', out].concat(content ? ['--content', content] : []));
   return out;
 }
 
@@ -23,6 +23,20 @@ export function views() {
   const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/site.json'), 'utf8'));
   return [...tpl.matchAll(/<section data-view="([^"]+)">/g)].map(m => m[1])
     .concat(Object.keys(site.legal || {}).filter(k => !['form_note', 'footer'].includes(k)));
+}
+
+// articles du blog (content/blog/*.json) et leurs langues publiées (titre rempli)
+export function articles() {
+  const dir = path.join(ROOT, 'content/blog');
+  return fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort().map(f => {
+    const a = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    return { slug: a.slug, langs: LANGS.filter(l => a[l] && String(a[l].title || '').trim()), data: a };
+  });
+}
+
+// toutes les pages du site : [vue, langues]
+export function allPages() {
+  return views().map(v => [v, LANGS]).concat(articles().map(a => [a.slug, a.langs]));
 }
 
 export const url = (l, v) => `${BASE}${l}/` + (v === 'accueil' ? '' : v + '/');

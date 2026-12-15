@@ -1,0 +1,537 @@
+{
+ "slug": "prix-etude-de-sol-maroc",
+ "date": "2026-11-23",
+ "updated": "2026-12-12",
+ "featured": true,
+ "cover": {
+  "illustration": 0
+ },
+ "fr": {
+  "title": "Prix d'une étude de sol au Maroc : combien prévoir avant de construire ?",
+  "short": "Prix d'une étude de sol",
+  "summary": "Fourchettes par type de projet, 6 facteurs de prix, délais et pièges à éviter pour ne pas payer deux fois.",
+  "seo_title": "Prix d'une étude de sol au Maroc en 2026 | LEG BTP",
+  "description": "Combien coûte une étude de sol au Maroc ? Fourchettes de prix par type de projet, facteurs de coût, délais et pièges à éviter. Guide 2026.",
+  "tag": "Guide 2026 · Budget",
+  "lead": "Guide 2026 par la direction technique de LEG BTP, laboratoire géotechnique à Casablanca depuis 2007.",
+  "essentiel": [
+   "Villa R+1 à R+2 : en général **8 000 à 20 000 DH HT**.",
+   "Petit immeuble R+3 à R+5 sans sous-sol : **15 000 à 35 000 DH HT**.",
+   "Immeuble avec sous-sol : **30 000 à 60 000 DH HT et plus**.",
+   "Délai moyen : **2 à 3 semaines** entre la commande et le rapport.",
+   "L'étude pèse environ **1 % du coût de construction**."
+  ],
+  "blocks": [
+   {
+    "type": "section",
+    "title": "À quoi sert une étude de sol avant de construire ?",
+    "toc": "À quoi sert une étude de sol"
+   },
+   {
+    "type": "paragraph",
+    "text": "Une étude de sol, ou étude géotechnique, identifie la nature du terrain sous la future construction : couches de sol, résistance, présence d'eau, risque de tassement ou de gonflement. Elle répond à trois questions : quel type de fondations (semelles, radier ou pieux), à quelle profondeur fonder, et quels risques traiter (argiles gonflantes, remblais, nappe, cavités, pente).\n\nAu Maroc, le sol change vite d'un quartier à l'autre. À Casablanca, on passe en quelques centaines de mètres d'un rocher à des remblais ou à des argiles. L'étude du voisin ne garantit donc rien pour votre terrain."
+   },
+   {
+    "type": "section",
+    "title": "Combien coûte une étude de sol au Maroc selon le projet ?",
+    "toc": "Prix par type de projet"
+   },
+   {
+    "type": "table",
+    "data": "Projet\tInvestigations typiques\tBudget indicatif HT\nVilla R+1 à R+2, terrain jusqu'à 500 m²\t2 à 3 sondages, pénétromètre ou pressiomètre, essais d'identification\t[8 000 – 20 000 DH]\nPetit immeuble R+3 à R+5, sans sous-sol\t3 à 4 sondages de 10 à 15 m, essais pressiométriques et de laboratoire\t[15 000 – 35 000 DH]\nImmeuble avec sous-sol, résidence, équipement\tSondages carottés, piézomètre, perméabilité, étude des soutènements\t[30 000 – 60 000 DH et +]\nLotissement, usine, voirie\tCampagne adaptée, essais Proctor et CBR, parfois géophysique\t[Sur devis]\nDiagnostic de fissures (mission G5)\tSondages au droit des fondations, analyse des désordres\t[Sur devis]",
+    "icons": [
+     "found",
+     "brick",
+     "layers",
+     "road",
+     "crack"
+    ],
+    "pills": "degrade"
+   },
+   {
+    "type": "box",
+    "kind": "note",
+    "text": "Fourchettes indicatives. Seul un devis établi sur votre plan de masse et l'adresse du terrain fait foi."
+   },
+   {
+    "type": "bars",
+    "title": "Le calcul qui remet en perspective",
+    "items": [
+     {
+      "label": "Construction d'une villa de 250 m² à environ 5 000 DH/m²",
+      "value": "1 250 000 DH",
+      "percent": 100
+     },
+     {
+      "label": "Étude de sol",
+      "value": "15 000 DH, soit 1,2 %",
+      "percent": 1.2
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "Quels facteurs font varier le prix d'une étude de sol ?",
+    "toc": "Ce qui fait varier le prix"
+   },
+   {
+    "type": "cards",
+    "items": [
+     {
+      "title": "Nombre de sondages",
+      "text": "Il dépend de l'emprise du bâtiment et de l'homogénéité du terrain. Un seul sondage ne suffit presque jamais."
+     },
+     {
+      "title": "Profondeur",
+      "text": "Plus le bâtiment est haut, plus il faut descendre. Un sondage de 15 m coûte bien plus qu'une fouille de 3 m."
+     },
+     {
+      "title": "Type d'essais",
+      "text": "Pressiomètre et carottage coûtent plus que le pénétromètre, mais sont bien plus précis."
+     },
+     {
+      "title": "Nature du sol",
+      "text": "Le rocher impose un carottage. L'eau ajoute un piézomètre et des essais de perméabilité."
+     },
+     {
+      "title": "Accès et distance",
+      "text": "Terrain en pente, accès difficile pour la foreuse ou chantier éloigné : le déplacement se paie."
+     },
+     {
+      "title": "Sous-sol et voisinage",
+      "text": "Un parking enterré impose l'étude des soutènements, de la nappe et des mitoyens."
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "Combien de temps faut-il pour obtenir le rapport ?",
+    "toc": "Délais"
+   },
+   {
+    "type": "steps",
+    "items": [
+     {
+      "title": "24 à 48 h",
+      "text": "Devis, à partir du plan de situation, du plan de masse et du nombre de niveaux"
+     },
+     {
+      "title": "1 à 3 jours",
+      "text": "Sondages et essais in situ sur le terrain"
+     },
+     {
+      "title": "7 à 10 jours",
+      "text": "Essais en laboratoire : granulométrie, limites d'Atterberg, teneur en eau"
+     },
+     {
+      "title": "Rapport",
+      "text": "Coupes de sondages, contrainte admissible, type et niveau de fondation"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "L'étude de sol est-elle obligatoire au Maroc ?",
+    "toc": "Est-ce obligatoire ?"
+   },
+   {
+    "type": "paragraph",
+    "text": "En pratique, elle est incontournable, même pour une villa. Le bureau d'études et le bureau de contrôle la demandent pour justifier les fondations. Le règlement parasismique RPS 2000 (révisé en 2011) impose de tenir compte de la nature du site. Les assurances Tous Risques Chantier et Responsabilité Civile Décennale, obligatoires depuis le 30 décembre 2024 pour les projets concernés, exigent des études techniques sérieuses. Les marchés publics et les promoteurs l'exigent avec un laboratoire qualifié."
+   },
+   {
+    "type": "section",
+    "title": "Comment comparer deux devis d'étude de sol ?",
+    "toc": "Comparer deux devis"
+   },
+   {
+    "type": "list",
+    "style": "coches",
+    "items": [
+     "La mission est nommée : G1, G2 AVP, G2 PRO…",
+     "Le nombre, le type et la profondeur des sondages sont écrits.",
+     "La liste des essais in situ et en laboratoire est détaillée.",
+     "Le délai de remise du rapport est précisé.",
+     "Le laboratoire est qualifié et accrédité. LEG BTP est accrédité NM ISO/CEI 17025 et qualifié LAB/29 par le ministère de l'Équipement."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Combien coûte une étude de sol pour une villa au Maroc ?",
+    "a": "Pour une villa R+1 ou R+2 sur un terrain courant, comptez en général 8 000 à 20 000 DH HT, sondages, essais et rapport compris. Le prix dépend du nombre et de la profondeur des sondages et de la nature du terrain."
+   },
+   {
+    "q": "Combien de sondages faut-il pour une maison ?",
+    "a": "En général 2 à 3 sondages répartis sur l'emprise du bâtiment. Un seul sondage ne détecte pas les variations du sol d'un angle à l'autre."
+   },
+   {
+    "q": "Quelle différence entre une mission G1, G2 et G5 ?",
+    "a": "La G1 identifie les risques du site. La G2 définit le type et la profondeur des fondations : c'est celle dont l'ingénieur structure a besoin. La G5 est un diagnostic sur un bâtiment existant, par exemple en cas de fissures."
+   },
+   {
+    "q": "Qui paie l'étude de sol ?",
+    "a": "Le maître d'ouvrage, propriétaire du terrain ou promoteur. Il la transmet ensuite à l'architecte, au bureau d'études et à l'entreprise."
+   },
+   {
+    "q": "Puis-je utiliser l'étude de sol de mon voisin ?",
+    "a": "Ce n'est pas recommandé. Le sol peut changer en quelques mètres et votre bâtiment est différent. Elle peut servir d'indice, pas de base de calcul."
+   }
+  ],
+  "cta_title": "Un devis précis pour votre terrain",
+  "cta_text": "Envoyez l'adresse du terrain et le nombre de niveaux.",
+  "author": "Direction technique, LEG BTP",
+  "sources": "norme NF P 94-500, règlement parasismique RPS 2000."
+ },
+ "en": {
+  "title": "Cost of a soil study in Morocco: how much to budget before building?",
+  "short": "Cost of a soil study",
+  "summary": "Price ranges by project type, 6 price factors, timelines and pitfalls to avoid so you don't pay twice.",
+  "seo_title": "Cost of a soil study in Morocco in 2026 | LEG BTP",
+  "description": "How much does a soil study cost in Morocco? Price ranges by project type, cost factors, lead times and pitfalls to avoid. 2026 guide.",
+  "tag": "2026 guide · Budget",
+  "lead": "2026 guide by the technical management of LEG BTP, a geotechnical laboratory in Casablanca since 2007.",
+  "essentiel": [
+   "Villa G+1 to G+2: usually **8,000 to 20,000 DH excl. VAT**.",
+   "Small building G+3 to G+5 without basement: **15,000 to 35,000 DH excl. VAT**.",
+   "Building with basement: **30,000 to 60,000 DH excl. VAT and more**.",
+   "Average timeline: **2 to 3 weeks** from order to report.",
+   "The study accounts for about **1% of the construction cost**."
+  ],
+  "blocks": [
+   {
+    "type": "section",
+    "title": "What is a soil study for before building?",
+    "toc": "What a soil study is for"
+   },
+   {
+    "type": "paragraph",
+    "text": "A soil study, or geotechnical study, identifies the nature of the ground beneath the future building: soil layers, strength, presence of water, risk of settlement or swelling. It answers three questions: what type of foundations (footings, raft or piles), how deep to found, and which risks to address (swelling clays, fill, water table, cavities, slope).\n\nIn Morocco, soil changes quickly from one neighbourhood to the next. In Casablanca, within a few hundred metres you can go from rock to fill or clay. Your neighbour's study therefore guarantees nothing for your plot."
+   },
+   {
+    "type": "section",
+    "title": "How much does a soil study cost in Morocco by project?",
+    "toc": "Price by project type"
+   },
+   {
+    "type": "table",
+    "data": "Project\tTypical investigations\tIndicative budget excl. VAT\nVilla G+1 to G+2, plot up to 500 m²\t2 to 3 boreholes, penetrometer or pressuremeter, identification tests\t[8,000 – 20,000 DH]\nSmall building G+3 to G+5, no basement\t3 to 4 boreholes of 10 to 15 m, pressuremeter and laboratory tests\t[15,000 – 35,000 DH]\nBuilding with basement, residence, public facility\tCored boreholes, piezometer, permeability, retaining structure study\t[30,000 – 60,000 DH +]\nHousing estate, factory, roads\tTailored campaign, Proctor and CBR tests, sometimes geophysics\t[On quotation]\nCrack diagnosis (G5 mission)\tBoreholes at the foundations, analysis of defects\t[On quotation]",
+    "icons": [
+     "found",
+     "brick",
+     "layers",
+     "road",
+     "crack"
+    ],
+    "pills": "degrade"
+   },
+   {
+    "type": "box",
+    "kind": "note",
+    "text": "Indicative ranges. Only a quote based on your site plan and the plot address is binding."
+   },
+   {
+    "type": "bars",
+    "title": "The calculation that puts it in perspective",
+    "items": [
+     {
+      "label": "Building a 250 m² villa at about 5,000 DH/m²",
+      "value": "1,250,000 DH",
+      "percent": 100
+     },
+     {
+      "label": "Soil study",
+      "value": "15,000 DH, i.e. 1.2%",
+      "percent": 1.2
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "What factors affect the price of a soil study?",
+    "toc": "What drives the price"
+   },
+   {
+    "type": "cards",
+    "items": [
+     {
+      "title": "Number of boreholes",
+      "text": "It depends on the building footprint and how uniform the ground is. A single borehole is almost never enough."
+     },
+     {
+      "title": "Depth",
+      "text": "The taller the building, the deeper you must go. A 15 m borehole costs far more than a 3 m trial pit."
+     },
+     {
+      "title": "Type of tests",
+      "text": "Pressuremeter and core drilling cost more than a penetrometer, but are far more accurate."
+     },
+     {
+      "title": "Soil type",
+      "text": "Rock requires core drilling. Water adds a piezometer and permeability tests."
+     },
+     {
+      "title": "Access and distance",
+      "text": "Sloping ground, difficult access for the drilling rig or a remote site: travel has a cost."
+     },
+     {
+      "title": "Basement and neighbours",
+      "text": "An underground car park requires a study of retaining structures, the water table and adjoining buildings."
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "How long does it take to get the report?",
+    "toc": "Timelines"
+   },
+   {
+    "type": "steps",
+    "items": [
+     {
+      "title": "24 to 48 h",
+      "text": "Quote, based on the location plan, site plan and number of floors"
+     },
+     {
+      "title": "1 to 3 days",
+      "text": "Boreholes and in situ tests on site"
+     },
+     {
+      "title": "7 to 10 days",
+      "text": "Laboratory tests: particle size, Atterberg limits, water content"
+     },
+     {
+      "title": "Report",
+      "text": "Borehole logs, allowable bearing pressure, foundation type and level"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "Is a soil study mandatory in Morocco?",
+    "toc": "Is it mandatory?"
+   },
+   {
+    "type": "paragraph",
+    "text": "In practice, it is essential, even for a villa. The engineering firm and the inspection body require it to justify the foundations. The RPS 2000 seismic code (revised in 2011) requires the site conditions to be taken into account. Contractors' All Risks and ten-year Liability insurance, mandatory since 30 December 2024 for the projects concerned, require serious technical studies. Public tenders and developers require it from a qualified laboratory."
+   },
+   {
+    "type": "section",
+    "title": "How do you compare two soil study quotes?",
+    "toc": "Comparing two quotes"
+   },
+   {
+    "type": "list",
+    "style": "coches",
+    "items": [
+     "The mission is named: G1, G2 AVP, G2 PRO…",
+     "The number, type and depth of boreholes are stated.",
+     "The list of in situ and laboratory tests is detailed.",
+     "The report delivery time is specified.",
+     "The laboratory is qualified and accredited. LEG BTP is NM ISO/IEC 17025 accredited and LAB/29 qualified by the Ministry of Equipment."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How much does a soil study for a villa cost in Morocco?",
+    "a": "For a G+1 or G+2 villa on an ordinary plot, expect 8,000 to 20,000 DH excl. VAT in general, including boreholes, tests and report. The price depends on the number and depth of boreholes and the nature of the ground."
+   },
+   {
+    "q": "How many boreholes are needed for a house?",
+    "a": "Usually 2 to 3 boreholes spread over the building footprint. A single borehole does not detect soil variations from one corner to another."
+   },
+   {
+    "q": "What is the difference between G1, G2 and G5 missions?",
+    "a": "G1 identifies the site's risks. G2 defines the type and depth of the foundations: it is the one the structural engineer needs. G5 is a diagnosis of an existing building, for example when cracks appear."
+   },
+   {
+    "q": "Who pays for the soil study?",
+    "a": "The project owner, landowner or developer. They then pass it on to the architect, the engineering firm and the contractor."
+   },
+   {
+    "q": "Can I use my neighbour's soil study?",
+    "a": "It is not recommended. Soil can change within a few metres and your building is different. It can serve as a clue, not as a basis for calculation."
+   }
+  ],
+  "cta_title": "An accurate quote for your plot",
+  "cta_text": "Send the plot address and the number of floors.",
+  "author": "Technical management, LEG BTP",
+  "sources": "NF P 94-500 standard, RPS 2000 seismic code."
+ },
+ "ar": {
+  "title": "ثمن دراسة التربة في المغرب: كم يجب أن تخصص قبل البناء؟",
+  "short": "ثمن دراسة التربة",
+  "summary": "نطاقات الأسعار حسب نوع المشروع، 6 عوامل تحدد السعر، الآجال والأخطاء التي يجب تجنبها كي لا تدفع مرتين.",
+  "seo_title": "ثمن دراسة التربة في المغرب سنة 2026 | LEG BTP",
+  "description": "كم تكلف دراسة التربة بالمغرب؟ نطاقات الأسعار حسب نوع المشروع وعوامل التكلفة والآجال والأخطاء التي يجب تجنبها. دليل 2026.",
+  "tag": "دليل 2026 · الميزانية",
+  "lead": "دليل 2026 من إعداد الإدارة التقنية لـ LEG BTP، المختبر الجيوتقني بالدار البيضاء منذ 2007.",
+  "essentiel": [
+   "فيلا من طابق إلى طابقين: عادةً **من 8 000 إلى 20 000 درهم دون احتساب الرسوم**.",
+   "عمارة صغيرة من 3 إلى 5 طوابق بدون طابق تحت أرضي: **من 15 000 إلى 35 000 درهم دون احتساب الرسوم**.",
+   "عمارة بطابق تحت أرضي: **من 30 000 إلى 60 000 درهم دون احتساب الرسوم وأكثر**.",
+   "المدة المتوسطة: **من أسبوعين إلى 3 أسابيع** بين الطلب والتقرير.",
+   "تمثل الدراسة حوالي **1 % من كلفة البناء**."
+  ],
+  "blocks": [
+   {
+    "type": "section",
+    "title": "ما فائدة دراسة التربة قبل البناء؟",
+    "toc": "ما فائدة دراسة التربة"
+   },
+   {
+    "type": "paragraph",
+    "text": "تحدد دراسة التربة، أو الدراسة الجيوتقنية، طبيعة الأرض تحت البناء المرتقب: طبقات التربة، مقاومتها، وجود الماء، خطر الهبوط أو الانتفاخ. وتجيب عن ثلاثة أسئلة: أي نوع من الأساسات (قواعد منفصلة، لبشة أو أوتاد)، وعلى أي عمق، وأي مخاطر يجب معالجتها (طين منتفخ، ردوم، فرشة مائية، تجاويف، انحدار).\n\nفي المغرب، تتغير التربة بسرعة من حي إلى آخر. ففي الدار البيضاء، قد ننتقل في بضع مئات من الأمتار من الصخر إلى الردوم أو الطين. لذلك فدراسة الجار لا تضمن شيئًا بالنسبة لأرضك."
+   },
+   {
+    "type": "section",
+    "title": "كم تكلف دراسة التربة في المغرب حسب المشروع؟",
+    "toc": "السعر حسب نوع المشروع"
+   },
+   {
+    "type": "table",
+    "data": "المشروع\tالاستطلاعات المعتادة\tالميزانية التقديرية دون احتساب الرسوم\nفيلا من طابق إلى طابقين، أرض حتى 500 م²\tمن 2 إلى 3 أسبار، مقياس الاختراق أو مقياس الضغط، تجارب التعرف\t[8 000 – 20 000 درهم]\nعمارة صغيرة من 3 إلى 5 طوابق، بدون طابق تحت أرضي\tمن 3 إلى 4 أسبار بعمق 10 إلى 15 م، تجارب الضغط وتجارب مخبرية\t[15 000 – 35 000 درهم]\nعمارة بطابق تحت أرضي، إقامة، مرفق\tأسبار بالجزرة، بيزومتر، نفاذية، دراسة منشآت الاستناد\t[30 000 – 60 000 درهم وأكثر]\nتجزئة، مصنع، طرق\tحملة ملائمة، تجارب بروكتور وCBR، وأحيانًا دراسة جيوفيزيائية\t[حسب عرض السعر]\nتشخيص الشقوق (المهمة G5)\tأسبار عند الأساسات، تحليل الاختلالات\t[حسب عرض السعر]",
+    "icons": [
+     "found",
+     "brick",
+     "layers",
+     "road",
+     "crack"
+    ],
+    "pills": "degrade"
+   },
+   {
+    "type": "box",
+    "kind": "note",
+    "text": "نطاقات تقديرية. وحده عرض السعر المُعدّ على أساس تصميم الكتلة وعنوان الأرض يُعتدّ به."
+   },
+   {
+    "type": "bars",
+    "title": "الحساب الذي يضع الأمور في نصابها",
+    "items": [
+     {
+      "label": "بناء فيلا مساحتها 250 م² بحوالي 5 000 درهم/م²",
+      "value": "1 250 000 درهم",
+      "percent": 100
+     },
+     {
+      "label": "دراسة التربة",
+      "value": "15 000 درهم، أي 1,2 %",
+      "percent": 1.2
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "ما العوامل التي تغيّر ثمن دراسة التربة؟",
+    "toc": "ما الذي يغيّر السعر"
+   },
+   {
+    "type": "cards",
+    "items": [
+     {
+      "title": "عدد الأسبار",
+      "text": "يتوقف على مساحة البناية وتجانس الأرض. سبر واحد لا يكفي في الغالب أبدًا."
+     },
+     {
+      "title": "العمق",
+      "text": "كلما ارتفعت البناية وجب النزول أعمق. سبر بعمق 15 م يكلف أكثر بكثير من حفرة بعمق 3 م."
+     },
+     {
+      "title": "نوع التجارب",
+      "text": "مقياس الضغط والحفر بالجزرة أغلى من مقياس الاختراق، لكنهما أدق بكثير."
+     },
+     {
+      "title": "طبيعة التربة",
+      "text": "الصخر يفرض الحفر بالجزرة، والماء يضيف بيزومترًا وتجارب النفاذية."
+     },
+     {
+      "title": "الولوج والمسافة",
+      "text": "أرض منحدرة، أو ولوج صعب لآلة الحفر، أو ورش بعيد: التنقل له ثمنه."
+     },
+     {
+      "title": "الطابق التحت أرضي والجوار",
+      "text": "المرآب تحت الأرض يفرض دراسة منشآت الاستناد والفرشة المائية والبنايات المجاورة."
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "كم من الوقت يلزم للحصول على التقرير؟",
+    "toc": "الآجال"
+   },
+   {
+    "type": "steps",
+    "items": [
+     {
+      "title": "من 24 إلى 48 ساعة",
+      "text": "عرض السعر، انطلاقًا من تصميم الموقع وتصميم الكتلة وعدد الطوابق"
+     },
+     {
+      "title": "من يوم إلى 3 أيام",
+      "text": "الأسبار والتجارب الميدانية في الموقع"
+     },
+     {
+      "title": "من 7 إلى 10 أيام",
+      "text": "التجارب المخبرية: التحليل الحبيبي، حدود أتربرغ، نسبة الماء"
+     },
+     {
+      "title": "التقرير",
+      "text": "مقاطع الأسبار، الإجهاد المسموح به، نوع الأساسات ومستواها"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "title": "هل دراسة التربة إلزامية في المغرب؟",
+    "toc": "هل هي إلزامية؟"
+   },
+   {
+    "type": "paragraph",
+    "text": "عمليًا، لا غنى عنها حتى بالنسبة لفيلا. يطلبها مكتب الدراسات ومكتب المراقبة لتبرير الأساسات. ويفرض نظام البناء المضاد للزلازل RPS 2000 (المراجَع سنة 2011) مراعاة طبيعة الموقع. كما تشترط تأمينات جميع مخاطر الورش والمسؤولية المدنية العشرية، الإلزامية منذ 30 دجنبر 2024 للمشاريع المعنية، دراسات تقنية جدية. وتشترطها الصفقات العمومية والمنعشون العقاريون مع مختبر مؤهل."
+   },
+   {
+    "type": "section",
+    "title": "كيف تقارن بين عرضَي سعر لدراسة التربة؟",
+    "toc": "مقارنة عرضين"
+   },
+   {
+    "type": "list",
+    "style": "coches",
+    "items": [
+     "المهمة محددة بالاسم: G1، G2 AVP، G2 PRO…",
+     "عدد الأسبار ونوعها وعمقها مكتوبة.",
+     "لائحة التجارب الميدانية والمخبرية مفصّلة.",
+     "أجل تسليم التقرير محدد.",
+     "المختبر مؤهل ومعتمد. LEG BTP معتمد وفق NM ISO/CEI 17025 ومؤهل LAB/29 من وزارة التجهيز."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "كم تكلف دراسة التربة لفيلا في المغرب؟",
+    "a": "بالنسبة لفيلا من طابق أو طابقين على أرض عادية، احسب عمومًا من 8 000 إلى 20 000 درهم دون احتساب الرسوم، شاملة الأسبار والتجارب والتقرير. ويتوقف السعر على عدد الأسبار وعمقها وطبيعة الأرض."
+   },
+   {
+    "q": "كم عدد الأسبار اللازمة لمنزل؟",
+    "a": "عادةً من 2 إلى 3 أسبار موزعة على مساحة البناية. سبر واحد لا يكشف تغيرات التربة من زاوية إلى أخرى."
+   },
+   {
+    "q": "ما الفرق بين المهام G1 وG2 وG5؟",
+    "a": "تحدد G1 مخاطر الموقع. وتحدد G2 نوع الأساسات وعمقها: وهي التي يحتاجها مهندس الهياكل. أما G5 فهي تشخيص لبناية قائمة، مثلًا عند ظهور شقوق."
+   },
+   {
+    "q": "من يدفع ثمن دراسة التربة؟",
+    "a": "صاحب المشروع، مالك الأرض أو المنعش العقاري. ثم يسلمها للمهندس المعماري ومكتب الدراسات والمقاولة."
+   },
+   {
+    "q": "هل يمكنني استعمال دراسة التربة الخاصة بجاري؟",
+    "a": "لا يُنصح بذلك. قد تتغير التربة في بضعة أمتار، وبنايتك مختلفة. يمكن أن تكون مؤشرًا، لا أساسًا للحساب."
+   }
+  ],
+  "cta_title": "عرض سعر دقيق لأرضك",
+  "cta_text": "أرسل عنوان الأرض وعدد الطوابق.",
+  "author": "الإدارة التقنية، LEG BTP",
+  "sources": "المعيار NF P 94-500، نظام البناء المضاد للزلازل RPS 2000."
+ }
+}

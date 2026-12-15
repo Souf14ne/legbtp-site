@@ -11,6 +11,8 @@ https://souf14ne.github.io/legbtp-site/ (non indexée par Google : balise `noind
 - `src/assets/app.js` : navigation, traductions EN/AR (dictionnaire `I18N`), formulaire de devis.
 - `src/assets/site.css` : la charte (Corail LEG #EB7D70, Graphite, Nuit…).
 - `src/data/site.json` : descriptions Google par page et par langue, textes par ville, messages du formulaire, bandeau de test.
+- `content/blog/*.json` : les articles du blog (un fichier par article, champs fixes + blocs en FR/EN/AR).
+- `src/blog/render.js` : le moteur qui met en page les articles ; le même sert au site et à l'aperçu de l'éditeur.
 - `build.py` : génère `dist/`, une page par rubrique et par langue (`/fr/`, `/en/zones/`, `/ar/contact/`…), plus `sitemap.xml`, `robots.txt`, `llms.txt`, icônes et images de partage.
 
 ## Construire
@@ -20,10 +22,15 @@ python3 build.py --env test --base /legbtp-site/ --url https://souf14ne.github.i
 # définitif (legbtp.ma, plus tard, avec l'accord de LEG)
 python3 build.py --env prod --base / --url https://legbtp.ma/ --form adresse@exemple.com
 ```
-Aucune dépendance : Python 3 suffit. Le dossier `dist/` se dépose tel quel sur n'importe quel hébergement.
+Aucune dépendance à installer : Python 3 et Node.js suffisent. Le dossier `dist/` se dépose tel quel sur n'importe quel hébergement.
 
 ## Règle de traduction
 Toute nouvelle phrase française doit exister en anglais et en arabe (dans `I18N` de `app.js` ou dans `site.json`).
+
+## Blog
+Un article = un fichier `content/blog/<adresse>.json`. Il est publié dans chaque langue dont le titre est rempli (le français est obligatoire) à l'adresse `/fr/<adresse>/`.
+Blocs disponibles : partie (titre + sommaire), sous-titre, paragraphe, liste, tableau (copié depuis Excel), image, encadré (conseil, attention, à retenir, note), étapes, cartes, barres, frise, citation, bouton d'appel.
+Texte enrichi : `**gras**`, `*italique*`, `[lien](https://…)`. Les contrôles (`check`) bloquent la construction si un article est incomplet.
 
 ## Formulaire
 Les demandes sont envoyées par e-mail via FormSubmit (gratuit, sans serveur). Le destinataire se règle avec la variable `FORM_TO` du dépôt (Settings > Secrets and variables > Actions > Variables).

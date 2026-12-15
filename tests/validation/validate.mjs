@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { ROOT, LANGS, build, serve, browser, newPage, views, url } from '../helpers.mjs';
+import { ROOT, LANGS, build, serve, browser, newPage, allPages, url } from '../helpers.mjs';
 
 const fails = [];
 const check = (ok, msg) => { if (!ok) fails.push(msg); };
@@ -43,7 +43,7 @@ const b = await browser();
 let n = 0;
 for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) {
   const { ctx, page } = await newPage(b, { viewport: vp, reducedMotion: 'reduce' });
-  for (const l of LANGS) for (const v of views()) {
+  for (const [v, ls] of allPages()) for (const l of ls) {
     await page.goto(origin + url(l, v));
     await page.waitForFunction(() => !document.documentElement.classList.contains('pre'));
     await page.addScriptTag({ content: axe });

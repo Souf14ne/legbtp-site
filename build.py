@@ -10,7 +10,7 @@ Usage :
   python3 build.py --env prod --base / --url https://legbtp.ma/
 Option : --form adresse@exemple.com (destinataire du formulaire de devis)
 """
-import argparse, html, json, re, shutil, datetime
+import argparse, html, json, re, shutil, datetime, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -23,6 +23,7 @@ TITLES = {
     "en": "LEG BTP, accredited geotechnical laboratory in Casablanca | Soil studies Morocco",
     "ar": "LEG BTP، مختبر جيوتقني معتمد بالدار البيضاء | دراسات التربة بالمغرب",
 }
+BLOG = ROOT / "content/blog"
 CTA_VIEWS = {"accueil", "blog", "certifications", "moyens", "references", "zones"}
 
 
@@ -41,6 +42,7 @@ def main():
     ap.add_argument("--url", default=CANON, help="adresse publique de ce déploiement")
     ap.add_argument("--form", default="", help="destinataire du formulaire")
     ap.add_argument("--out", default=str(ROOT / "dist"))
+    ap.add_argument("--content", default=str(BLOG), help="dossier des articles du blog")
     a = ap.parse_args()
     base = a.base if a.base.endswith("/") else a.base + "/"
     pub = a.url if a.url.endswith("/") else a.url + "/"
@@ -84,7 +86,34 @@ def main():
     cr = ["© 2026 LEG BTP. Tous droits réservés.", "© 2026 LEG BTP. All rights reserved.", "© 2026 LEG BTP. جميع الحقوق محفوظة."]
     # le bloc .legal est traduit d'un seul tenant (tous ses enfants sont en ligne)
     tr(*[f'<span>{cr[i]}</span><span class="lgl"><a href="#mentions-legales">{ft[0][i]}</a> · <a href="#conditions-generales">{ft[1][i]}</a> · <a href="#confidentialite">{ft[2][i]}</a></span>' for i in range(3)])
-    sitedata = {"descriptions": site["descriptions"], "seo_titles": site.get("seo_titles", {}), "form": site["form"], "cities": site["cities_list"]}
+    # --- articles du blog : content/blog/*.json, mis en page par src/blog/render.js (le même moteur que l'aperçu de l'éditeur)
+    arts = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(Path(a.content).glob("*.json"))]
+    rr = subprocess.run(["node", str(SRC / "blog/render.js")], input=json.dumps({"articles": arts, "base": base}),
+                        capture_output=True, text=True, encoding="utf-8")
+    if rr.returncode:
+        sys.exit("Erreur du moteur d'articles :\n" + rr.stderr)
+    blog = json.loads(rr.stdout)
+    if blog["errors"]:
+        sys.exit("Articles à corriger avant publication :\n- " + "\n- ".join(blog["errors"]))
+    ARTS = {x["slug"]: x for x in arts}
+    clash = set(ARTS) & set(re.findall(r'<section data-view="([^"]+)"', tpl)) | ({"assets", "admin"} & set(ARTS))
+    if clash:
+        sys.exit("Adresse d'article déjà prise par une page du site : " + ", ".join(sorted(clash)))
+    def alangs(slug):
+        return [l for l in LANGS if l in blog["pages"][slug]]
+    def aseo(x, l):
+        a = x[l]
+        if a.get("seo_title"):
+            return a["seo_title"]
+        for c in (a["title"], a.get("short") or ""):
+            if c and len(c) + 10 <= 65:
+                return c + " | LEG BTP"
+        return a["title"][:62].rstrip() + "…"
+    artdata = {x["slug"]: {"langs": alangs(x["slug"]), "date": x["date"], "updated": x.get("updated") or x["date"],
+                           "title": {l: aseo(x, l) for l in alangs(x["slug"])},
+                           "headline": {l: x[l]["title"] for l in alangs(x["slug"])},
+                           "summary": {l: x[l].get("description") or x[l].get("summary", "") for l in alangs(x["slug"])}} for x in arts}
+    sitedata = {"articles": artdata, "descriptions": site["descriptions"], "seo_titles": site.get("seo_titles", {}), "form": site["form"], "cities": site["cities_list"]}
     js = js.replace("/*{{SITEDATA}}*/{}", json.dumps(sitedata, ensure_ascii=False))
     js = js.replace(m.group(0), m.group(0) + "\nObject.assign(I18N," + json.dumps(add, ensure_ascii=False) + ");")
     i18n.update(add)
@@ -132,6 +161,7 @@ def main():
     if a.env == "prod" and 'class="tbc"' in tpl:
         print("ATTENTION : des informations surlignées « à compléter par LEG » restent dans les pages légales")
     tpl = tpl.replace("{{FORMNOTE}}", site["legal"]["form_note"][0])
+    tpl = tpl.replace("{{BLOGLIST}}", "<!--BLOGLIST-->")
 
     views = re.findall(r'<section data-view="([^"]+)">', tpl)
     h1 = {}
@@ -143,9 +173,14 @@ def main():
         return f"{root}{l}/" + ("" if v == "accueil" else v + "/")
 
     def page(v, l, noindex=False):
+        art = ARTS.get(v)
+        hl = alangs(v) if art else LANGS
         st = site.get("seo_titles", {}).get(v)
-        title = st[LANGS.index(l)] if st else (TITLES[l] if v == "accueil" else f"{t(h1[v], l)} | LEG BTP")
-        desc = site["descriptions"][v][LANGS.index(l)]
+        if art:
+            title, desc = artdata[v]["title"][l], artdata[v]["summary"][l]
+        else:
+            title = st[LANGS.index(l)] if st else (TITLES[l] if v == "accueil" else f"{t(h1[v], l)} | LEG BTP")
+            desc = site["descriptions"][v][LANGS.index(l)]
         canon = url(v, l, CANON)
         here = url(v, l, pub)
         img = f"{pub}assets/img/og-{l}.jpg"
@@ -162,7 +197,7 @@ def main():
             f'<meta name="robots" content="{robots}">',
             f'<link rel="canonical" id="canon" href="{canon}">',
         ]
-        for x in LANGS:
+        for x in hl:
             head.append(f'<link rel="alternate" hreflang="{x}" id="hl-{x}" href="{url(v, x, CANON)}">')
         head += [
             f'<link rel="alternate" hreflang="x-default" id="hl-x" href="{url(v, "fr", CANON)}">',
@@ -174,7 +209,7 @@ def main():
             f'<meta property="og:image" content="{img}">',
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
             f'<meta property="og:locale" id="ogl" content="{LOCALE[l]}">',
-        ] + [f'<meta property="og:locale:alternate" content="{LOCALE[x]}">' for x in LANGS if x != l] + [
+        ] + [f'<meta property="og:locale:alternate" content="{LOCALE[x]}">' for x in hl if x != l] + [
             '<meta name="twitter:card" content="summary_large_image">',
             f'<meta name="twitter:title" content="{e(title)}">',
             f'<meta name="twitter:description" content="{e(desc)}">',
@@ -192,6 +227,10 @@ def main():
         if l == "ar":
             head.append('<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">')
         h = tpl.replace("{{HEAD}}", "\n".join(head))
+        if art:  # la page d'un article contient sa propre section, déjà dans la bonne langue
+            h = h.replace("</main>", blog["pages"][v][l]["html"] + "\n</main>", 1)
+            h = h.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
+        h = h.replace("<!--BLOGLIST-->", blog["lists"][l])
         h = h.replace("{{LANG}}", l).replace("{{DIR}}", "rtl" if l == "ar" else "ltr")
         h = h.replace("{{BASE}}", base).replace("{{VER}}", ver)
         h = h.replace("{{ENV}}", a.env).replace("{{FORM}}", a.form)
@@ -203,7 +242,7 @@ def main():
             return f'href="{url(vv, ll)}"' if vv in views else mm.group(0)
         pre = re.sub(r'href="#([a-z0-9-]+?)(?:-(fr|en|ar))?"', lk, pre)
         # vue affichée d'emblée + bandeau d'appel
-        pre = pre.replace(f'<section data-view="{v}">', f'<section data-view="{v}" class="show">', 1)
+        pre = re.sub(rf'<section data-view="{v}"(?=[ >])', f'<section data-view="{v}" class="show"', pre, count=1)
         if v not in CTA_VIEWS:
             pre = pre.replace('<section class="cta" id="ctaband">', '<section class="cta" id="ctaband" style="display:none">', 1)
         # données structurées de base (complétées par le script)
@@ -218,6 +257,15 @@ def main():
             "sameAs": ["https://www.linkedin.com/company/laboratoire-legbtp/"],
             "department": [{"@type": "LocalBusiness", "name": "LEG BTP Fès", "address": {"@type": "PostalAddress", "addressLocality": "Fès", "addressCountry": "MA"}},
                            {"@type": "LocalBusiness", "name": "LEG BTP Marrakech", "address": {"@type": "PostalAddress", "addressLocality": "Marrakech", "addressCountry": "MA"}}]}]}
+        if art:
+            au = url(v, l, CANON)
+            ld["@graph"].append({"@type": "Article", "@id": au + "#article", "headline": art[l]["title"], "description": desc,
+                                 "inLanguage": l, "url": au, "mainEntityOfPage": au, "datePublished": art["date"],
+                                 "dateModified": art.get("updated") or art["date"], "image": img,
+                                 "author": {"@type": "Organization", "name": "LEG BTP"}, "publisher": {"@id": CANON + "#org"}})
+            fq = blog["pages"][v][l]["faq"]
+            if fq:
+                ld["@graph"].append({"@type": "FAQPage", "@id": au + "#faq", "inLanguage": l, "url": au, "mainEntity": fq})
         pre = re.sub(r'<script type="application/ld\+json" id="ld">.*?</script>',
                      lambda _: '<script type="application/ld+json" id="ld">' + json.dumps(ld, ensure_ascii=False) + "</script>", pre, flags=re.S)
         # numéro de téléphone insécable (il ne se coupe pas en fin de ligne)
@@ -233,6 +281,12 @@ def main():
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(page(v, l), encoding="utf-8")
             pages.append((v, l))
+    for slug in ARTS:
+        for l in alangs(slug):
+            p = out / l / slug / "index.html"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(page(slug, l), encoding="utf-8")
+            pages.append((slug, l))
     (out / "index.html").write_text(page("accueil", "fr"), encoding="utf-8")
     (out / "404.html").write_text(page("accueil", "fr", noindex=True), encoding="utf-8")
 
@@ -241,8 +295,9 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for v, l in pages:
-        sm.append(f"<url><loc>{url(v, l, CANON)}</loc><lastmod>{today}</lastmod>")
-        for x in LANGS:
+        lm = (ARTS[v].get("updated") or ARTS[v]["date"]) if v in ARTS else today
+        sm.append(f"<url><loc>{url(v, l, CANON)}</loc><lastmod>{lm}</lastmod>")
+        for x in (alangs(v) if v in ARTS else LANGS):
             sm.append(f'<xhtml:link rel="alternate" hreflang="{x}" href="{url(v, x, CANON)}"/>')
         sm.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{url(v, "fr", CANON)}"/></url>')
     sm.append("</urlset>")
@@ -258,6 +313,9 @@ def main():
             "## Pages"]
     for v in views:
         llms.append(f"- [{h1[v]}]({url(v, 'fr', CANON)}): {site['descriptions'][v][0]}")
+    llms += ["", "## Articles"]
+    for x in sorted(arts, key=lambda x: x["date"], reverse=True):
+        llms.append(f"- [{x['fr']['title']}]({url(x['slug'], 'fr', CANON)}): {x['fr'].get('summary', '')}")
     llms += ["", "## Other languages", f"- English: {CANON}en/", f"- العربية: {CANON}ar/"]
     (out / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     (out / "site.webmanifest").write_text(json.dumps({

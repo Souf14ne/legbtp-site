@@ -53,6 +53,13 @@ class Generation(unittest.TestCase):
         cls.test = build("test", "/legbtp-site/", "https://souf14ne.github.io/legbtp-site/")
         cls.prod = build("prod", "/", "https://legbtp.ma/")
 
+    def articles(self):
+        out = {}
+        for f in sorted((ROOT / "content/blog").glob("*.json")):
+            a = json.loads(f.read_text(encoding="utf-8"))
+            out[a["slug"]] = [l for l in LANGS if str((a.get(l) or {}).get("title") or "").strip()]
+        return out
+
     def pages(self, out):
         return sorted(p for p in out.rglob("index.html") if p.parent != out)
 
@@ -60,8 +67,9 @@ class Generation(unittest.TestCase):
         site = json.loads((ROOT / "src/data/site.json").read_text(encoding="utf-8"))
         legal = [k for k in site["legal"] if k not in ("form_note", "footer")]
         views = len(re.findall(r'<section data-view="', (ROOT / "src/template.html").read_text())) + len(legal)
+        arts = sum(len(langs) for langs in self.articles().values())
         for out in (self.test, self.prod):
-            self.assertEqual(len(self.pages(out)), views * 3)
+            self.assertEqual(len(self.pages(out)), views * 3 + arts)
             for f in ("index.html", "404.html", "sitemap.xml", "robots.txt", "llms.txt", "site.webmanifest"):
                 self.assertTrue((out / f).exists(), f)
 
@@ -78,7 +86,8 @@ class Generation(unittest.TestCase):
                 self.assertTrue(10 <= len(html.unescape(title)) <= 70, f"{rel}: titre {title!r} trop long pour Google")
                 canon = re.search(r'<link rel="canonical" id="canon" href="([^"]+)"', h).group(1)
                 self.assertEqual(canon, "https://legbtp.ma/" + rel.replace("index.html", ""), rel)
-                for x in LANGS + ["x-default"]:
+                slug = rel.split("/")[1] if rel.count("/") > 1 else ""
+                for x in self.articles().get(slug, LANGS) + ["x-default"]:
                     self.assertIn(f'hreflang="{x}"', h, rel)
                 robots = re.search(r'<meta name="robots" content="([^"]+)"', h).group(1)
                 self.assertEqual(robots.startswith("noindex"), env == "test", rel)

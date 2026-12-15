@@ -55,21 +55,6 @@
    "The Morocco geotechnics blog: soil study prices, G1 to G5 missions, soil quality control. Clear answers from LEG BTP.",
    "مدونة الجيوتقنية بالمغرب: ثمن دراسة التربة ومهام G1 إلى G5 ومراقبة جودة التربة. أجوبة واضحة من LEG BTP."
   ],
-  "article-prix-etude-sol": [
-   "Combien coûte une étude de sol au Maroc ? Fourchettes de prix par type de projet, facteurs de coût, délais et pièges à éviter. Guide 2026.",
-   "How much does a soil study cost in Morocco? Price ranges by project type, cost factors, lead times and pitfalls to avoid. 2026 guide.",
-   "كم تكلف دراسة التربة بالمغرب؟ نطاقات الأسعار حسب نوع المشروع وعوامل التكلفة والآجال والأخطاء التي يجب تجنبها. دليل 2026."
-  ],
-  "article-controle-qualite-sols": [
-   "Contrôle de la qualité des sols au Maroc : granulométrie, Proctor, CBR, densité in situ. Quels essais, à quel moment, et comment choisir le labo.",
-   "Soil quality control in Morocco: grading, Proctor, CBR, in-situ density. Which tests, when, and how to choose the right laboratory.",
-   "مراقبة جودة التربة بالمغرب: التحليل الحبيبي وبروكتور وCBR والكثافة في الموقع. أي تجارب، ومتى، وكيف تختارون المختبر."
-  ],
-  "article-missions-g1-g5": [
-   "Missions géotechniques G1 à G5 (NF P 94-500) expliquées simplement : laquelle commander pour votre projet, et à quel moment.",
-   "Geotechnical missions G1 to G5 (NF P 94-500) explained simply: which one to order for your project, and when.",
-   "المهام الجيوتقنية من G1 إلى G5 (NF P 94-500) بشرح مبسط: أيها تطلبون لمشروعكم، ومتى."
-  ],
   "contact": [
    "Demandez un devis à LEG BTP : étude de sol, expertise, contrôle qualité ou géophysique. Par téléphone, WhatsApp, e-mail ou formulaire.",
    "Request a quote from LEG BTP: soil study, technical survey, quality control or geophysics. By phone, WhatsApp, email or form.",
@@ -1475,21 +1460,6 @@
    "Qui sommes-nous : laboratoire géotechnique depuis 2007 | LEG BTP",
    "About us: geotechnical laboratory since 2007 | LEG BTP",
    "من نحن: مختبر جيوتقني منذ 2007 | LEG BTP"
-  ],
-  "article-prix-etude-sol": [
-   "Prix d'une étude de sol au Maroc en 2026 | LEG BTP",
-   "Cost of a soil study in Morocco in 2026 | LEG BTP",
-   "ثمن دراسة التربة في المغرب سنة 2026 | LEG BTP"
-  ],
-  "article-controle-qualite-sols": [
-   "Contrôle qualité des sols au Maroc : les essais | LEG BTP",
-   "Soil quality control in Morocco: the tests | LEG BTP",
-   "مراقبة جودة التربة في المغرب: التجارب | LEG BTP"
-  ],
-  "article-missions-g1-g5": [
-   "Missions G1 à G5 : quelle étude géotechnique ? | LEG BTP",
-   "G1 to G5 missions: which geotechnical study? | LEG BTP",
-   "المهام من G1 إلى G5: أي دراسة جيوتقنية؟ | LEG BTP"
   ]
  }
 }
