@@ -25,7 +25,7 @@ before(async () => {
   execFileSync('python3', [path.join(ROOT, 'build.py'), '--env', 'test', '--base', BASE, '--url', 'https://souf14ne.github.io/legbtp-site/',
     '--form', 'test@example.com', '--out', out, '--decap', BASE + 'admin/decap/decap-cms.js']);
   fs.cpSync(path.dirname(req.resolve('decap-cms/dist/decap-cms.js')), path.join(out, 'admin/decap'), { recursive: true });
-  decap = spawn(process.execPath, [req.resolve('decap-server/dist/index.js')], { env: { ...process.env, MODE: 'git', GIT_REPO_DIRECTORY: repo, PORT: '8081' }, stdio: 'ignore' });
+  decap = spawn(process.execPath, [req.resolve('decap-server/dist/index.js')], { env: { ...process.env, MODE: 'git', GIT_REPO_DIRECTORY: repo, PORT: '8081', GIT_AUTHOR_NAME: 'test', GIT_AUTHOR_EMAIL: 'test@example.com', GIT_COMMITTER_NAME: 'test', GIT_COMMITTER_EMAIL: 'test@example.com' }, stdio: 'ignore' });
   for (let i = 0; i < 50; i++) {
     try { const r = await fetch('http://localhost:8081/api/v1', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"action":"info"}' }); if (r.ok) break; } catch (e) { /* démarrage */ }
     await new Promise(r => setTimeout(r, 200));
