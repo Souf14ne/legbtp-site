@@ -62,6 +62,9 @@ test('autre ville : champ libre demandé puis envoyé', async () => {
 test('serveur lent : merci en 1 seconde, puis il reste affiché', async () => {
   const { ctx, page } = await open('fr', 'slow');
   await fill(page);
+  // le défilement doux jusqu'au bouton ne compte pas dans le délai mesuré
+  await page.locator('#form button[type=submit]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
   const t0 = Date.now();
   await page.click('#form button[type=submit]');
   await page.waitForFunction(() => /Merci/.test(document.querySelector('#ok').textContent), null, { timeout: 1600 });

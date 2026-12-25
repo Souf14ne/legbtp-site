@@ -1,0 +1,20 @@
+{
+ "name": "lithos",
+ "note": "v2 bis : habillage « Lithos » (MotionSites, design interactive-discovery) posé sur le site v2. Contenu, langues, formulaire et blog partagés.",
+ "fonts": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&display=swap",
+ "svg_labels": [
+  ["Remblai · 0 à 1,2 m", "Fill · 0 to 1.2 m", "ردم · من 0 إلى 1,2 م"],
+  ["Argile limoneuse · Ip 24", "Silty clay · PI 24", "طين غريني · مؤشر اللدونة 24"],
+  ["Marne altérée · Em 18 MPa", "Weathered marl · Em 18 MPa", "مارن متحلل · Em 18 MPa"],
+  ["Calcaire sain · pl* 4,2 MPa", "Sound limestone · pl* 4.2 MPa", "حجر جيري سليم · pl* 4,2 MPa"],
+  ["Pieux ancrés dans la marne", "Piles anchored in the marl", "أوتاد مثبتة في المارن"],
+  ["Valeurs d'illustration", "Illustrative values", "قيم توضيحية"]
+ ],
+ "i18n": [
+  ["<span class=\"l1\">Construisez sur</span> <span class=\"l2\">un sol que vous connaissez.</span>", "<span class=\"l1\">Build on</span> <span class=\"l2\">ground you know.</span>", "<span class=\"l1\">ابنِ على</span> <span class=\"l2\">أرض تعرفها.</span>"],
+  ["Passez la souris sur le terrain", "Move your mouse over the ground", "مرّر الفأرة فوق الأرض"],
+  ["Sous chaque ouvrage, des couches qui décident de tout. Nous les sondons, les mesurons et vous montrons ce qu'elles cachent, avant le premier coup de pelle.", "Beneath every structure lie layers that decide everything. We probe them, measure them and show you what they hide, before the first shovel hits the ground.", "تحت كل منشأة طبقات تحدد كل شيء. نسبرها ونقيسها ونُريك ما تخفيه، قبل أول ضربة معول."],
+  ["Coupe de terrain sous un immeuble : remblai, argile, marne et calcaire", "Ground cross-section beneath a building: fill, clay, marl and limestone", "مقطع للأرض تحت عمارة: ردم، طين، مارن وحجر جيري"],
+  ["0 m", "0 m", "0 م"], ["2 m", "2 m", "2 م"], ["4 m", "4 m", "4 م"], ["6 m", "6 m", "6 م"], ["8 m", "8 m", "8 م"], ["10 m", "10 m", "10 م"], ["12 m", "12 m", "12 م"], ["14 m", "14 m", "14 م"], ["16 m", "16 m", "16 م"]
+ ]
+}

@@ -50,6 +50,7 @@ def main():
     ap.add_argument("--cms-auth", default="", help="adresse du service de connexion de l'éditeur (relais OAuth GitHub, si --cms-bridge vide)")
     ap.add_argument("--cms-bridge", default=BRIDGE_SITE, help="identifiant du site sur DecapBridge (connexion par e-mail + mot de passe) ; vide = connexion GitHub")
     ap.add_argument("--decap", default=DECAP, help="adresse du script Decap CMS")
+    ap.add_argument("--theme", default="", help="habillage optionnel (src/themes/<nom>/), ex. lithos pour la v2 bis")
     a = ap.parse_args()
     base = a.base if a.base.endswith("/") else a.base + "/"
     pub = a.url if a.url.endswith("/") else a.url + "/"
@@ -93,6 +94,21 @@ def main():
     cr = ["© 2026 LEG BTP. Tous droits réservés.", "© 2026 LEG BTP. All rights reserved.", "© 2026 LEG BTP. جميع الحقوق محفوظة."]
     # le bloc .legal est traduit d'un seul tenant (tous ses enfants sont en ligne)
     tr(*[f'<span>{cr[i]}</span><span class="lgl"><a href="#mentions-legales">{ft[0][i]}</a> · <a href="#conditions-generales">{ft[1][i]}</a> · <a href="#confidentialite">{ft[2][i]}</a></span>' for i in range(3)])
+    # --- habillage optionnel (v2 bis « Lithos ») : même contenu, autre apparence
+    theme = None
+    if a.theme:
+        tdir = SRC / "themes" / a.theme
+        theme = json.loads((tdir / "theme.json").read_text(encoding="utf-8"))
+        for x in theme.get("i18n", []) + theme.get("svg_labels", []):
+            tr(*x)
+        hero = (tdir / "hero.html").read_text(encoding="utf-8")
+        tpl = re.sub(r"<!--HERO-->.*?<!--/HERO-->", lambda _: hero, tpl, count=1, flags=re.S)
+        tpl = tpl.replace('class="pre"', f'class="pre th-{a.theme}"', 1)
+        tpl = tpl.replace('<link rel="stylesheet" href="{{BASE}}assets/site.css?v={{VER}}">',
+                          '<link rel="stylesheet" href="{{BASE}}assets/site.css?v={{VER}}">\n'
+                          f'<link rel="stylesheet" href="{theme["fonts"]}">\n'
+                          '<link rel="stylesheet" href="{{BASE}}assets/theme.css?v={{VER}}">', 1)
+        js += "\n" + (tdir / "theme.js").read_text(encoding="utf-8")
     # --- articles du blog : content/blog/*.json, mis en page par src/blog/render.js (le même moteur que l'aperçu de l'éditeur)
     arts = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(Path(a.content).glob("*.json"))]
     rr = subprocess.run(["node", str(SRC / "blog/render.js")], input=json.dumps({"articles": arts, "base": base}),
@@ -126,6 +142,8 @@ def main():
     i18n.update(add)
     (out / "assets/app.js").write_text(js, encoding="utf-8")
     shutil.copy(SRC / "assets/site.css", out / "assets/site.css")
+    if theme:
+        shutil.copy(SRC / "themes" / a.theme / "theme.css", out / "assets/theme.css")
     shutil.copytree(SRC / "assets/img", out / "assets/img")
     shutil.copytree(SRC / "assets/icons", out / "assets/icons")
 

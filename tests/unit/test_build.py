@@ -6,10 +6,10 @@ ROOT = Path(__file__).resolve().parents[2]
 LANGS = ["fr", "en", "ar"]
 
 
-def build(env, base, url):
+def build(env, base, url, *extra):
     out = Path(tempfile.mkdtemp()) / "dist"
     subprocess.run([sys.executable, str(ROOT / "build.py"), "--env", env, "--base", base, "--url", url,
-                    "--form", "test@example.com", "--out", str(out)], check=True, capture_output=True)
+                    "--form", "test@example.com", "--out", str(out), *extra], check=True, capture_output=True)
     return out
 
 
@@ -126,6 +126,43 @@ class Generation(unittest.TestCase):
         js = (self.prod / "assets/app.js").read_text(encoding="utf-8")
         self.assertTrue(js.startswith("/* Règles de saisie"))
         self.assertIn("LEGRULES", js)
+
+
+class ThemeLithos(unittest.TestCase):
+    """v2 bis : même site, habillage « Lithos » (--theme lithos)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.v2 = build("test", "/legbtp-site/", "https://souf14ne.github.io/legbtp-site/")
+        cls.bis = build("test", "/legbtp-site/v2bis/", "https://souf14ne.github.io/legbtp-site/v2bis/", "--theme", "lithos")
+
+    def test_memes_pages_que_la_v2(self):
+        rel = lambda d: sorted(str(p.relative_to(d)) for p in d.rglob("index.html"))
+        self.assertEqual(rel(self.v2), rel(self.bis))
+
+    def test_habillage_applique_partout(self):
+        self.assertTrue((self.bis / "assets/theme.css").exists())
+        self.assertIn("lampe qui révèle le sous-sol", (self.bis / "assets/app.js").read_text(encoding="utf-8"))
+        for f in self.bis.rglob("index.html"):
+            if "admin" in f.parts:
+                continue
+            h = f.read_text(encoding="utf-8")
+            self.assertIn("th-lithos", h, f)
+            self.assertIn('id="lx"', h, f)
+            self.assertNotIn("<!--HERO-->", h, f)
+            self.assertNotIn("{{", h, f)
+
+    def test_v2_intacte(self):
+        self.assertFalse((self.v2 / "assets/theme.css").exists())
+        h = (self.v2 / "fr/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("th-lithos", h)
+        self.assertNotIn('id="lx"', h)
+
+    def test_etiquettes_du_sondage_en_3_langues(self):
+        t = json.loads((ROOT / "src/themes/lithos/theme.json").read_text(encoding="utf-8"))
+        for row in t["i18n"] + t["svg_labels"]:
+            self.assertEqual(len(row), 3)
+            self.assertTrue(all(x.strip() for x in row), row)
 
 
 if __name__ == "__main__":

@@ -10,11 +10,13 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const LANGS = ['fr', 'en', 'ar'];
 export const BASE = '/legbtp-site/';
 
+// LEG_THEME=lithos : mêmes tests sur la v2 bis (habillage « Lithos »)
+export const THEME = process.env.LEG_THEME || '';
 export function build(env = 'test', base = BASE, content = null) {
-  const out = path.join(ROOT, 'test-results', `dist-${env}` + (content ? '-' + path.basename(content) : ''));
+  const out = path.join(ROOT, 'test-results', `dist-${env}` + (THEME ? '-' + THEME : '') + (content ? '-' + path.basename(content) : ''));
   execFileSync('python3', [path.join(ROOT, 'build.py'), '--env', env, '--base', base,
     '--url', env === 'test' ? 'https://souf14ne.github.io/legbtp-site/' : 'https://legbtp.ma/',
-    '--form', 'test@example.com', '--out', out].concat(content ? ['--content', content] : []));
+    '--form', 'test@example.com', '--out', out].concat(content ? ['--content', content] : [], THEME ? ['--theme', THEME] : []));
   return out;
 }
 

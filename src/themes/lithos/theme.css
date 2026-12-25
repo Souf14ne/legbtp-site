@@ -1,0 +1,127 @@
+/* ===== v2 bis · habillage « Lithos » =====
+   Même site que la v2 : seule l'apparence change. Ambiance sombre « coupe de terrain »,
+   titres Inter serrés + accents en Playfair italique, couleurs LEG (corail, anthracite, nuit). */
+html.th-lithos,html.th-lithos[data-theme=light],html.th-lithos[data-theme=dark]{color-scheme:dark;
+--bg:#1B1D20;--alt:#222428;--rose:#2c2220;--ink:#F3EEEA;--mut:#B9B2AC;--line:rgba(255,255,255,.11);
+--link:#EB7D70;--card:#24272A;--earth1:#5a4639;--earth2:#4a3a31;--earth3:#3b3531;--earth4:#2d2c2d}
+.th-lithos body{letter-spacing:-.01em}
+.th-lithos:not([lang=ar]) :is(h1,h2,h3,h4){font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.04em}
+.th-lithos:not([lang=ar]) main h1{font-size:clamp(38px,5.4vw,68px);line-height:1}
+.th-lithos:not([lang=ar]) main h2{font-size:clamp(32px,4.4vw,52px);line-height:1.04}
+.th-lithos:not([lang=ar]) .kick{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(19px,1.6vw,23px);letter-spacing:-.01em;color:var(--co)}
+.th-lithos .lead{color:var(--mut)}
+.th-lithos .alt{background:var(--alt)}
+.th-lithos .dark{background:#141517}
+.th-lithos .demo{background:#EB7D70;color:#1B1D20}
+
+/* logo clair partout */
+.th-lithos .brand .dk{display:none!important}.th-lithos .brand .lt{display:block!important}
+
+/* en-tête en verre */
+.th-lithos header{background:rgba(27,29,32,.78);border-bottom-color:var(--line)}
+.th-lithos .topbar{background:#141517}
+.th-lithos nav.main>a,.th-lithos nav.main .dd>button{border-radius:999px}
+.th-lithos nav.main>a:hover,.th-lithos nav.main .dd>button:hover,.th-lithos nav.main a.on{background:rgba(255,255,255,.1);color:#fff}
+.th-lithos .dd .menu{background:#24272A;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.th-lithos .dd .menu a:hover{background:rgba(255,255,255,.07);color:var(--co)}
+.th-lithos .hd .btn.pri{background:#fff;color:#1B1D20}
+.th-lithos .hd .btn.pri:hover{background:#f1ece8}
+.th-lithos .burger{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff;border-radius:50%}
+@media(max-width:1180px){.th-lithos nav.main{background:#1B1D20}}
+
+/* boutons */
+.th-lithos .btn{border-radius:999px;font-weight:500;transition:transform .2s,box-shadow .2s,background .2s}
+.th-lithos .btn:hover{transform:scale(1.03)}
+.th-lithos .btn.pri:hover{box-shadow:0 10px 30px rgba(235,125,112,.3)}
+
+/* ===== accueil : la lampe ===== */
+.th-lithos .hero.lx{position:relative;height:calc(100vh - 176px);height:calc(100dvh - 176px);min-height:680px;max-height:980px;overflow:hidden;background:#141517;padding:0}
+.lx>svg,.lx-rev svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lx-base{animation:lxzoom 1.8s cubic-bezier(.16,1,.3,1) forwards}
+.lx-rev{position:absolute;inset:0;--x:-999px;--y:-999px;pointer-events:none;
+ -webkit-mask-image:radial-gradient(circle 260px at var(--x) var(--y),#000 0 40%,rgba(0,0,0,.75) 60%,rgba(0,0,0,.4) 75%,rgba(0,0,0,.12) 88%,transparent 100%);
+ mask-image:radial-gradient(circle 260px at var(--x) var(--y),#000 0 40%,rgba(0,0,0,.75) 60%,rgba(0,0,0,.4) 75%,rgba(0,0,0,.12) 88%,transparent 100%)}
+.lx-ring{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;border:1px solid rgba(235,125,112,.35);pointer-events:none;transform:translate(var(--x,-999px),var(--y,-999px))}
+.lx-h{position:absolute;top:9%;left:0;right:0;text-align:center;padding:0 20px;z-index:3;pointer-events:none}
+.lx-h .kick{display:inline-block;font-family:Inter,sans-serif!important;font-style:normal!important;font-size:14px!important;font-weight:500!important;color:rgba(255,255,255,.82)!important;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);margin-bottom:20px}
+.lx h1{color:#fff;margin:0;font-weight:400!important;line-height:.95!important;font-size:clamp(44px,6.6vw,96px)!important}
+.lx h1 span{display:block}
+.th-lithos:not([lang=ar]) .lx h1 .l1{font-family:'Playfair Display',Georgia,serif;font-style:italic;letter-spacing:-.05em}
+.th-lithos:not([lang=ar]) .lx h1 .l2{letter-spacing:-.075em;margin-top:-2px}
+.th-lithos[lang=ar] .lx h1{line-height:1.25!important;font-size:clamp(40px,6.4vw,88px)!important}
+.lx-bl,.lx-br{position:absolute;z-index:3;max-width:300px}
+.lx-br{max-width:360px}
+.lx .ctas .btn.wa{display:none}
+.lx-bl{left:max(3.5vw,20px);bottom:48px}
+.lx-br{right:max(3.5vw,20px);bottom:40px;display:flex;flex-direction:column;gap:16px}
+.lx-bl p,.lx-br .lead{margin:0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.82)}
+.lx-hint{display:flex;align-items:center;gap:10px;font-size:13px!important;color:var(--co)!important;margin-bottom:12px!important}
+.lx-hint::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--co);box-shadow:0 0 0 5px rgba(235,125,112,.2),0 0 0 6px var(--co);flex:none;margin:0 4px}
+.lx .badges{padding:0;gap:8px}
+.lx .badge{padding:6px 12px 6px 6px;border-radius:999px;font-size:12.5px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.lx .badge b{font-size:13px}
+.lx .badge i{width:30px;height:30px;font-size:10px}
+.lx .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.lx .ctas .btn{min-height:44px;padding:0 20px;font-size:15px}
+[dir=rtl] .lx-bl{left:auto;right:max(3.5vw,20px)}
+[dir=rtl] .lx-br{right:auto;left:max(3.5vw,20px)}
+@media(max-width:760px){
+ .th-lithos .hero.lx{height:auto;min-height:calc(100svh - 120px);max-height:none;display:flex;flex-direction:column;justify-content:space-between;padding:0}
+ .lx-h{position:relative;top:auto;padding:44px 20px 0}
+ .lx-bl{display:none}.lx-ring{display:none}
+ .lx-br{position:relative;inset:auto;max-width:none;margin:auto 0 0;padding:120px 20px 28px;background:linear-gradient(transparent,rgba(20,21,23,.94) 34%)}
+}
+@keyframes lxzoom{from{transform:scale(1.12)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.lx-base{animation:none}.th-lithos .btn:hover{transform:none}}
+
+/* chiffres */
+.th-lithos .stats{border-top:0}
+.th-lithos .stat b{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.05em;color:var(--ink)}
+.th-lithos .stat b::first-letter{color:var(--co)}
+
+/* services : couches de terrain */
+.th-lithos .svc{border:0;border-radius:24px;color:#fff;position:relative;overflow:hidden}
+.th-lithos .svc::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px);background-size:14px 14px;pointer-events:none}
+.th-lithos .sgrid>.svc:nth-child(4n+1){background:var(--earth1)}
+.th-lithos .sgrid>.svc:nth-child(4n+2){background:var(--earth2)}
+.th-lithos .sgrid>.svc:nth-child(4n+3){background:var(--earth3)}
+.th-lithos .sgrid>.svc:nth-child(4n+4){background:var(--earth4)}
+.th-lithos .svc p{color:rgba(255,255,255,.78)}
+.th-lithos .svc .more{color:#ffb3a8}
+.th-lithos .svc:hover{box-shadow:0 24px 48px rgba(0,0,0,.4)}
+.th-lithos .svc .ic{background:rgba(255,255,255,.12);color:#ffb3a8}
+
+/* cartes et blocs */
+.th-lithos :is(.pillar,.city,.box,.doc,.certc,.role,.val,.it,.ouv,.eq,.qcg,.use,.cbcard,.post,.logo,.cityc,.feat,.toc,.tldr,.faq details,.author,.ci){border-color:var(--line)}
+.th-lithos .logo{color:#d6d1cc;background:var(--card)}
+.th-lithos .chip{background:rgba(255,255,255,.08);color:var(--ink)}
+.th-lithos .city.hq{background:var(--co);color:#1B1D20;border-color:var(--co)}
+.th-lithos .city.hq span{color:#3a2420}
+
+/* bandeaux d'appel : corail plein */
+.th-lithos .cta{background:var(--co);color:#1B1D20}
+.th-lithos .cta .btn.pri{background:#1B1D20;color:#fff}
+
+/* en-têtes des pages intérieures : strates */
+.th-lithos .phero{background:#141517;border-bottom:1px solid var(--line)}
+.th-lithos .phero::after{border:0;border-radius:0;opacity:1;transform:none;inset:auto 0 0 0;width:auto;height:46px;top:auto;right:0;
+ background:linear-gradient(180deg,transparent 0 10px,var(--earth1) 10px 22px,var(--earth2) 22px 32px,var(--earth3) 32px 40px,var(--earth4) 40px);
+ -webkit-mask:radial-gradient(60px 14px at 30% 0,transparent 98%,#000) top/100% 100%;mask:radial-gradient(60px 14px at 30% 0,transparent 98%,#000) top/100% 100%}
+[dir=rtl].th-lithos .phero::after{left:0}
+.th-lithos .phero{padding-bottom:calc(clamp(36px,4vw,56px) + 46px)}
+.th-lithos .crumb a{color:var(--co)}
+
+/* formulaires */
+.th-lithos input,.th-lithos select,.th-lithos textarea{background:#1B1D20;border-color:rgba(255,255,255,.18);border-radius:14px}
+.th-lithos form.f{background:var(--card);border-radius:28px}
+
+/* pied de page */
+.th-lithos footer{background:#121315}
+
+/* lisibilité (contraste AA) sur les fonds de couleur */
+.th-lithos .mi:nth-child(-n+3) b{color:#fff}
+.th-lithos .mi:nth-child(-n+3) small{color:rgba(255,255,255,.88)}
+.th-lithos .legalp .tbcl{color:#24272A}
+.th-lithos .mi{background:color-mix(in srgb,#C8473A calc(12% + var(--d)*14%),#24272A)}
+.th-lithos .mi b,.th-lithos .mi span{color:#fff!important}.th-lithos .mi small{color:rgba(255,255,255,.88)!important}
+.th-lithos form .btn:hover{transform:none}

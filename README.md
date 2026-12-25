@@ -24,6 +24,13 @@ python3 build.py --env prod --base / --url https://legbtp.ma/ --form adresse@exe
 ```
 Aucune dépendance à installer : Python 3 et Node.js suffisent. Le dossier `dist/` se dépose tel quel sur n'importe quel hébergement.
 
+## v2 bis (habillage « Lithos »)
+Même contenu, même formulaire, même blog et même éditeur que la v2 ; seul l'habillage change.
+Adresse de test : https://souf14ne.github.io/legbtp-site/v2bis/
+- `python3 build.py … --theme lithos` : ajoute `src/themes/lithos/` (theme.css, theme.js, traductions de theme.json) et remplace l'en-tête de l'accueil (entre `<!--HERO-->` et `<!--/HERO-->` dans template.html) par hero.html.
+- hero.html est généré : modifier hero.tpl.html ou les dessins, puis `python3 src/themes/lithos/make_hero.py`.
+- Tests : `npm run test:v2bis` (lancé aussi par `npm test` et par la CI).
+
 ## Règle de traduction
 Toute nouvelle phrase française doit exister en anglais et en arabe (dans `I18N` de `app.js` ou dans `site.json`).
 

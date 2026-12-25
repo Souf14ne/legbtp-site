@@ -724,7 +724,7 @@ form.f select option,form.f select optgroup{color:var(--ink);background:var(--ca
 mark.tbc{background:#FFEB3B;color:#1B1D20;padding:1px 5px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 form.f .fnote{font-size:13px;color:var(--mut);margin:4px 0 0}
 form.f .fnote a{color:inherit;text-decoration:underline}
-footer .lgl a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+footer .lgl a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline;padding:0}
 
 .legalp .tbcl{background:#FFF9C4;border:1px solid #F2D600;border-radius:12px;padding:12px 16px;font-size:15px}
 .legalp .vbox{background:var(--alt);border-inline-start:4px solid var(--co);border-radius:12px;padding:16px 18px;margin:18px 0}

@@ -37,6 +37,8 @@ jobs:
         run: npm run test:e2e
       - name: Tests de validation (HTML, liens, accessibilité)
         run: npm run test:validation
+      - name: Mêmes tests sur la v2 bis (habillage « Lithos »)
+        run: npm run test:v2bis
 
   build:
     name: Construction
@@ -58,6 +60,14 @@ jobs:
           --url https://souf14ne.github.io/legbtp-site/
           --form "${{ vars.FORM_TO || 'khoubiza69@gmail.com' }}"
           --out dist
+      - name: Construire la v2 bis (même contenu, habillage « Lithos »)
+        run: >
+          python3 build.py --env test
+          --base /legbtp-site/v2bis/
+          --url https://souf14ne.github.io/legbtp-site/v2bis/
+          --form "${{ vars.FORM_TO || 'khoubiza69@gmail.com' }}"
+          --theme lithos
+          --out dist/v2bis
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
