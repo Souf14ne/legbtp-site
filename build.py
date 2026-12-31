@@ -38,6 +38,18 @@ def strip_tags(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s))
 
 
+def doc_info(d):
+    """« 24 pages, PDF 2,9 Mo » en français, anglais et arabe."""
+    n, b = len(d["pages"]), d["bytes"]
+    big = b >= 1_000_000
+    num = f"{b / 1e6:.1f}" if big else str(round(b / 1000))
+    ar = {1: "صفحة واحدة", 2: "صفحتان"}.get(n, f"{n} صفحات" if n <= 10 else f"{n} صفحة")
+    s = "s" if n > 1 else ""
+    return [f"{n} page{s}, PDF {num.replace('.', ',')} {'Mo' if big else 'Ko'}",
+            f"{n} page{s}, PDF {num} {'MB' if big else 'KB'}",
+            f"{ar}، PDF {num.replace('.', ',')} {'ميغابايت' if big else 'كيلوبايت'}"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--env", choices=["test", "prod"], default="test")
@@ -88,6 +100,12 @@ def main():
         for blk in pg["blocks"]:
             tr(*blk[1:])
     tr(*lg["form_note"])
+    # documents PDF de la page Certifications (préparés par tools/prepare_documents.py)
+    docs = json.loads((SRC / "data/documents.json").read_text(encoding="utf-8"))
+    tr(*site["docs_title"])
+    for d in docs:
+        d["info"] = doc_info(d)
+        tr(*[f"<b>{d['names'][i]}</b><span>{d['info'][i]}</span>" for i in range(3)])
     for f in lg["footer"]:
         tr(*f)
     ft = lg["footer"]
@@ -136,7 +154,7 @@ def main():
                            "title": {l: aseo(x, l) for l in alangs(x["slug"])},
                            "headline": {l: x[l]["title"] for l in alangs(x["slug"])},
                            "summary": {l: x[l].get("description") or x[l].get("summary", "") for l in alangs(x["slug"])}} for x in arts}
-    sitedata = {"articles": artdata, "descriptions": site["descriptions"], "seo_titles": site.get("seo_titles", {}), "form": site["form"], "cities": site["cities_list"]}
+    sitedata = {"articles": artdata, "descriptions": site["descriptions"], "seo_titles": site.get("seo_titles", {}), "documents": docs, "doc_ui": site["doc_ui"], "form": site["form"], "cities": site["cities_list"]}
     js = js.replace("/*{{SITEDATA}}*/{}", json.dumps(sitedata, ensure_ascii=False))
     js = js.replace(m.group(0), m.group(0) + "\nObject.assign(I18N," + json.dumps(add, ensure_ascii=False) + ");")
     i18n.update(add)
@@ -146,6 +164,7 @@ def main():
         shutil.copy(SRC / "themes" / a.theme / "theme.css", out / "assets/theme.css")
     shutil.copytree(SRC / "assets/img", out / "assets/img")
     shutil.copytree(SRC / "assets/icons", out / "assets/icons")
+    shutil.copytree(SRC / "assets/docs", out / "assets/docs")
 
     def t(fr, l):
         if l == "fr":

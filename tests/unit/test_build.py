@@ -47,6 +47,22 @@ class Donnees(unittest.TestCase):
             self.assertEqual(len(x), 3)
 
 
+class Documents(unittest.TestCase):
+    docs = json.loads((ROOT / "src/data/documents.json").read_text(encoding="utf-8"))
+    dir = ROOT / "src/assets/docs"
+
+    def test_fichiers_conformes_a_la_liste(self):
+        self.assertEqual({d["slug"] + ".pdf" for d in self.docs}, {f.name for f in self.dir.glob("*.pdf")})
+        for d in self.docs:
+            self.assertRegex(d["slug"], r"^[a-z0-9-]+$")
+            self.assertEqual(len(d["names"]), 3)
+            f = self.dir / (d["slug"] + ".pdf")
+            self.assertEqual(f.read_bytes()[:5], b"%PDF-")
+            self.assertEqual(f.stat().st_size, d["bytes"], d["slug"])
+            self.assertLess(d["bytes"], 3_000_000, "PDF trop lourd : relancer tools/prepare_documents.py")
+            self.assertEqual({f"{i}.webp" for i in range(1, len(d["pages"]) + 1)}, {x.name for x in (self.dir / d["slug"]).iterdir()})
+
+
 class Generation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
