@@ -109,7 +109,7 @@ def main():
     for f in lg["footer"]:
         tr(*f)
     ft = lg["footer"]
-    year = datetime.date.today().year  # année du pied de page, fixée à la construction
+    year = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).year  # année au Maroc (UTC+1), fixée à la construction
     cr = [f"© {year} LEG BTP. Tous droits réservés.", f"© {year} LEG BTP. All rights reserved.", f"© {year} LEG BTP. جميع الحقوق محفوظة."]
     # le bloc .legal est traduit d'un seul tenant (tous ses enfants sont en ligne)
     tr(*[f'<span>{cr[i]}</span><span class="lgl"><a href="#mentions-legales">{ft[0][i]}</a> · <a href="#conditions-generales">{ft[1][i]}</a> · <a href="#confidentialite">{ft[2][i]}</a></span>' for i in range(3)])
