@@ -6,7 +6,7 @@
     "test:unit": "python3 -m unittest discover -s tests/unit && node --test tests/unit/*.test.mjs",
     "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs",
     "test:validation": "node tests/validation/validate.mjs",
-    "test:v2bis": "LEG_THEME=lithos node --test --test-concurrency=1 tests/e2e/pages.test.mjs tests/e2e/navigation.test.mjs tests/e2e/form.test.mjs tests/e2e/blog.test.mjs tests/e2e/lithos.test.mjs && LEG_THEME=lithos node tests/validation/validate.mjs",
+    "test:v2bis": "LEG_THEME=lithos node --test --test-concurrency=1 tests/e2e/pages.test.mjs tests/e2e/navigation.test.mjs tests/e2e/form.test.mjs tests/e2e/blog.test.mjs tests/e2e/documents.test.mjs tests/e2e/lithos.test.mjs && LEG_THEME=lithos node tests/validation/validate.mjs",
     "test": "npm run test:unit && npm run test:e2e && npm run test:validation && npm run test:v2bis"
   },
   "devDependencies": {

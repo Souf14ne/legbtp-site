@@ -1,4 +1,11 @@
 {
+ "docs_title": ["Documents qualité à consulter", "Quality documents to read", "وثائق الجودة للاطلاع"],
+ "doc_ui": {
+  "zoom": ["Agrandir", "Enlarge", "تكبير"],
+  "download": ["Télécharger", "Download", "تحميل"],
+  "close": ["Fermer le document", "Close the document", "إغلاق الوثيقة"],
+  "page": ["{n}, page {i} sur {t}", "{n}, page {i} of {t}", "{n}، صفحة {i} من {t}"]
+ },
  "descriptions": {
   "accueil": [
    "LEG BTP, laboratoire géotechnique accrédité ISO 17025 depuis 2007 : études de sol, expertises, contrôle qualité et géophysique partout au Maroc.",

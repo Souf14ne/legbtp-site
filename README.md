@@ -55,3 +55,8 @@ Chaque modification envoyée sur `main` passe d'abord les tests. **Si un test é
 | Validation | `npm run test:validation` | HTML valide, 0 lien cassé, accessibilité WCAG 2.1 AA (axe-core) sur toutes les pages, mobile et ordinateur |
 
 Installation : `npm ci` puis `npx playwright install chromium` (ou `CHROME_PATH=/chemin/vers/chrome`).
+
+## Documents PDF (page Certifications)
+
+- Mettre à jour : remplacer le PDF d'origine dans son dossier, puis `python3 tools/prepare_documents.py <dossier>` (ghostscript, qpdf, poppler-utils et Pillow requis), puis lancer les tests.
+- Le script compresse chaque PDF (`src/assets/docs/`), crée une image par page pour la lecture à l'écran et écrit la liste dans `src/data/documents.json`.
