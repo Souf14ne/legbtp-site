@@ -181,7 +181,7 @@ document.getElementById('eqs').innerHTML=EQHTML;
 const ORGD=[['t1',[['Directeur technique','Pilotage des études','d',1],['Directeur qualité','Système ISO 17025','d',1]]],['t2',[['Ingénieurs','Géotechniciens et ingénieurs structures, diplômés des grandes écoles','i'],['Responsables de dossier','Interprétation des résultats et rapports d\'essai','i'],['Responsable laboratoire','Organisation des essais','i'],['Responsable métrologie','Étalonnage et vérification du matériel','i']]],['t3',[['Techniciens laboratoire','Essais en laboratoire','t'],['Techniciens chantier','Suivi des chantiers','t']]]];
 const AVC=['#FBE9E6','#dfe7f3','#f3ece4'];
 ORGD.forEach(([id,ps],ti)=>{document.getElementById(id).innerHTML=ps.map(p=>`<div class="pers ${p[3]?'lead':''}">${av(p[3]?'#EB7D70':AVC[ti],p[2])}<b>${p[0]}</b><span>${p[1]}</span></div>`).join('')});
-const L=['Al Omrane','Bricoma','Afriquia','Coca-Cola','Stade de Fès','Logo client'];
+const L=['Al Omrane','Bricoma','Afriquia','Coca-Cola','Stade de Fès'];
 const lg=L.map(n=>`<div class="logo">${n}</div>`).join('');
 document.getElementById('logos1').innerHTML=lg;document.getElementById('logos2').innerHTML=lg;
 document.getElementById('cities1').innerHTML=CITYHTML.replace(/(id="|url\(#)k(\d)/g,'$1ka$2');document.getElementById('cities2').innerHTML=CITYHTML.replace(/(id="|url\(#)k(\d)/g,'$1kb$2');

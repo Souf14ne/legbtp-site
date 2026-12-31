@@ -109,7 +109,8 @@ def main():
     for f in lg["footer"]:
         tr(*f)
     ft = lg["footer"]
-    cr = ["© 2026 LEG BTP. Tous droits réservés.", "© 2026 LEG BTP. All rights reserved.", "© 2026 LEG BTP. جميع الحقوق محفوظة."]
+    year = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).year  # année au Maroc (UTC+1), fixée à la construction
+    cr = [f"© {year} LEG BTP. Tous droits réservés.", f"© {year} LEG BTP. All rights reserved.", f"© {year} LEG BTP. جميع الحقوق محفوظة."]
     # le bloc .legal est traduit d'un seul tenant (tous ses enfants sont en ligne)
     tr(*[f'<span>{cr[i]}</span><span class="lgl"><a href="#mentions-legales">{ft[0][i]}</a> · <a href="#conditions-generales">{ft[1][i]}</a> · <a href="#confidentialite">{ft[2][i]}</a></span>' for i in range(3)])
     # --- habillage optionnel (v2 bis « Lithos ») : même contenu, autre apparence
@@ -178,7 +179,7 @@ def main():
     for cls, names, texts in site["cities"]:
         ct.append(f'<article class="{cls}"><h3>{names[0]}</h3><p>{texts[0]}</p></article>')
     ct.append("</div>")
-    tpl = tpl.replace("{{BANNER}}", banner).replace("{{CITYTEXTS}}", "".join(ct))
+    tpl = tpl.replace("{{YEAR}}", str(year)).replace("{{BANNER}}", banner).replace("{{CITYTEXTS}}", "".join(ct))
 
     # pages légales (mentions légales, confidentialité) : contenu dans site.json
     def legal_page(key):
