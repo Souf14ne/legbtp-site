@@ -15,7 +15,7 @@ async function open(l = 'fr', { mode = 'ok', q = '' } = {}) {
 }
 const pick = (p, n, v) => p.check(`#sat [name=${n}][value="${v}"]`);
 const send = p => p.click('#sat button[type=submit]');
-const GOOGLE = '#s-thx a[href^="https://maps.app.goo.gl/"]';
+const GOOGLE = '#s-thx:not([hidden])';
 
 test('on y accède depuis le pied de page, plus depuis la page Certifications', async () => {
   const { ctx, page } = await newPage(b);
@@ -34,7 +34,14 @@ test('sans note : erreur signalée, rien n\'est envoyé', async () => {
   assert.equal(sent.length, 0); await ctx.close();
 });
 
-for (const l of LANGS) test(`bonne note (${l}) : la note seule suffit, merci et lien Google`, async () => {
+test('la page de remerciement ne contient aucun lien Google', async () => {
+  const { ctx, page } = await open();
+  await pick(page, 'note', 5); await send(page);
+  await page.waitForSelector(GOOGLE, { state: 'visible' });
+  assert.equal(await page.locator('#s-thx a[href*="goo.gl"], #s-thx a[href*="google"]').count(), 0); await ctx.close();
+});
+
+for (const l of LANGS) test(`bonne note (${l}) : la note seule suffit, merci, sans lien Google`, async () => {
   const { ctx, page, sent, errors } = await open(l);
   await pick(page, 'note', 5); await send(page);
   await page.waitForSelector(GOOGLE, { state: 'visible' });
@@ -44,7 +51,7 @@ for (const l of LANGS) test(`bonne note (${l}) : la note seule suffit, merci et 
   assert.deepEqual(errors, []); await ctx.close();
 });
 
-test('mauvaise note : « À TRAITER » dans l\'objet, et le même lien Google que pour les autres', async () => {
+test('mauvaise note : « À TRAITER » dans l\'objet, et pas de lien Google', async () => {
   const { ctx, page, sent } = await open('fr', { q: '?dossier=2027-014' });
   await pick(page, 'note', 2); await pick(page, 'delai', 'Non'); await pick(page, 'clarte', 3); await pick(page, 'equipe', 4);
   await page.fill('#s-msg', 'Rapport trop long à venir'); await send(page);

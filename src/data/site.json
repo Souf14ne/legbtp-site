@@ -22,9 +22,8 @@
   ["Envoyer mon avis", "Send my feedback", "إرسال رأيي"],
   ["Vos réponses servent à améliorer nos prestations et, si nécessaire, à revenir vers vous. <a href=\"#confidentialite\">Politique de confidentialité</a>", "Your answers help us improve our services and, if needed, get back to you. <a href=\"#confidentialite\">Privacy policy</a>", "تُستعمل أجوبتكم لتحسين خدماتنا، وللعودة إليكم عند الحاجة. <a href=\"#confidentialite\">سياسة الخصوصية</a>"],
   ["Merci pour votre avis", "Thank you for your feedback", "شكرًا على رأيكم"],
-  ["Votre réponse a bien été envoyée à notre équipe.", "Your answer has been sent to our team.", "تم إرسال جوابكم إلى فريقنا."],
-  ["Vous pouvez aussi partager votre expérience sur Google, quelle qu'elle soit.", "You can also share your experience on Google, whatever it was.", "يمكنكم أيضًا مشاركة تجربتكم على Google، مهما كانت."],
-  ["Voir notre fiche Google", "See our Google listing", "زيارة صفحتنا على Google"]],
+  ["Votre réponse a bien été envoyée à notre équipe.", "Your answer has been sent to our team.", "تم إرسال جوابكم إلى فريقنا."]
+  ],
   "msg": {
    "req_note": ["Choisissez une note de 1 à 5.", "Please choose a rating from 1 to 5.", "المرجو اختيار نقطة من 1 إلى 5."],
    "bad_ref": ["40 caractères maximum : lettres, chiffres, espaces, points, tirets et barres obliques.", "40 characters maximum: letters, digits, spaces, dots, dashes and slashes.", "40 حرفًا كحد أقصى: حروف وأرقام ومسافات ونقاط وشرطات وخطوط مائلة."],
