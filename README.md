@@ -48,7 +48,7 @@ Les demandes sont envoyées par e-mail via FormSubmit (gratuit, sans serveur). L
 Page « Votre avis » : `/fr/votre-avis/` (et `/en/`, `/ar/`), ouverte depuis le pied de page et, plus tard, depuis l'e-mail de remise du rapport. Même envoi et même destinataire que le devis.
 Pour remplir la référence du rapport à l'avance : `/fr/votre-avis/?dossier=2027-014`.
 L'objet de l'e-mail commence par « À TRAITER » si la note est de 3 ou moins, si le rapport est arrivé en retard (« Non ») ou si le client demande un rappel.
-Le lien Google est montré à tous, quelle que soit la note : Google interdit de ne solliciter que les avis positifs.
+Pas de lien Google sur la page de remerciement : la demande d'avis part dans un second e-mail, deux jours ouvrés plus tard, à tous les clients (voir le modèle d'e-mail du projet).
 Textes dans `site.json` (`satisfaction`), questions dans `template.html`.
 
 ## Tests
