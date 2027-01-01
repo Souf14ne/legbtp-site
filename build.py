@@ -90,6 +90,8 @@ def main():
     for _, names, texts in site["cities"]:
         tr(*names)
         tr(*texts)
+    for x in site["satisfaction"]["texts"]:  # fiche de satisfaction client
+        tr(*x)
     lg = site["legal"]
     LEGAL = ("mentions-legales", "conditions-generales", "confidentialite")
     for key in LEGAL:
@@ -155,7 +157,7 @@ def main():
                            "title": {l: aseo(x, l) for l in alangs(x["slug"])},
                            "headline": {l: x[l]["title"] for l in alangs(x["slug"])},
                            "summary": {l: x[l].get("description") or x[l].get("summary", "") for l in alangs(x["slug"])}} for x in arts}
-    sitedata = {"articles": artdata, "descriptions": site["descriptions"], "seo_titles": site.get("seo_titles", {}), "documents": docs, "doc_ui": site["doc_ui"], "form": site["form"], "cities": site["cities_list"]}
+    sitedata = {"articles": artdata, "descriptions": site["descriptions"], "seo_titles": site.get("seo_titles", {}), "documents": docs, "doc_ui": site["doc_ui"], "form": site["form"], "satisfaction": site["satisfaction"]["msg"], "cities": site["cities_list"]}
     js = js.replace("/*{{SITEDATA}}*/{}", json.dumps(sitedata, ensure_ascii=False))
     js = js.replace(m.group(0), m.group(0) + "\nObject.assign(I18N," + json.dumps(add, ensure_ascii=False) + ");")
     i18n.update(add)

@@ -212,8 +212,7 @@ const LIX=l=>l==='fr'?0:l==='en'?1:2;
 const ART=SITE.articles||{};
 /* documents PDF : liste (src/data/documents.json) ; le clic ouvre la visionneuse, voir la fin du fichier */
 const DOCS=SITE.documents||[];
-document.getElementById('docs').innerHTML=DOCS.map((d,i)=>`<a class="doc" href="${BASE}assets/docs/${d.slug}.pdf" data-doc="${i}"><i>PDF</i><div><b>${d.names[0]}</b><span>${d.info[0]}</span></div></a>`).join('')
- +'<a class="doc" href="#certifications"><i class="f">FORM</i><div><b>Fiche de satisfaction client</b><span>Formulaire en ligne</span></div></a>';
+document.getElementById('docs').innerHTML=DOCS.map((d,i)=>`<a class="doc" href="${BASE}assets/docs/${d.slug}.pdf" data-doc="${i}"><i>PDF</i><div><b>${d.names[0]}</b><span>${d.info[0]}</span></div></a>`).join('');
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const PATH_RE=new RegExp('^'+esc(BASE)+'(fr|en|ar)/(?:([a-z0-9-]+)/)?$');
 const url=(v,l)=>BASE+l+'/'+(v==='accueil'?'':v+'/');
@@ -287,7 +286,7 @@ function I18N_INIT(){
  if(!pm){let s=null;try{s=localStorage.getItem('leg-lang')}catch(e){}
   if(s==='en'||s==='ar'){location.replace(url('accueil',s));return false}}
  if(l!=='fr')setLang(l);else labelTables();
- document.querySelectorAll('.lang button[data-l]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;try{localStorage.setItem('leg-lang',l)}catch(e){}LG.classList.remove('open');if(l!==LANG)location.href=url(ART[VIEW]&&!ART[VIEW].langs.includes(l)?'blog':VIEW,l)}));
+ document.querySelectorAll('.lang button[data-l]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;try{localStorage.setItem('leg-lang',l)}catch(e){}LG.classList.remove('open');if(l!==LANG)location.href=url(ART[VIEW]&&!ART[VIEW].langs.includes(l)?'blog':VIEW,l)+(VIEW==='votre-avis'?location.search:'')}));
  const lgt=LG.querySelector('.lang-t');lgt.addEventListener('click',e=>{e.stopPropagation();const o=LG.classList.toggle('open');lgt.setAttribute('aria-expanded',o);nav.classList.remove('open');bg.setAttribute('aria-expanded','false')});
  document.addEventListener('click',e=>{if(!e.target.closest('#lang')){LG.classList.remove('open');lgt.setAttribute('aria-expanded','false')}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){LG.classList.remove('open');lgt.setAttribute('aria-expanded','false')}});
@@ -374,6 +373,45 @@ bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttr
  });
 
 }
+/* ===== Fiche de satisfaction client : 5 questions, envoi par e-mail (FormSubmit) ===== */
+{const F=document.getElementById('sat'),$=i=>document.getElementById(i),LX=LIX(LANG),FM={...SITE.form,...SITE.satisfaction};
+ const {telInfo,fmtTel,NAME,REF,toCall}=LEGRULES;
+ const T=(k,v)=>{let s=(FM[k]||['','',''])[LX]||'';for(const x in v||{})s=s.replace('{'+x+'}',v[x]);return s};
+ const box=$('s-note'),txt=$('s-msg'),ref=$('s-ref'),call=$('s-call'),nom=$('s-nom'),tel=$('s-tel'),OK=$('s-ok'),who=$('s-who');
+ const val=n=>F.elements[n].value;
+ const err=new Map();[box,ref,nom,tel].forEach(el=>{const s=document.createElement('small');s.className='ferr';s.id='e-'+el.id;el===box?el.append(s):el.after(s);err.set(el,s);(el===box?F.querySelector('[name=note]'):el).setAttribute('aria-describedby',s.id)});
+ const say=(k,c)=>{OK.className='ok show '+c;OK.textContent=T(k)};
+ /* le lien envoyé avec le rapport peut contenir la référence : /fr/votre-avis/?dossier=2027-014 */
+ const dos=(new URLSearchParams(location.search).get('dossier')||'').trim();if(REF.test(dos))ref.value=dos;
+ const bar=()=>{const n=['note','delai','clarte','equipe'].filter(val).length+(txt.value.trim()?1:0);$('s-bar').style.width=n*20+'%'};
+ const rule=el=>{const v=el===box?val('note'):el.value.trim();
+  if(el===box)return v?null:['req_note'];
+  if(el===ref)return v&&!REF.test(v)?['bad_ref']:null;
+  if(!call.checked)return null;
+  if(el===nom)return !v?['req_name']:v.length<2||!NAME.test(v)?['bad_name']:null;
+  const r=telInfo(el.value);return r.e?[r.e+(r.n===1?'1':''),{n:String(r.n||0)}]:null};
+ const check=el=>{const r=rule(el);el.classList.toggle('bad',!!r);if(el!==box)el.setAttribute('aria-invalid',!!r);err.get(el).textContent=r?T(...r):'';return !r};
+ const ALL=[box,ref,nom,tel];
+ F.addEventListener('input',e=>{bar();const el=e.target.name==='note'?box:e.target;if(el.classList.contains('bad'))check(el)});
+ call.addEventListener('change',()=>{who.hidden=!call.checked;if(call.checked)nom.focus()});
+ tel.addEventListener('blur',()=>{if(!telInfo(tel.value).e)tel.value=fmtTel(tel.value)});
+ F.addEventListener('submit',async e=>{e.preventDefault();
+  const bad=ALL.filter(el=>!check(el));if(bad.length){say('fix','err');(bad[0]===box?F.querySelector('[name=note]'):bad[0]).focus();return}
+  if(F.elements._honey.value)return;
+  const btn=F.querySelector('button[type=submit]');btn.disabled=true;say('wait','wait');
+  const d={note:val('note'),delai:val('delai'),clarte:val('clarte'),equipe:val('equipe'),message:txt.value.trim(),dossier:ref.value.trim(),rappel:call.checked?'Oui':''};
+  if(call.checked){d.nom=nom.value.trim();d.tel=telInfo(tel.value).ok}
+  const sub=(toCall(d)?'À TRAITER · ':'')+'Satisfaction client '+d.note+'/5 · site LEG BTP'+(CFG.env==='test'?' (site de test)':'');
+  const out=Object.fromEntries(Object.entries(d).map(([k,v])=>[k,v||'Sans réponse']));if(!d.rappel)out.rappel='Non demandé';
+  ['note','clarte','equipe'].forEach(k=>{if(d[k])out[k]=d[k]+'/5'});
+  try{
+   if(!CFG.form)throw new Error('destinataire du formulaire non réglé');
+   const r=await fetch('https://formsubmit.co/ajax/'+CFG.form,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...out,langue:LANG.toUpperCase(),_subject:sub,_template:'table',_captcha:'false'})});
+   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
+   F.hidden=true;const th=$('s-thx');th.hidden=false;const h=th.querySelector('h2');h.focus({preventScroll:true});th.scrollIntoView({block:'center'});
+  }catch(x){console.warn('FormSubmit:',x.message);say('err','err');btn.disabled=false}
+ });
+ bar()}
 /* ===== Visionneuse de documents : pages en images, lisibles sur tous les téléphones sans téléchargement ===== */
 {const X=LIX(LANG),U=SITE.doc_ui||{},t=k=>(U[k]||['','',''])[X];let dlg=null,from=null;
  const hide=()=>{if(dlg&&dlg.open)dlg.close()};

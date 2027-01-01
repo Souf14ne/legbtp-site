@@ -48,3 +48,11 @@ test('nom : lettres de toutes les langues, apostrophes, tirets', () => {
   for (const v of ['Karim El Alaoui', 'Aït-Ben Haddou', "N'Diaye", 'كريم العلوي', 'Zoé']) assert.ok(R.NAME.test(v), v);
   for (const v of ['123', '-Karim', 'Karim@', 'K4rim']) assert.ok(!R.NAME.test(v), v);
 });
+
+test('satisfaction : quand une réponse est à traiter, et références acceptées', () => {
+  const { toCall, REF } = R;
+  assert.ok(toCall({ note: '3' })); assert.ok(!toCall({ note: '4', delai: 'Oui' }));
+  assert.ok(toCall({ note: '5', delai: 'Non' })); assert.ok(toCall({ note: '5', rappel: 'Oui' }));
+  assert.ok(!toCall({ note: '4', delai: 'Avec un léger retard' }));
+  assert.ok(REF.test('2027/014-A')); assert.ok(!REF.test('<b>')); assert.ok(!REF.test('a'.repeat(41)));
+});
