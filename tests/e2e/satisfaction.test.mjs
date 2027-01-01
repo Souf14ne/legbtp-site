@@ -10,18 +10,19 @@ after(async () => { await b?.close(); srv?.close(); });
 async function open(l = 'fr', { mode = 'ok', q = '' } = {}) {
   const o = await newPage(b, { viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
   o.ctx._formMode = mode;
-  await o.page.goto(origin + url(l, 'satisfaction') + q);
+  await o.page.goto(origin + url(l, 'votre-avis') + q);
   return o;
 }
 const pick = (p, n, v) => p.check(`#sat [name=${n}][value="${v}"]`);
 const send = p => p.click('#sat button[type=submit]');
 const GOOGLE = '#s-thx a[href^="https://maps.app.goo.gl/"]';
 
-test('on y accède depuis la page Certifications', async () => {
+test('on y accède depuis le pied de page, plus depuis la page Certifications', async () => {
   const { ctx, page } = await newPage(b);
   await page.goto(origin + url('fr', 'certifications'));
-  await page.click('#docs a:has(i.f)');
-  assert.equal(new URL(page.url()).pathname, url('fr', 'satisfaction'));
+  assert.equal(await page.locator('#docs a:has(i.f)').count(), 0);
+  await page.click('footer a:text-is("Votre avis")');
+  assert.equal(new URL(page.url()).pathname, url('fr', 'votre-avis'));
   assert.ok(await page.isVisible('#sat')); await ctx.close();
 });
 
@@ -75,6 +76,6 @@ test('une référence suspecte dans le lien est ignorée, et la référence suit
   assert.equal(await o.page.inputValue('#s-ref'), ''); await o.ctx.close();
   o = await open('fr', { q: '?dossier=AB-12' });
   await o.page.evaluate(() => document.querySelector('.lang button[data-l=en]').click());
-  await o.page.waitForURL(/\/en\/satisfaction\/\?dossier=AB-12/);
+  await o.page.waitForURL(/\/en\/votre-avis\/\?dossier=AB-12/);
   assert.equal(await o.page.inputValue('#s-ref'), 'AB-12'); await o.ctx.close();
 });

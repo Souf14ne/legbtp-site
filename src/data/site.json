@@ -2,7 +2,8 @@
  "satisfaction": {"texts": [
   ["Votre avis sur notre intervention", "Your opinion on our work", "رأيكم في خدمتنا"],
   ["Cinq questions, une minute. Vos réponses nous aident à progresser.", "Five questions, one minute. Your answers help us improve.", "خمسة أسئلة في دقيقة واحدة. أجوبتكم تساعدنا على التحسّن."],
-  ["<a href=\"#accueil\">Accueil</a> / Satisfaction client", "<a href=\"#accueil\">Home</a> / Client satisfaction", "<a href=\"#accueil\">الرئيسية</a> / رضا العملاء"],
+  ["<a href=\"#accueil\">Accueil</a> / Votre avis", "<a href=\"#accueil\">Home</a> / Your feedback", "<a href=\"#accueil\">الرئيسية</a> / رأيكم"],
+  ["Votre avis", "Your feedback", "رأيكم"],
   ["Dans l'ensemble, êtes-vous satisfait de notre intervention ?", "Overall, are you satisfied with our work?", "بشكل عام، هل أنتم راضون عن خدمتنا؟"],
   ["Obligatoire", "Required", "إلزامي"],
   ["Avez-vous reçu votre rapport dans le délai annoncé ?", "Did you receive your report within the announced time?", "هل توصلتم بتقريركم في الأجل المعلن؟"],
@@ -36,7 +37,7 @@
   "page": ["{n}, page {i} sur {t}", "{n}, page {i} of {t}", "{n}، صفحة {i} من {t}"]
  },
  "descriptions": {
-  "satisfaction": ["Donnez votre avis sur une étude, un essai ou un rapport de LEG BTP : 5 questions, 1 minute, sans obligation de donner votre nom.", "Give your opinion on a LEG BTP study, test or report: 5 questions, 1 minute, and you do not have to give your name.", "قدّموا رأيكم في دراسة أو اختبار أو تقرير من LEG BTP: خمسة أسئلة في دقيقة واحدة، دون إلزامية ذكر الاسم."],
+  "votre-avis": ["Donnez votre avis sur une étude, un essai ou un rapport de LEG BTP : 5 questions, 1 minute, sans obligation de donner votre nom.", "Give your opinion on a LEG BTP study, test or report: 5 questions, 1 minute, and you do not have to give your name.", "قدّموا رأيكم في دراسة أو اختبار أو تقرير من LEG BTP: خمسة أسئلة في دقيقة واحدة، دون إلزامية ذكر الاسم."],
   "accueil": [
    "LEG BTP, laboratoire géotechnique accrédité ISO 17025 depuis 2007 : études de sol, expertises, contrôle qualité et géophysique partout au Maroc.",
    "LEG BTP, ISO 17025 accredited geotechnical laboratory since 2007: soil studies, technical expertise, quality control and geophysics across Morocco.",

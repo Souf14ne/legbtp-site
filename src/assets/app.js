@@ -212,8 +212,7 @@ const LIX=l=>l==='fr'?0:l==='en'?1:2;
 const ART=SITE.articles||{};
 /* documents PDF : liste (src/data/documents.json) ; le clic ouvre la visionneuse, voir la fin du fichier */
 const DOCS=SITE.documents||[];
-document.getElementById('docs').innerHTML=DOCS.map((d,i)=>`<a class="doc" href="${BASE}assets/docs/${d.slug}.pdf" data-doc="${i}"><i>PDF</i><div><b>${d.names[0]}</b><span>${d.info[0]}</span></div></a>`).join('')
- +'<a class="doc" href="#satisfaction"><i class="f">FORM</i><div><b>Fiche de satisfaction client</b><span>Formulaire en ligne</span></div></a>';
+document.getElementById('docs').innerHTML=DOCS.map((d,i)=>`<a class="doc" href="${BASE}assets/docs/${d.slug}.pdf" data-doc="${i}"><i>PDF</i><div><b>${d.names[0]}</b><span>${d.info[0]}</span></div></a>`).join('');
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const PATH_RE=new RegExp('^'+esc(BASE)+'(fr|en|ar)/(?:([a-z0-9-]+)/)?$');
 const url=(v,l)=>BASE+l+'/'+(v==='accueil'?'':v+'/');
@@ -287,7 +286,7 @@ function I18N_INIT(){
  if(!pm){let s=null;try{s=localStorage.getItem('leg-lang')}catch(e){}
   if(s==='en'||s==='ar'){location.replace(url('accueil',s));return false}}
  if(l!=='fr')setLang(l);else labelTables();
- document.querySelectorAll('.lang button[data-l]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;try{localStorage.setItem('leg-lang',l)}catch(e){}LG.classList.remove('open');if(l!==LANG)location.href=url(ART[VIEW]&&!ART[VIEW].langs.includes(l)?'blog':VIEW,l)+(VIEW==='satisfaction'?location.search:'')}));
+ document.querySelectorAll('.lang button[data-l]').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;try{localStorage.setItem('leg-lang',l)}catch(e){}LG.classList.remove('open');if(l!==LANG)location.href=url(ART[VIEW]&&!ART[VIEW].langs.includes(l)?'blog':VIEW,l)+(VIEW==='votre-avis'?location.search:'')}));
  const lgt=LG.querySelector('.lang-t');lgt.addEventListener('click',e=>{e.stopPropagation();const o=LG.classList.toggle('open');lgt.setAttribute('aria-expanded',o);nav.classList.remove('open');bg.setAttribute('aria-expanded','false')});
  document.addEventListener('click',e=>{if(!e.target.closest('#lang')){LG.classList.remove('open');lgt.setAttribute('aria-expanded','false')}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){LG.classList.remove('open');lgt.setAttribute('aria-expanded','false')}});
@@ -382,7 +381,7 @@ bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttr
  const val=n=>F.elements[n].value;
  const err=new Map();[box,ref,nom,tel].forEach(el=>{const s=document.createElement('small');s.className='ferr';s.id='e-'+el.id;el===box?el.append(s):el.after(s);err.set(el,s);(el===box?F.querySelector('[name=note]'):el).setAttribute('aria-describedby',s.id)});
  const say=(k,c)=>{OK.className='ok show '+c;OK.textContent=T(k)};
- /* le lien envoyé avec le rapport peut contenir la référence : /fr/satisfaction/?dossier=2027-014 */
+ /* le lien envoyé avec le rapport peut contenir la référence : /fr/votre-avis/?dossier=2027-014 */
  const dos=(new URLSearchParams(location.search).get('dossier')||'').trim();if(REF.test(dos))ref.value=dos;
  const bar=()=>{const n=['note','delai','clarte','equipe'].filter(val).length+(txt.value.trim()?1:0);$('s-bar').style.width=n*20+'%'};
  const rule=el=>{const v=el===box?val('note'):el.value.trim();
