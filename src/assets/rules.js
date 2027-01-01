@@ -13,6 +13,9 @@ var LEGRULES=(function(){
  const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let k=1;k<=b.length;k++){const t=m[k];m[k]=Math.min(m[k]+1,m[k-1]+1,p+(a[i-1]===b[k-1]?0:1));p=t}}return m[b.length]};
  const suggest=v=>{const [u,dm]=v.split('@');if(!dm||DOM.includes(dm))return'';let best='',bd=3;for(const x of DOM){const s=lev(dm,x);if(s<bd){bd=s;best=x}}return best&&bd<=2?u+'@'+best:''};
  const NAME=/^[\p{L}\p{M}][\p{L}\p{M}' ’.\-]*$/u;
- return {telInfo,fmtTel,RE_MAIL,DOM,lev,suggest,NAME};
+ /* fiche de satisfaction : référence de rapport acceptée, et réponse à traiter vite (note de 3 ou moins, rapport en retard, rappel demandé) */
+ const REF=/^[\p{L}\p{N} ._\/-]{1,40}$/u;
+ const toCall=d=>+d.note<=3||d.delai==='Non'||!!d.rappel;
+ return {telInfo,fmtTel,RE_MAIL,DOM,lev,suggest,NAME,REF,toCall};
 })();
 if(typeof module!=='undefined')module.exports=LEGRULES;

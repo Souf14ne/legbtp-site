@@ -1,4 +1,33 @@
 {
+ "satisfaction": {"texts": [
+  ["Votre avis sur notre intervention", "Your opinion on our work", "رأيكم في خدمتنا"],
+  ["Cinq questions, une minute. Vos réponses nous aident à progresser.", "Five questions, one minute. Your answers help us improve.", "خمسة أسئلة في دقيقة واحدة. أجوبتكم تساعدنا على التحسّن."],
+  ["<a href=\"#accueil\">Accueil</a> / Satisfaction client", "<a href=\"#accueil\">Home</a> / Client satisfaction", "<a href=\"#accueil\">الرئيسية</a> / رضا العملاء"],
+  ["Dans l'ensemble, êtes-vous satisfait de notre intervention ?", "Overall, are you satisfied with our work?", "بشكل عام، هل أنتم راضون عن خدمتنا؟"],
+  ["Obligatoire", "Required", "إلزامي"],
+  ["Avez-vous reçu votre rapport dans le délai annoncé ?", "Did you receive your report within the announced time?", "هل توصلتم بتقريركم في الأجل المعلن؟"],
+  ["Le rapport et nos explications étaient-ils clairs ?", "Were the report and our explanations clear?", "هل كان التقرير وشروحاتنا واضحة؟"],
+  ["Notre équipe a-t-elle été disponible et à l'écoute ?", "Was our team available and attentive?", "هل كان فريقنا متاحًا ومنصتًا لكم؟"],
+  ["Que pouvons-nous améliorer ?", "What could we improve?", "ما الذي يمكننا تحسينه؟"],
+  ["Facultatif", "Optional", "اختياري"],
+  ["Oui", "Yes", "نعم"],
+  ["Avec un léger retard", "Slightly late", "مع تأخر طفيف"],
+  ["Non", "No", "لا"],
+  ["Pas du tout", "Not at all", "إطلاقًا"],
+  ["Tout à fait", "Completely", "تمامًا"],
+  ["Référence de votre rapport (facultatif)", "Your report reference (optional)", "مرجع تقريركم (اختياري)"],
+  ["Je souhaite être rappelé", "I would like a call back", "أرغب في أن تتصلوا بي"],
+  ["Nom", "Name", "الاسم"],
+  ["Envoyer mon avis", "Send my feedback", "إرسال رأيي"],
+  ["Vos réponses servent à améliorer nos prestations et, si nécessaire, à revenir vers vous. <a href=\"#confidentialite\">Politique de confidentialité</a>", "Your answers help us improve our services and, if needed, get back to you. <a href=\"#confidentialite\">Privacy policy</a>", "تُستعمل أجوبتكم لتحسين خدماتنا، وللعودة إليكم عند الحاجة. <a href=\"#confidentialite\">سياسة الخصوصية</a>"],
+  ["Merci pour votre avis", "Thank you for your feedback", "شكرًا على رأيكم"],
+  ["Votre réponse a bien été envoyée à notre équipe.", "Your answer has been sent to our team.", "تم إرسال جوابكم إلى فريقنا."],
+  ["Vous pouvez aussi partager votre expérience sur Google, quelle qu'elle soit.", "You can also share your experience on Google, whatever it was.", "يمكنكم أيضًا مشاركة تجربتكم على Google، مهما كانت."],
+  ["Voir notre fiche Google", "See our Google listing", "زيارة صفحتنا على Google"]],
+  "msg": {
+   "req_note": ["Choisissez une note de 1 à 5.", "Please choose a rating from 1 to 5.", "المرجو اختيار نقطة من 1 إلى 5."],
+   "bad_ref": ["40 caractères maximum : lettres, chiffres, espaces, points, tirets et barres obliques.", "40 characters maximum: letters, digits, spaces, dots, dashes and slashes.", "40 حرفًا كحد أقصى: حروف وأرقام ومسافات ونقاط وشرطات وخطوط مائلة."],
+   "err": ["L'envoi n'a pas abouti, vos réponses sont toujours là. Réessayez ou appelez-nous au +212 6 68 16 83 06.", "Sending failed, but your answers are still here. Try again or call us on +212 6 68 16 83 06.", "تعذّر الإرسال، وأجوبتكم ما زالت محفوظة هنا. أعيدوا المحاولة أو اتصلوا بنا على ‎+212 6 68 16 83 06‎."]}},
  "docs_title": ["Documents qualité à consulter", "Quality documents to read", "وثائق الجودة للاطلاع"],
  "doc_ui": {
   "zoom": ["Agrandir", "Enlarge", "تكبير"],
@@ -7,6 +36,7 @@
   "page": ["{n}, page {i} sur {t}", "{n}, page {i} of {t}", "{n}، صفحة {i} من {t}"]
  },
  "descriptions": {
+  "satisfaction": ["Donnez votre avis sur une étude, un essai ou un rapport de LEG BTP : 5 questions, 1 minute, sans obligation de donner votre nom.", "Give your opinion on a LEG BTP study, test or report: 5 questions, 1 minute, and you do not have to give your name.", "قدّموا رأيكم في دراسة أو اختبار أو تقرير من LEG BTP: خمسة أسئلة في دقيقة واحدة، دون إلزامية ذكر الاسم."],
   "accueil": [
    "LEG BTP, laboratoire géotechnique accrédité ISO 17025 depuis 2007 : études de sol, expertises, contrôle qualité et géophysique partout au Maroc.",
    "LEG BTP, ISO 17025 accredited geotechnical laboratory since 2007: soil studies, technical expertise, quality control and geophysics across Morocco.",
@@ -1312,6 +1342,7 @@
      "<b>Quote form:</b> name, phone, email, company (optional), city, service requested and description of your project.",
      "<b>استمارة عرض السعر:</b> الاسم، الهاتف، البريد الإلكتروني، الشركة (اختياري)، المدينة، الخدمة المطلوبة ووصف مشروعكم."
     ],
+    ["li", "<b>Fiche de satisfaction :</b> vos réponses et, si vous les indiquez, la référence de votre rapport, votre nom et votre téléphone.", "<b>Satisfaction form:</b> your answers and, if you provide them, your report reference, name and phone number.", "<b>استمارة الرضا:</b> أجوبتكم، وكذلك مرجع تقريركم واسمكم وهاتفكم إن ذكرتموها."],
     [
      "li",
      "<b>WhatsApp, téléphone et e-mail :</b> votre numéro ou votre adresse et le contenu de vos messages. WhatsApp applique aussi ses propres règles.",
@@ -1336,6 +1367,7 @@
      "To study your project, get back to you and send you a quote.",
      "دراسة مشروعكم والتواصل معكم وإرسال عرض سعر إليكم."
     ],
+    ["li", "Mesurer votre satisfaction, améliorer nos prestations et, si nécessaire, revenir vers vous.", "To measure your satisfaction, improve our services and, if needed, get back to you.", "قياس رضاكم وتحسين خدماتنا، والعودة إليكم عند الحاجة."],
     [
      "li",
      "Réaliser et suivre la mission si vous nous la confiez, puis la facturer.",
@@ -1428,9 +1460,9 @@
     ],
     [
      "p",
-     "Cette politique peut évoluer. La version en vigueur est toujours celle publiée sur cette page. Dernière mise à jour : 15 décembre 2026.",
-     "This policy may change. The version in force is always the one published on this page. Last updated: 15 December 2026.",
-     "قد تتغير هذه السياسة، والصيغة السارية هي دائمًا المنشورة في هذه الصفحة. آخر تحديث: 15 دجنبر 2026."
+     "Cette politique peut évoluer. La version en vigueur est toujours celle publiée sur cette page. Dernière mise à jour : 1er janvier 2027.",
+     "This policy may change. The version in force is always the one published on this page. Last updated: 1 January 2027.",
+     "قد تتغير هذه السياسة، والصيغة السارية هي دائمًا المنشورة في هذه الصفحة. آخر تحديث: 1 يناير 2027."
     ]
    ]
   },
