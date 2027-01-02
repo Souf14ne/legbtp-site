@@ -74,9 +74,12 @@ export async function newPage(b, opts = {}) {
   const sent = [];
   await ctx.route('https://formsubmit.co/**', async r => {
     sent.push(JSON.parse(r.request().postData() || '{}'));
-    const mode = ctx._formMode || 'ok';
-    if (mode === 'slow') await new Promise(x => setTimeout(x, 2500));
-    r.fulfill({ status: mode === 'fail' ? 500 : 200, contentType: 'application/json', body: JSON.stringify({ success: mode === 'fail' ? 'false' : 'true' }) });
+    // ok, fail (refus immédiat), slow (accord après 2,5 s), late-fail (refus après 2,5 s), cut (coupure après 1,5 s), silent (jamais de réponse)
+    const mode = ctx._formMode || 'ok', ko = mode === 'fail' || mode === 'late-fail';
+    if (mode === 'silent') return;
+    if (mode === 'slow' || mode === 'late-fail') await new Promise(x => setTimeout(x, 2500));
+    if (mode === 'cut') { await new Promise(x => setTimeout(x, 1500)); return r.abort('connectionreset').catch(() => {}); }
+    await r.fulfill({ status: ko ? 500 : 200, contentType: 'application/json', body: JSON.stringify({ success: ko ? 'false' : 'true' }) }).catch(() => {});
   });
   const page = await ctx.newPage();
   const errors = [];
