@@ -36,20 +36,20 @@ for (const m of fs.readFileSync(path.join(prod, 'sitemap.xml'), 'utf8').matchAll
 console.log(`  ${links} liens vérifiés`);
 
 // 3. Accessibilité : axe-core sur chaque page, dans chaque langue, mobile et ordinateur
-step('Accessibilité WCAG 2.1 AA (axe-core) : toutes les pages × 3 langues × 2 tailles');
+step('Accessibilité WCAG 2.1 AA (axe-core) : toutes les pages × 3 langues × 2 tailles × clair et sombre');
 const axe = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const { srv, origin } = await serve(build('test'));
 const b = await browser();
 let n = 0;
-for (const vp of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) {
-  const { ctx, page } = await newPage(b, { viewport: vp, reducedMotion: 'reduce' });
+for (const [vp, scheme] of [[{ width: 390, height: 844 }, 'light'], [{ width: 1280, height: 900 }, 'light'], [{ width: 390, height: 844 }, 'dark'], [{ width: 1280, height: 900 }, 'dark']]) {
+  const { ctx, page } = await newPage(b, { viewport: vp, colorScheme: scheme, reducedMotion: 'reduce' });
   for (const [v, ls] of allPages()) for (const l of ls) {
     await page.goto(origin + url(l, v));
     await page.waitForFunction(() => !document.documentElement.classList.contains('pre'));
     await page.addScriptTag({ content: axe });
     const r = await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }));
     n++;
-    for (const x of r.violations) check(false, `${l} ${v} (${vp.width}px) : ${x.id} · ${x.help} · ${x.nodes.slice(0, 2).map(nd => nd.target.join(' ')).join(' | ')}`);
+    for (const x of r.violations) check(false, `${l} ${v} (${vp.width}px, ${scheme === 'dark' ? 'sombre' : 'clair'}) : ${x.id} · ${x.help} · ${x.nodes.slice(0, 2).map(nd => nd.target.join(' ')).join(' | ')}`);
   }
   await ctx.close();
 }
