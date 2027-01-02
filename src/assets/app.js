@@ -47,17 +47,18 @@ function seal(id,ring,top,sub,bg,fg){return `<svg class="seal-svg" viewBox="0 0 
 <g class="rot"><circle cx="100" cy="100" r="96" fill="${bg}"/>
 ${Array.from({length:36},(_,i)=>`<path d="M100 2l4 8h-8z" fill="${bg}" transform="rotate(${i*10} 100 100) translate(0 -2)"/>`).join('')}
 <text font-family="Archivo,sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" fill="${fg}"><textPath href="#${id}">${ring}</textPath></text></g>
+<circle cx="100" cy="100" r="93" fill="none" stroke="#fff" stroke-width="2"/>
 <circle cx="100" cy="100" r="58" fill="none" stroke="${fg}" stroke-opacity=".5" stroke-width="1.5"/>
 <circle cx="100" cy="100" r="52" fill="${fg}" fill-opacity=".1"/>
 <text x="100" y="98" text-anchor="middle" font-family="Archivo,sans-serif" font-size="34" font-weight="800" fill="${fg}">${top}</text>
 <text x="100" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="${fg}">${sub}</text></svg>`}
 const SEAL_ISO=id=>seal(id,'ACCRÉDITATION SEMAC • NM ISO/CEI 17025 : 2018 • ','ISO','17025','#3F6FB5','#fff');
-const SEAL_LAB=id=>seal(id,'MINISTÈRE DE L’ÉQUIPEMENT • QUALIFICATION • ','LAB','N° 29','#EB7D70','#24272A');
+const SEAL_LAB=id=>seal(id,'MINISTÈRE DE L’ÉQUIPEMENT • QUALIFICATION • ','LAB','N° 29','#24272A','#fff');
 
 /* scènes des cartes services (300x130) */
 const strata=`<path d="M0 70C80 64 200 76 300 68V130H0Z" fill="#7a6252"/><path d="M0 92C90 86 190 98 300 90V130H0Z" fill="#a3735c"/><path d="M0 112C100 106 200 116 300 110V130H0Z" fill="#c69a7a"/>`;
 const SCENE={
-geo:`<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice">${strata}<g class="bob"><rect x="190" y="48" width="56" height="16" rx="4" fill="#EB7D70"/><path d="M204 48l10-40h6l-4 40z" fill="#C8473A"/><circle cx="200" cy="66" r="5" fill="#111"/><circle cx="236" cy="66" r="5" fill="#111"/></g><rect class="rod" x="214" y="68" width="5" height="54" fill="#24272A"/><g fill="#fff" font-family="Inter" font-size="10" opacity=".85"><text x="44" y="84">Remblai</text><text x="44" y="104">Argile</text><text x="44" y="124">Marne</text></g></svg>`,
+geo:`<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice">${strata}<g class="bob"><rect x="190" y="48" width="56" height="16" rx="4" fill="#EB7D70"/><path d="M204 48l10-40h6l-4 40z" fill="#C8473A"/><circle cx="200" cy="66" r="5" fill="#111"/><circle cx="236" cy="66" r="5" fill="#111"/></g><rect class="rod" x="214" y="68" width="5" height="54" fill="#24272A"/><g fill="#fff" font-family="Inter" font-size="10" opacity=".85"><text x="44" y="82">Remblai</text><text x="44" y="101">Argile</text><text x="44" y="119">Marne</text></g></svg>`,
 exp:`<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect x="40" y="18" width="150" height="112" fill="#e9e6e2"/><g fill="#9fb4c8">${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${52+c*34}" y="${28+r*30}" width="22" height="18"/>`).join('')).join('')}</g><path d="M128 18l-8 20 12 12-10 18 10 14-6 20" stroke="#C8473A" stroke-width="3" fill="none"/><g class="pulse" transform="translate(126 62)"><circle r="30" fill="#fff" fill-opacity=".18" stroke="#EB7D70" stroke-width="5"/><path d="M21 21l26 26" stroke="#EB7D70" stroke-width="9" stroke-linecap="round"/></g></svg>`,
 qc:`<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect x="70" y="10" width="10" height="120" fill="#8d9196"/><rect x="170" y="10" width="10" height="120" fill="#8d9196"/><rect x="62" y="10" width="126" height="16" rx="3" fill="#54585C"/><rect class="press" x="92" y="28" width="66" height="12" fill="#EB7D70"/><rect x="98" y="62" width="54" height="54" fill="#cfcac4"/><path d="M98 62l14-10h54l-14 10zM152 62l14-10v54l-14 10z" fill="#b8b2ab"/><rect x="62" y="116" width="126" height="14" fill="#54585C"/><g transform="translate(238 66)"><circle r="34" fill="#1B1D20" stroke="#EB7D70" stroke-width="3"/><path d="M-24 10a26 26 0 0 1 48 0" stroke="#54585C" stroke-width="5" fill="none"/><path class="needle" d="M0 0L18 -16" stroke="#EB7D70" stroke-width="3" stroke-linecap="round"/><circle r="4" fill="#EB7D70"/><text y="24" fill="#fff" font-family="Inter" font-size="10" text-anchor="middle">MPa</text></g></svg>`,
 gp:`<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice"><rect y="40" width="300" height="90" fill="#7a6252"/><rect y="80" width="300" height="50" fill="#a3735c"/><ellipse cx="170" cy="98" rx="34" ry="14" fill="#1B1D20"/><g fill="#EB7D70">${[30,80,130,180,230,280].map(x=>`<path d="M${x} 40l-7-12h14z"/>`).join('')}</g><g fill="none" stroke="#fff" stroke-width="2"><circle class="wave w1" cx="80" cy="40" r="20"/><circle class="wave w2" cx="80" cy="40" r="20"/><circle class="wave w3" cx="80" cy="40" r="20"/></g><path d="M0 20h40l8-12 8 24 8-18 8 10h228" stroke="#EB7D70" stroke-width="2" fill="none" opacity=".8"/></svg>`,
@@ -143,13 +144,13 @@ ${HS(230,300,9,'Matériaux','end',-22,5)}
 const QCG=[
 ['Bétons','#FBE9E6','#C8473A',['Formulation','Affaissement','Compression','Traction par fendage','Masse volumique','Scléromètre','Auscultation dynamique','Carottage','Eau de gâchage'],
 `<path d="M30 100l18-56h24l18 56z" fill="#b8b2ab"/><path d="M48 44h24" stroke="#8d9196" stroke-width="4"/><rect x="100" y="52" width="48" height="48" fill="#cfcac4"/><path d="M100 52l12-10h48l-12 10zM148 52l12-10v48l-12 10z" fill="#b8b2ab"/><circle cx="124" cy="76" r="4" fill="#8d9196"/><circle cx="114" cy="88" r="3" fill="#8d9196"/>`,1],
-['Aciers et ancrages','#dfe7f3','#3F6FB5',['Traction sur aciers',"Tirants d'ancrage : rupture et contrôle"],
-`${[0,1,2,3].map(i=>`<rect x="${20+i*14}" y="20" width="7" height="84" rx="3" fill="#54585C"/>`).join('')}<path class="pull" d="M100 62h50" stroke="#3F6FB5" stroke-width="7"/><path d="M150 52l14 10-14 10z" fill="#3F6FB5"/><path d="M100 52l-14 10 14 10z" fill="#3F6FB5"/>`,0],
-['Sols et terrassements','#f0e4d4','#7a6252',['Fonds de fouilles','Granulats pour béton','Tout-venants','Remblais','Compactage','Couches de forme','GNT'],
+['Aciers et ancrages','#F6F4F2','#54585C',['Traction sur aciers',"Tirants d'ancrage : rupture et contrôle"],
+`${[0,1,2,3].map(i=>`<rect x="${20+i*14}" y="20" width="7" height="84" rx="3" fill="#54585C"/>`).join('')}<path class="pull" d="M100 62h50" stroke="#C8473A" stroke-width="7"/><path d="M150 52l14 10-14 10z" fill="#C8473A"/><path d="M100 52l-14 10 14 10z" fill="#C8473A"/>`,0],
+['Sols et terrassements','#FBE9E6','#C8473A',['Fonds de fouilles','Granulats pour béton','Tout-venants','Remblais','Compactage','Couches de forme','GNT'],
 `<path d="M10 104l40-56 30 30 24-22 46 48z" fill="#a3735c"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${30+i*14}" cy="${98-(i%3)*6}" r="${3+i%3}" fill="#7a6252"/>`).join('')}<g class="roll"><rect x="96" y="60" width="44" height="20" rx="4" fill="#EB7D70"/><circle cx="104" cy="88" r="12" fill="#54585C"/><circle cx="134" cy="88" r="8" fill="#54585C"/></g>`,0],
-['Chaussées et étanchéité','#e6e8eb','#24272A',['Émulsions','Enrobés','Étanchéité : poids','Épaisseur','Masse volumique','Dosage en bitume'],
+['Chaussées et étanchéité','#FBE9E6','#C8473A',['Émulsions','Enrobés','Étanchéité : poids','Épaisseur','Masse volumique','Dosage en bitume'],
 `<rect x="10" y="40" width="180" height="16" fill="#24272A"/><path d="M20 48h20M60 48h20M100 48h20M140 48h20" stroke="#fff" stroke-width="2"/><rect x="10" y="56" width="180" height="14" fill="#54585C"/><rect x="10" y="70" width="180" height="16" fill="#8d9196"/><rect x="10" y="86" width="180" height="18" fill="#a3735c"/>`,0],
-['Produits et second œuvre','#f6eedd','#b07a2a',['Bordures','Hourdis','Briques','Agglos','Enduits','Menuiserie','Peinture','Électricité','Plomberie'],
+['Produits et second œuvre','#F6F4F2','#54585C',['Bordures','Hourdis','Briques','Agglos','Enduits','Menuiserie','Peinture','Électricité','Plomberie'],
 `${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${14+c*34+(r%2)*16}" y="${44+r*20}" width="30" height="16" fill="${(r+c)%2?'#c9845a':'#d99a6c'}"/>`).join('')).join('')}<g class="bob"><rect x="150" y="16" width="26" height="12" rx="2" fill="#b07a2a"/><rect x="161" y="28" width="4" height="18" fill="#54585C"/></g>`,0]];
 const QCHTML=QCG.map(g=>`<div class="qcg ${g[5]?'tall':''}" style="--bg:${g[1]};--ac:${g[2]}"><svg viewBox="0 0 200 110">${g[4]}</svg><h3>${g[0]}</h3><div class="qcc">${g[3].map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
@@ -304,7 +305,16 @@ function route(scroll){
  nav.classList.remove('open');bg.setAttribute('aria-expanded','false');
  if(scroll!==false)window.scrollTo(0,0);seo();
 }
+/* « NF P 94-500 » ne se coupe jamais en fin de ligne */
+function keepNorm(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/NF P 94-500/.test(n.data)&&n.parentElement.namespaceURI===NS_H&&!n.parentElement.closest('script,style,.nb')?1:3});
+ const L=[];while(w.nextNode())L.push(w.currentNode);
+ L.forEach(n=>{let i;while((i=n.data.indexOf('NF P 94-500'))>=0){const m=n.splitText(i);n=m.splitText(11);const b=document.createElement('span');b.className='nb';m.replaceWith(b);b.append(m)}})}
+/* charte : un seul bouton corail par écran ; celui du menu passe en contour tant qu'un autre est visible */
+function calmBtn(){const H=document.querySelector('.hd>.btn.pri');if(!H||!window.IntersectionObserver)return;const on=new Set();
+ const io=new IntersectionObserver(es=>{es.forEach(e=>on[e.isIntersecting?'add':'delete'](e.target));H.classList.toggle('calm',on.size>0)},{rootMargin:'-100px 0px 0px'});
+ document.querySelectorAll('main .btn.pri').forEach(b=>{if(!b.closest('.cta,.acta'))io.observe(b)})}
 if(I18N_INIT()){
+keepNorm();calmBtn();
 fixLinks();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
  const m=a.getAttribute('href').match(PATH_RE);if(!m||m[1]!==LANG)return;
