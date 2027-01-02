@@ -369,17 +369,19 @@ bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttr
  F.addEventListener('submit',async e=>{e.preventDefault();
   const bad=ALL.filter(el=>!check(el));if(bad.length){msg('fix','err');(bad[0]===city&&city.value==='__autre'?other:bad[0]).focus();return}
   if(F.elements._honey&&F.elements._honey.value)return;
-  if(!CFG.form){msg('ok');return}
   const btn=F.querySelector('button[type=submit]');btn.disabled=true;msg('wait','wait');
   const data={nom:nom.value.trim(),societe:soc.value.trim(),email:mail.value,tel:telInfo(tel.value).ok,prestation:svc.value,ville:city.value==='__autre'?other.value.trim()+' (autre ville)':city.value,message:txt.value.trim(),
    langue:LANG.toUpperCase(),page:location.href,_subject:(FM.subject||'Demande de devis')+(CFG.env==='test'?' (site de test)':''),_template:'table',_captcha:'false'};
-  /* réponse rapide : merci affiché en 1 s au plus, l'envoi continue en arrière-plan (keepalive) */
-  const done=()=>{F.reset();other.hidden=true;dym.hidden=true;upd();ALL.forEach(el=>{delete el.dataset.t;el.classList.remove('bad');err[el.id].textContent=''});msg('ok');btn.disabled=false};
-  let shown=false;const timer=setTimeout(()=>{shown=true;done()},1000);
-  const fail=why=>{clearTimeout(timer);if(why)console.warn('FormSubmit:',why);msg('err','err');btn.disabled=false};
-  fetch('https://formsubmit.co/ajax/'+CFG.form,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
-   .then(r=>r.json().catch(()=>({})).then(j=>{if(r.ok&&String(j.success)!=='false'){if(!shown){clearTimeout(timer);done()}}else fail(j.message||r.status)}))
-   .catch(e=>fail(e&&e.message));
+  /* merci et champs vidés seulement après confirmation de FormSubmit ; tout échec, ou 10 s sans réponse : erreur, saisie gardée */
+  const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),10000);
+  try{
+   if(!CFG.form)throw new Error('destinataire du formulaire non réglé');
+   const r=await fetch('https://formsubmit.co/ajax/'+CFG.form,{method:'POST',keepalive:true,signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+   const t=await r.text();let j={};try{j=JSON.parse(t)||{}}catch{}
+   if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
+   F.reset();other.hidden=true;dym.hidden=true;upd();ALL.forEach(el=>{delete el.dataset.t;el.classList.remove('bad');err[el.id].textContent=''});msg('ok');
+  }catch(x){console.warn('FormSubmit:',x.message);msg('err','err')}
+  finally{clearTimeout(timer);btn.disabled=false}
  });
 
 }
